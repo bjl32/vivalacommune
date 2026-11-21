@@ -124,6 +124,20 @@ the layout in `todo.md` matches the repo.
   documentation is misleading.
 - **One phase at a time**, each phase ends with a `tools\smoke.ps1` run and a commit.
 
+## Troubleshooting
+
+**`git push` fails with `Failed to connect to github.com:443 over proxy`** — a proxy is
+hardcoded in your git config but nothing is listening on it. Either start the proxy, or drop
+the setting and go direct:
+
+```powershell
+git config --global --unset http.proxy
+git config --global --unset https.proxy
+```
+
+To use a local proxy for a single command instead of permanently:
+`git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push`
+
 ## Documentation
 
 | File | Contents |
