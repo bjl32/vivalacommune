@@ -1,0 +1,88 @@
+# Viva la Commune
+
+A Hearts of Iron IV total-conversion mod: what if the Paris Commune survived the
+spring of 1871, and Europe's 1936 is a contest between a Red bloc led by a French
+commune-federation and a Crown bloc led by the German Empire?
+
+The scenario is specified in [`timeline.md`](timeline.md) — 370 lines covering 1871
+to the 1 January 1936 start. The implementation plan is [`todo.md`](todo.md),
+split into five sequential phases.
+
+## Status
+
+**Phase 1 — skeleton.** The mod loads as an empty shell: it registers the two
+country tags that do not exist in vanilla, ships localisation stubs, and adds the
+tooling and audited reference docs. Nothing is playable yet; there is no bookmark,
+no country history and no territory.
+
+| Phase | What it delivers | State |
+|---|---|---|
+| 1 | skeleton, tag audit, API index, tooling | in progress |
+| 2 | 1936 world: states, country history, armies, bookmark | not started |
+| 3 | politics: Red/Crown factions, treaty status, defence votes | not started |
+| 4 | content: focus trees, eight 1936 decisions, the Great Reckoning | not started |
+| 5 | polish: localisation, GFX, balance, QA, release | not started |
+
+## Requirements
+
+- Hearts of Iron IV **1.20.x** (developed against `1.20.0.0.8873`, checksum `0c4f`)
+- Windows PowerShell 5.1+ for the tooling in `tools/`
+
+## Dev install
+
+```powershell
+# point the launcher at this working copy (re-run if the repo moves)
+powershell -ExecutionPolicy Bypass -File tools\install-dev.ps1
+
+# then in the launcher: Mods -> enable "Viva la Commune (dev)" -> Play
+```
+
+Smoke test — the gate for every phase is "no `[ERROR]` lines":
+
+```powershell
+powershell -File tools\smoke.ps1 -Clear -Launch   # clear log + start the game with -debug
+# ... get to the main menu, or load 1936, then quit the game
+powershell -File tools\smoke.ps1                  # exit 0 = clean
+```
+
+Uninstall the dev registration with `tools\install-dev.ps1 -Remove`.
+
+## Repository layout
+
+```
+common/country_tags/   vlc_countries.txt — ONLY the tags vanilla does not have (EGA, WSL)
+common/countries/      colour + graphical culture for those tags
+docs/                  tag-audit.md, api-index.md, open-questions.md
+history/               per-country history, states, OOB (empty until Phase 2)
+localisation/          english + simp_chinese
+tools/                 install-dev.ps1, smoke.ps1
+descriptor.mod         mod manifest (supported_version 1.20.*)
+```
+
+Directories that Phase 3–4 will need (`common/factions`, `common/scripted_diplomatic_actions`,
+`common/scripted_guis`, `common/on_actions`, …) already exist with `.gitkeep` files so
+the layout in `todo.md` matches the repo.
+
+## Conventions
+
+- **Do not re-register vanilla tags.** `common/country_tags/vlc_countries.txt` holds
+  only `EGA` and `WSL`; duplicate registration creates duplicate country definitions.
+- **Shadow, don't append.** To change a vanilla country, add a file with the *same
+  filename* under `history/countries/` (e.g. `SOV - Soviet union.txt`), so it replaces
+  the vanilla file instead of stacking on top of it.
+- **Localisation files must be UTF-8 with BOM**, otherwise the game silently drops the
+  file. Keys for anything we add are prefixed `VLC_`.
+- **Verify against the install, not the wiki.** `docs/api-index.md` records what was
+  actually checked in this 1.20.x build, including two places where the shipped
+  documentation is misleading.
+- **One phase at a time**, each phase ends with a `tools\smoke.ps1` run and a commit.
+
+## Documentation
+
+| File | Contents |
+|---|---|
+| [`timeline.md`](timeline.md) | the setting, 1871–1936 (source of truth for content) |
+| [`todo.md`](todo.md) | five-phase implementation plan, gates, progress |
+| [`docs/tag-audit.md`](docs/tag-audit.md) | all 62 tags: exists in vanilla, ruling slot, action |
+| [`docs/api-index.md`](docs/api-index.md) | verified engine APIs: factions, diplomatic actions, hooks, naval treaties |
+| [`docs/open-questions.md`](docs/open-questions.md) | undecided design points and engine limits |

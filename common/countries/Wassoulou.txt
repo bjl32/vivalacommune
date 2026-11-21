@@ -1,0 +1,8 @@
+
+# Wassoulou (WSL) — Samori Toure's empire, independent, trades through French ports.
+# Created for this mod: no vanilla tag.
+
+graphical_culture = african_gfx
+graphical_culture_2d = african_2d
+
+color = { 62 122 74 }

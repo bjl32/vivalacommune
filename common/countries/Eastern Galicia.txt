@@ -1,0 +1,8 @@
+
+# Eastern Galicia (EGA) — neutral republic, Polish and Ruthenian assembly in Lviv.
+# Created for this mod: no vanilla tag.
+
+graphical_culture = eastern_european_gfx
+graphical_culture_2d = eastern_european_2d
+
+color = { 46 92 168 }
