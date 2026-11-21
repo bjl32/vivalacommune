@@ -86,9 +86,10 @@
 - [x] `common/countries/{Eastern Galicia,Wassoulou}.txt`：颜色 + `graphical_culture`（必需，注册 tag 时游戏会去找这个文件）
 - [x] `localisation/english|simp_chinese/` 骨架：新 tag 国名，统一 `VLC_` 前缀
 - [x] `docs/api-index.md`：安装目录 `documentation/*.md` 里本项目会用到的条目索引 + 已踩过的坑
-- [x] `tools/smoke.ps1`：清 `error.log` → 起游戏 → 抓 `[ERROR]`
+- [x] `tools/smoke.ps1`：清 `error.log` → 起游戏 → 抓 `[ERROR]`；配 `tools/smoke.cmd` / `tools/install-dev.cmd` 包装（`-ExecutionPolicy Bypass`，绕开签名/策略限制）
+- [x] `tools/sign-scripts.ps1`：可选的自签名路径（自签代码签名证书 + 当前用户信任 + 签名，`-Untrust` 可撤销）
 - [x] `docs/open-questions.md`
-- [ ] **跑一次 smoke 并贴结果**（需人工启动游戏；脚本本身已就绪）
+- [ ] **跑一次 smoke 并贴结果**（需人工启动游戏；用 `tools\smoke.cmd -Clear -Launch` → 进 1936 → `tools\smoke.cmd`）
 
 **移出 Phase 1（依赖州与历史，归入 Phase 2）**：1936 书签、各国 `history/countries`、国旗与肖像。理由：书签要显示正确的国家就得先有首都与领土，空壳书签只会误导。
 

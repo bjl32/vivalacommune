@@ -30,22 +30,45 @@ no country history and no territory.
 
 ## Dev install
 
-```powershell
-# point the launcher at this working copy (re-run if the repo moves)
-powershell -ExecutionPolicy Bypass -File tools\install-dev.ps1
+Use the `.cmd` wrappers — they find PowerShell 7 if present, fall back to Windows
+PowerShell 5.1, and pass `-ExecutionPolicy Bypass` so an AllSigned / RemoteSigned
+policy cannot block the scripts:
 
-# then in the launcher: Mods -> enable "Viva la Commune (dev)" -> Play
+```bat
+rem point the launcher at this working copy (re-run if the repo moves)
+tools\install-dev.cmd
+
+rem then in the launcher: Mods -> enable "Viva la Commune (dev)" -> Play
 ```
 
 Smoke test — the gate for every phase is "no `[ERROR]` lines":
 
-```powershell
-powershell -File tools\smoke.ps1 -Clear -Launch   # clear log + start the game with -debug
-# ... get to the main menu, or load 1936, then quit the game
-powershell -File tools\smoke.ps1                  # exit 0 = clean
+```bat
+tools\smoke.cmd -Clear -Launch     rem clear the log + start the game with -debug
+rem ... get to the main menu, or load 1936, then quit the game
+tools\smoke.cmd                    rem exit 0 = clean, 1 = [ERROR] lines, 2 = no log
 ```
 
-Uninstall the dev registration with `tools\install-dev.ps1 -Remove`.
+Unregister the dev install with `tools\install-dev.cmd -Remove`.
+If you prefer calling the `.ps1` files directly, run them as
+`powershell -ExecutionPolicy Bypass -File tools\smoke.ps1 ...`.
+
+### If your machine refuses unsigned scripts
+
+The wrappers already bypass the execution policy for that invocation, which is the
+portable answer (it works for every collaborator without touching their certificate
+store). If you want real signatures instead, run once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\sign-scripts.ps1
+```
+
+That creates a local self-signed code-signing certificate (`CN=Viva la Commune Dev Tools`),
+trusts it for the current user (`CurrentUser\TrustedPublisher`), and signs every
+`tools\*.ps1`. It is optional and reversible — `tools\sign-scripts.ps1 -Untrust`
+removes the certificate and the trust entry. Note that a self-signed certificate only
+helps on the machine that created it; other collaborators still need the `.cmd` path.
+
 
 ## Repository layout
 

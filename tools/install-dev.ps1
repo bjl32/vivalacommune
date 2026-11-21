@@ -19,11 +19,17 @@
 [CmdletBinding()]
 param(
     [switch]$Remove,
-    [string]$UserDir = (Join-Path $env:USERPROFILE 'Documents\Paradox Interactive\Hearts of Iron IV'),
-    [string]$RepoPath = (Split-Path -Parent $PSScriptRoot)
+    [string]$UserDir,
+    [string]$RepoPath
 )
 
 $ErrorActionPreference = 'Stop'
+
+# Evaluated in the body, not in the param block: $PSScriptRoot is empty while
+# param defaults are evaluated when the script runs under -File.
+if (-not $PSScriptRoot) { $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $RepoPath) { $RepoPath = Split-Path -Parent $PSScriptRoot }
+if (-not $UserDir)  { $UserDir  = Join-Path $env:USERPROFILE 'Documents\Paradox Interactive\Hearts of Iron IV' }
 
 $modDir  = Join-Path $UserDir 'mod'
 $modFile = Join-Path $modDir 'vivalacommune.mod'
