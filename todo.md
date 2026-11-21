@@ -88,15 +88,17 @@
 - [x] `docs/api-index.md`：安装目录 `documentation/*.md` 里本项目会用到的条目索引 + 已踩过的坑
 - [x] `tools/smoke.ps1`：清 `error.log` → 起游戏 → 抓 `[ERROR]`；配 `tools/smoke.cmd` / `tools/install-dev.cmd` 包装（`-ExecutionPolicy Bypass`，绕开签名/策略限制）
 - [x] `tools/sign-scripts.ps1`：可选的自签名路径（自签代码签名证书 + 当前用户信任 + 签名，`-Untrust` 可撤销）
+- [x] `tools/install-dev.sh` / `tools/smoke.sh`：Linux/macOS 等价的安装与冒烟路径（维护者用 Linux）；`.gitattributes` 把 `.sh` 固定为 LF
 - [x] `docs/open-questions.md`
-- [ ] **跑一次 smoke 并贴结果**（需人工启动游戏；用 `tools\smoke.cmd -Clear -Launch` → 进 1936 → `tools\smoke.cmd`）
+- [x] **smoke 实跑通过**（2026-11-21）：`error.log: 44 lines, 0 [ERROR]` → `PASS`
 
 **移出 Phase 1（依赖州与历史，归入 Phase 2）**：1936 书签、各国 `history/countries`、国旗与肖像。理由：书签要显示正确的国家就得先有首都与领土，空壳书签只会误导。
 
 **Gate 1**
-- 启动器里能看到并启用 mod，无缺依赖报错
-- 进 1936 后所有目标国家在地图上存在（可为空壳），能点进国家界面
-- `error.log` 无 `[ERROR]`；`missing localisation` 告警记为已知项
+- [x] 启动器里能看到并启用 mod，无缺依赖报错（2026-11-21 实跑）
+- [x] `error.log` 无 `[ERROR]`：44 行、0 条
+- [ ] 进 1936 后目标国家在地图上可见 —— **推迟到 Phase 2**：现在没有州归属，`EGA`/`WSL` 只是注册在册、没有领土，看国家界面没有意义；"地图上存在"这条只有在州分配完成后才可验
+- 已知项：`missing localisation` 告警不计入失败（Phase 2 补全国名后自然消失）
 
 ---
 
@@ -227,7 +229,7 @@
 
 | 阶段 | 状态 | 开始 | 完成 | 备注 |
 |---|---|---|---|---|
-| 1 骨架与盘点 | 进行中 | 2026-11-21 | | 代码与文档已落库，剩 smoke 实跑 |
+| 1 骨架与盘点 | 完成 | 2026-11-21 | 2026-11-21 | smoke PASS（44 行 / 0 error）；地图可见性随 Phase 2 一起验 |
 | 2 1936 开局世界 | 未开始 | | | 依赖 1 |
 | 3 政治·阵营·条约层 | 未开始 | | | 原生 faction 框架已核实可用 |
 | 4 内容层 | 未开始 | | | 依赖 3 |

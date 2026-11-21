@@ -26,7 +26,8 @@ no country history and no territory.
 ## Requirements
 
 - Hearts of Iron IV **1.20.x** (developed against `1.20.0.0.8873`, checksum `0c4f`)
-- Windows PowerShell 5.1+ for the tooling in `tools/`
+- Windows: PowerShell 5.1 or 7 for `tools\*.ps1` (the `.cmd` wrappers pick whichever exists)
+- Linux / macOS: any POSIX `sh`, plus `bash tools/smoke.sh` for the error-log gate
 
 ## Dev install
 
@@ -52,6 +53,29 @@ tools\smoke.cmd                    rem exit 0 = clean, 1 = [ERROR] lines, 2 = no
 Unregister the dev install with `tools\install-dev.cmd -Remove`.
 If you prefer calling the `.ps1` files directly, run them as
 `powershell -ExecutionPolicy Bypass -File tools\smoke.ps1 ...`.
+
+### Linux / macOS
+
+The same two scripts exist as POSIX `sh`, so no PowerShell is involved:
+
+```sh
+bash tools/install-dev.sh     # writes the .mod into the XDG user data folder
+# launcher -> Mods -> enable "Viva la Commune (dev)" -> Play
+
+bash tools/smoke.sh -c -l     # clear the log + launch `hoi4 -debug`
+bash tools/smoke.sh           # exit 0 = clean, 1 = [ERROR] lines, 2 = no log
+```
+
+- The user data folder follows XDG: `$XDG_DATA_HOME/Paradox Interactive/Hearts of Iron IV`,
+  falling back to `~/.local/share/Paradox Interactive/Hearts of Iron IV`. Override with `--user-dir`.
+- The game binary is auto-detected in the usual Steam library locations (including the
+  Flatpak path); override with `-g/--game-dir`.
+- `bash tools/install-dev.sh --remove` unregisters the mod.
+- **Paths are case-sensitive on Linux.** A folder or file name that differs from the
+  vanilla spelling (`common/Country_tags/` instead of `common/country_tags/`) works on
+  Windows and silently fails on Linux. Always copy the exact vanilla folder names.
+  `.gitattributes` pins `.sh` to LF for the same reason — a CRLF shell script dies on
+  `\r` before it runs a single line.
 
 ### If your machine refuses unsigned scripts
 
