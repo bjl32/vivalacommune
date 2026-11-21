@@ -1,4 +1,6 @@
-# Viva la Commune — Timeline, 1871–1914
+# Viva la Commune — Timeline, 1871–1936
+
+The setting keeps some recognizable historical figures born after the divergence as part of its alternate-history convention. Their offices and the crises they face follow from this timeline's institutions, debts and wars.
 
 The German Empire wins the war of 1870 and dictates the February 1871 peace preliminaries. The fall of Thiers leaves Berlin with a French government willing to enforce the agreement and a capital that rejects it. Paris holds out, and Gambetta brings the surviving Loire formations into the fight. When the German attempt to cut off Paris fails, Berlin accepts a guaranteed indemnity and limits on French frontier garrisons in exchange for abandoning its claim to Alsace-Lorraine.
 
@@ -58,6 +60,8 @@ After the crash, Germany adopts protective tariffs. Its coal, steel and chemical
 
 Across West Africa, British firms press inland from the Gold Coast and up the Niger. Asante and Sokoto fight to preserve control of their markets and roads. Farther west, Samori Touré's Wassoulou Empire secures access to French ports through a trade agreement and remains independent in 1900. In the Congo, Leopold II gains international recognition for his personal state, where concession companies rely on forced labor.
 
+In Tunisia, Paris keeps its seat on the international debt commission and pursues port access by treaty. The Husainid bey retains his government under nominal Ottoman suzerainty. Britain favors keeping Tunisian ports open to all merchants and keeping foreign naval bases off the coast opposite Malta. Italy, whose nationals and firms have a large presence in Tunisia, secures commercial rights through the commission.
+
 France agrees in 1874 to return Cochinchina to the Nguyễn court. The transfer of Saigon and its customs houses is complete in 1876. Huế grants French traders port access and promises protection for Vietnamese Christians. Vietnam governs the south again, while France retains its separate protectorate in Cambodia. Britain annexes Upper Burma in 1885. Siam negotiates with its Vietnamese, British and French neighbors to protect its trade and borders.
 
 In the Americas, Mexico opens its railways and mines to foreign capital under Díaz, deepening its economic ties with the United States. Brazil abolishes slavery in 1888 and becomes a republic the following year. Argentina's borrowing crisis in 1890 exposes how closely its economy is tied to London. Governments across the Americas can see the political price of depending on a single overseas lender.
@@ -74,7 +78,7 @@ Russia's famine of 1891–1892 exposes the empire's weak rural administration. P
 
 Japan defeats Qing China in 1895 and takes Taiwan and the Liaodong Peninsula. Nicholas sees the Japanese position as a threat to Russia's ambitions in Korea and Manchuria. He orders a show of force in Korean waters in 1896, which turns into a regional war. The unfinished Trans-Siberian Railway leaves Russian forces short of reinforcements. Britain keeps Japanese access to credit and supplies open, and the war compounds Russia's existing budget and food distribution problems.
 
-In 1896 Ethiopia defeats Italy at Adwa, preserving its independence. Menelik II accepts French investment in a railway from Djibouti, gaining a route to maritime trade while keeping control of the Ethiopian interior. Italy looks to Berlin for credit and to Britain for naval cooperation in the Mediterranean.
+In 1896 Ethiopia defeats Italy at Adwa, preserving its independence. Menelik II accepts French investment in a railway from Djibouti, gaining a route to maritime trade while keeping control of the Ethiopian interior. The defeat undermines Italy's government and strains its finances. Rome looks to Berlin for reconstruction credit for its army and to Britain for protection of its Mediterranean trade. Those terms bring Italy into the Crown in 1897.
 
 ## 1897–1899 — The Crown forms and the Habsburg Empire breaks
 
@@ -124,9 +128,9 @@ A German occupation of Saxony could prompt Dresden to call for aid and Paris to 
 
 In 1901 Germany recognizes Nicholas's government as the lawful government of Russia. Austria and Hungary follow. Berlin wants a monarchy on its eastern border and a way to contain the republic without sending an army across the French or Saxon frontier. A German banking syndicate, backed by imperial guarantees, extends credit against Moscow's customs and railway revenues. Nicholas uses it to pay officers and railway workers and to buy German arms. German advisers work with the court's army and rail administration. Nicholas joins the Crown as a continental associate through the credit and arms agreement.
 
-Britain deals with both Russian governments through its consuls and keeps its military commitments in the North Sea. London sees commercial value in a solvent Russia and considers a German naval station in the Baltic a threat to that trade. Japan presses Germany to honor the 1898 ceasefire and preserve Japanese gains in Korea and Liaodong. Berlin finances Moscow's recovery on the European side and agrees to keep the arrangement free of naval basing rights. German regular troops stay outside Russia during this phase.
+Britain deals with both Russian governments through its consuls and keeps its military commitments in the North Sea. London sees commercial value in a solvent Russia and considers a German naval station in the Baltic a threat to that trade. Tokyo asks Berlin to use its leverage over Nicholas to keep Moscow to the 1898 ceasefire with Japan. Germany limits the new financing to European Russia, and Moscow retains control of its naval bases. German regular troops stay outside Russia during this phase.
 
-The Russian fighting hardens into two zones of control. Moscow holds the main railway through Warsaw, Brest and Minsk and most of the central grain districts. St Petersburg holds Kronstadt, the northern railways and Baltic ports including Riga and Reval. It restores the Finnish Diet's authority over domestic affairs in return for commercial access. Several governors in Siberia and the Caucasus recognize the Tsar while bargaining over how much revenue to remit. French loans keep the northern ports open to commerce. With much of the main grain belt behind Moscow's lines, Paris takes timber and port receipts as security for new loans.
+The Russian fighting hardens into two zones of control. Moscow holds the main railway through Warsaw, Brest and Minsk. Much of its grain and tax revenue comes from court-held Ukraine as well as the central Russian provinces. St Petersburg holds Kronstadt, the northern railways and Baltic ports including Riga and Reval. It restores the Finnish Diet's authority over domestic affairs in return for commercial access. Several governors in Siberia and the Caucasus recognize the Tsar while bargaining over how much revenue to remit. French loans keep the northern ports open to commerce. With much of the main grain belt behind Moscow's lines, Paris takes timber and port receipts as security for new loans.
 
 In 1904 Denmark hosts armistice talks in Copenhagen with British mediation. Moscow needs Baltic outlets for grain and St Petersburg needs food and inland freight. Their governments accept a ceasefire along the lines they hold and reopen commercial transit under joint inspection. Both continue to claim the right to govern Russia. Berlin and Paris tie new credit to keeping the rail and port agreements in force.
 
@@ -146,11 +150,39 @@ Britain wins the Boer War and forms the Union of South Africa in 1910 under whit
 
 The United States continues to enforce its own Caribbean interests under the limited Atlantic association. It backs Panama's separation from Colombia in 1903 and opens the canal in 1914 under American control. In Mexico, the revolt against Díaz in 1910 spreads as regional movements demand land and political power. By 1913 Huerta's coup has divided the country among rival governments, and Washington's efforts to protect commercial interests strain relations with them. Brazil and Argentina buy competing fleets abroad, using trade revenues to finance shipbuilding contracts in Europe.
 
-## 1908–1913 — The Balkans and the arms race
+## 1906–1914 — North Africa and the Balkans
 
-The Young Turks restore the Ottoman constitution in 1908. Istanbul grants Bosnia a provincial assembly and control over some taxes to keep it within the empire. Serbia supports South Slav movements across the border and seeks an outlet to the Adriatic. With Russia divided, Belgrade has to bargain directly with Bulgaria and Greece over Macedonia. Their 1912 war pushes Ottoman forces out of much of Macedonia. The victors then split over the partition, and Britain and Germany press for a settlement to protect trade through the Straits. Bosnia stays under Ottoman sovereignty, with its relationship to Istanbul and its neighbors contested.
+The Alaouite sultan keeps Morocco independent. At a 1906 conference in Tangier, Morocco accepts limited supervision of customs receipts pledged against foreign loans. Britain, France, Germany and Spain agree on equal port access and recognize Moroccan sovereignty. Spain retains Ceuta and Melilla, and the sultan's authority in parts of the Rif remains contested by local communities.
 
-German investment in its eastern rail connections and heavy industry gives Berlin the means to maintain a presence close to Moscow's western provinces. Britain builds turbine battleships for its home and imperial commitments. Rossel's workshops develop reliable aircraft engines and train mechanics. By 1913 French aircraft can carry mail and make short reconnaissance flights, with weather and engine failures still limiting their use. At home, disputes over freight quotas and grain prices pit French industrial boards against rural councils. Jean Jaurès gains influence by bargaining for more local control of procurement within the national plan.
+The Young Turks restore the Ottoman constitution in 1908. Istanbul grants Bosnia a provincial assembly and control over some taxes to keep it within the empire. Serbia supports South Slav movements across the border and seeks an outlet to the Adriatic.
+
+Spain looks to northern Morocco after losing Cuba, Puerto Rico and the Philippines. Fighting outside Melilla in 1909 prompts a call-up of reservists and sets off the Tragic Week in Barcelona. The monarchy survives the protests and repression, while republicans and labor organizers gain support. By 1914 Madrid stays outside both blocs, trades with Britain and continues servicing its German debts.
+
+The Tunisian bey retains his autonomy and authority over Bizerte through 1914, with Britain defending the debt and port arrangements. Italian colonial advocates turn to Tripolitania and Cyrenaica, where they want a naval foothold and the Banco di Roma has bought land and financed businesses. Young Turk scrutiny of Italian concessions gives Rome a pretext to invade in 1911. Its Crown agreement covers its own waters and shipping, so Britain stays neutral while Germany continues supplying the Ottoman government and tries to broker a peace. Rome and Istanbul stop consulting each other through the Crown.
+
+In 1912 Balkan mobilization pushes Istanbul to withdraw its regular forces from Libya. Italy holds the coast and retains the Dodecanese, seized during the war. Sanusi and other Libyan forces continue to resist in the interior. By 1914 Italy and the Ottomans still deal with Berlin separately, and the Crown's Mediterranean partners have yet to resume joint consultations.
+
+With Russia divided, Belgrade bargains directly with Bulgaria and Greece over Macedonia. Their 1912 war pushes Ottoman forces out of much of Macedonia. In 1913 the victors fight over the partition, Romania intervenes against Bulgaria, and the Ottomans recover Edirne. Serbia and Greece take most of the disputed parts of Macedonia, while Romania gains Southern Dobruja from Bulgaria. Britain and Germany press for a settlement to protect trade through the Straits. Bosnia stays under Ottoman sovereignty, with its relationship to Istanbul and its neighbors contested.
+
+## 1905–1914 — Politics in Germany, Britain and France
+
+The SPD builds support in the cities and the Ruhr and becomes the largest Reichstag caucus in 1912. The Kaiser still appoints the chancellor. The SPD uses budget debates to challenge military spending and demand publication of the terms of Germany's loans to Nicholas. Conservatives and the Centre Party keep the funds flowing. London and Berlin renew the 1897 North Sea fleet limit in 1912 and set an agreed tonnage ceiling that accounts for dreadnoughts. Germany replaces older ships within that ceiling, and investment in railways and heavy industry strengthens its position in the east.
+
+Britain's 1912 Irish Home Rule bill brings Ulster unionists and Irish nationalists into open confrontation. Parliament passes Home Rule in 1914, with implementation delayed during talks over which Ulster counties would be excluded. In India, the boycott and Swadeshi movement follow the 1905 partition of Bengal. London expands the legislative councils under a limited franchise and reverses the partition in 1911. The Indian National Congress presses for greater elected control. Britain builds turbine battleships for home waters and the empire while these disputes demand attention at home and abroad.
+
+In France, disputes over freight quotas and grain prices pit industrial boards against rural councils. Jean Jaurès gains influence by bargaining for more local control of procurement within the national plan.
+
+## 1906–1914 — The two Habsburg successions
+
+The Hungarian Diet ends the regency in 1906 by electing Archduke Joseph August, of the Hungarian Habsburg line. He swears to uphold Hungary's separate crown, budget and army. The Magyar parliamentary majority gives him the votes to take the throne and expects him to protect its control of county government and education. Budapest keeps its Crown commitments. Romanian and Slovak leaders seek district autonomy through their own councils.
+
+Franz Joseph falls seriously ill in 1914 at eighty-four, and Vienna prepares for Archduke Franz Ferdinand's accession. Franz Ferdinand favors talks with Ljubljana over disputed districts and Austrian rail access to Trieste. Budapest opposes using district autonomy as a precedent for its Romanian and Slovak counties. Berlin gets both governments to reaffirm their separate crowns and defense agreements, while their dispute over how to deal with minority districts strains cooperation.
+
+## 1907–1913 — French aviation develops a lead
+
+In this timeline Louis Blériot crosses the Channel in 1907, and Roland Garros flies nonstop from Fréjus to Bizerte in 1911 with the Tunisian bey's permission. Their historical crossings were in 1909 and 1913, respectively.
+
+Rossel gives the postal service and the army standing aircraft contracts under the industrial plan. Workshops use shared engine and parts specifications, while wind-tunnel tests and service records from mail routes guide each new design. Civilian orders from France, Saxony and Bohemia keep engine shops and toolmakers working between military contracts and support permanent schools for pilots and mechanics. By 1913 France operates daylight mail routes, supplies squadrons with standardized aircraft for longer reconnaissance flights and tests twin-engine prototypes for range and payload. Weather still grounds most pilots. The factories, trained workers and steady demand give France a way to keep improving after other countries match the early flight records.
 
 ## 1914 — German troops enter Russian Poland
 
@@ -158,7 +190,173 @@ In 1914 payments to German creditors come due as a poor harvest cuts Moscow's ta
 
 St Petersburg votes emergency defense credits and invokes Red consultation. France approves further equipment deliveries, and its congress keeps military intervention subject to a separate vote. The Copenhagen armistice still governs the line between the Russian governments. A German advance across it would give the republic grounds to request French forces. The eastern crisis now poses the most immediate danger of a wider war.
 
-Rossel dies after a stroke in November 1914 at age seventy. The French congress elects Jaurès to lead the executive. He maintains aid to St Petersburg and seeks a conference on the Russian railways and Baltic shipping. At year's end German troops still guard the railway concession in Russian Poland, civilian Baltic freight continues under inspection, and the great powers remain at peace.
+Rossel dies after a stroke in November 1914 at age seventy. The French congress elects Jaurès to lead the executive. He maintains aid to St Petersburg and seeks a conference on the Russian railways and Baltic shipping. The congress renews funding for engine production, pilot training and air mail after the transfer of power. At year's end German troops still guard the railway concession in Russian Poland, civilian Baltic freight continues under inspection, and the great powers remain at peace.
+
+## 1914 — Balkan and Adriatic alignments
+
+| Government | Position at the end of 1914 |
+|---|---|
+| **Romania** | Armed neutrality. Bucharest takes French trade and railway credit and supports Romanian councils in Transylvania. Ferdinand succeeds Carol I in 1914 and keeps that policy, with Hungary and Bulgaria both tied to the Crown. |
+| **Serbia** | Neutral with Red commercial ties. Belgrade takes French railway credit and trades with St Petersburg. It supports South Slav organizations in Bosnia and remains outside the Red defense convention. |
+| **Bulgaria** | Crown associate. Defeat in 1913 leaves Sofia seeking German arms, debt relief and support for revising the Macedonian settlement. It deals with Istanbul separately over the Thracian border. |
+| **Greece** | Neutral with British naval ties. Athens protects its Macedonian gains and presses Italy over the Dodecanese. The island dispute limits cooperation with the Crown. |
+| **Croatia** | Nonaligned, trading with Bohemia and taking French rail credit. Zagreb claims Dalmatia and Rijeka and seeks leverage against Budapest. |
+| **Slovene administration** | Neutral with economic ties to Austria. Ljubljana upholds civilian rail transit to Trieste and keeps the disputed border districts in mediation. |
+
+## 1914 — Status of the border disputes
+
+- **Saxony · frozen.** Berlin keeps its freight restrictions in place. A 1906 transit agreement keeps civilian goods moving through Austria and Bohemia.
+- **Bohemia's German-speaking districts · escalating.** Berlin gives political support to German nationalist councils boycotting Prague's taxes, while Saxony backs German-speaking unionists who want bilingual local government.
+- **Trieste · frozen.** Austria and Italy renew the free-port arrangement in 1910, securing rail access for Vienna while leaving sovereignty in dispute.
+- **Slovene border · frozen.** Vienna and Ljubljana keep the provisional line in Styria and Carinthia while a commission hears competing claims in mixed districts.
+- **Transylvania · escalating.** Budapest tightens school-language rules in 1907, and neutral Romania backs Romanian councils' boycotts of county authorities in Crown-aligned Hungary.
+- **Galicia · frozen.** Polish and Ruthenian leaders agree in 1914 to widen district representation in the provisional administration. The question of sovereignty remains open.
+
+## 1915–1919 — The eastern war ends the Russian monarchy
+
+The 1915 talks preserve Baltic commerce and confine German regulars to the railway concession in Russian Poland. Nicholas still needs customs revenues from the Baltic. In 1916, after another fight over transit fees and army pay, he orders court forces across the Copenhagen armistice line to take control of northern customs offices. Germany supplies Moscow and reinforces its Polish concession. The French congress votes to equip St Petersburg and raises readiness on its own frontier. Britain protects neutral shipping and calls for another conference. The Crown and Red treaties leave each of those decisions to the governments involved, and the war stays in the east. In Austria, Franz Ferdinand succeeds Franz Joseph in 1916 and keeps Vienna focused on Adriatic port access and its own disputed borders.
+
+Two campaigning seasons drain Moscow's treasury. In 1917 the Ukrainian Central Rada forms in Kyiv under Mykhailo Hrushevsky. It claims authority over land reform and suspends the court's grain requisitions, leaving the army short of food. Polish municipal councils, supporters of Józef Piłsudski and Dmowski's National Democrats form a joint authority in Warsaw after the court tries to revoke provincial budget powers. Keeping the railway concession would mean fighting that authority and continuing to finance a faltering Russian court. In 1918 the Reichstag declines to renew the credit, and Berlin orders a withdrawal in exchange for guarantees on German property and freight. The Moscow Duma takes over the budget, senior officers agree to a ceasefire, and Nicholas abdicates and leaves for Denmark.
+
+The 1919 settlement recognizes independent Poland, Finland, Lithuania and Ukraine. Warsaw governs the former Congress Poland and guarantees German commercial transit. Germany keeps Danzig and its prewar provinces, and Polish trade gets access to German Baltic ports under reciprocal freight guarantees. Poland and Lithuania both claim Wilno, where a temporary administration keeps the dispute open. The Russian republic takes over Moscow after agreeing with the Duma and provincial councils to keep local budgets and honor civil and military pensions. The ban on foreign garrisons and troop transit in Poland costs Germany its military route to Moscow. Ukraine keeps control of the grain and coal its neighbors need for reconstruction.
+
+## 1920–1928 — Reconstruction and the limits of both alliances
+
+The new Russian federal constitution gives elected regions authority over schools, local taxes and land administration. The central assembly moves to Moscow and controls the rail network, defense and foreign borrowing. Riga and Reval remain within the federation under Latvian and Estonian regional governments. Agreements on rail investment bring the main Siberian administrations into the federation by the mid-1920s. Georgia, Armenia and Azerbaijan secure independence and negotiate over transit and Baku oil. Chernov's agrarians and the Social Democrats agree to fund industrial development through the state bank and keep most farming in village and household hands. The army and the freight network recover at different rates across the country.
+
+- **Ukraine and Crimea.** The Ukrainian republic governs from Kyiv and holds Kharkiv, Odesa and the Donbas west of the old Don Host boundary. Crimea is autonomous within the Russian federation, with representation for Crimean Tatars and Russian naval control of Sevastopol. Kyiv trades grain and coal for Russian and French industrial equipment. Its socialist and cooperative coalition joins the Red defense convention in 1924 under a guarantee of Ukrainian control of its tariffs, railways and army.
+- **Belarus.** The Minsk congress negotiates a constituent Belarusian republic inside the Russian federation. Its government controls schools and local land policy, and Moscow keeps defense and through rail traffic. Wilno stays under the separate Polish–Lithuanian settlement.
+- **Bessarabia.** The assembly in Chișinău votes for union with Romania. Moscow recognizes Romanian sovereignty in Bessarabia up to the Dniester in the 1919 settlement in exchange for cross-border trade and guarantees for local language schools. Romanian claims in Hungarian Transylvania remain a separate dispute.
+- **Central Asia.** Kazakh representatives and the councils of Tashkent negotiate separate constituent republics of Kazakhstan and Turkestan inside the Russian federation. They keep authority over local land and schools, and Moscow finances the main railways. Turkestan includes the Ferghana Valley and the Transcaspian districts. Bukhara and Khiva govern themselves as independent states with commercial treaties and Russian transit rights.
+
+In Central Europe, western Galicia votes to join Poland. Eastern Galicia remains a neutral republic with a Polish and Ruthenian assembly in Lviv and competing claims to the county boundaries. Austria, Hungary and Italy settle for guaranteed civilian access to Trieste under the free-port commission. Ljubljana wins recognition as a separate Slovene state, while mixed districts on the Austrian border stay under interim administration. Croatia governs most of Dalmatia, and a separate customs agreement keeps Rijeka open to Hungarian trade. Budapest retains the Slovak lands and Transylvania. The Crown's lenders keep freight moving across borders that its members still dispute.
+
+Britain and Ireland agree in 1921 on a self-governing Irish dominion. Six Ulster counties remain in the United Kingdom, and the boundary question stays politically active. India's provincial councils gain limited powers over local spending. The Ottoman government keeps the Straits, Bosnia and its Arab provinces through bargains over taxes and representation. Those concessions give provincial assemblies a stake in customs and oil income and narrow what Istanbul can pledge to foreign creditors.
+
+France and Russia use joint orders for locomotives, engines and machine tools to keep reconstruction shops in work. French civil aviation orders sustain the engine works between army purchases, and the postal service pays for scheduled routes, flight instruction and maintenance depots. Germany concentrates on chemicals, steel and rail equipment. Britain keeps the strongest fleet and urges Berlin to renew the North Sea ceiling as both navies replace their oldest ships. Their economies grow more closely connected through trade even as their military agreements retain regional limits.
+
+Outside Europe, Yuan Shikai's death in 1916 leaves Chinese generals and provincial governments competing for railway and customs revenues. Sun Yat-sen uses French credit to build a coalition in the south. His successors launch a northern campaign. The coalition breaks when labor and peasant organizers demand control of local taxes and land, and Chiang Kai-shek sides with merchants and provincial commanders. The Nationalists establish their government at Nanjing in 1928 and keep the old customs-backed borrowing from Britain and Germany. Mexico's revolutionary governments establish a constitutional order around agrarian reform and divided regional interests. In the United States, consumer credit and industrial investment grow alongside large debts in the farming states.
+
+## 1930–1932 — The Depression strains both blocs
+
+Mechanization and rising harvests depress agricultural prices in the late 1920s, and American farm banks take losses. In 1930 a major Vienna bank that has financed the former Habsburg railways fails when several successor governments fall behind on freight and bond payments. Its creditors in Berlin, London and New York sell assets and withdraw loans to cover their losses. The sudden loss of credit spreads from ports and railways to exporters and American banks already weakened by farm debt. Falling commodity prices hit the Balkans, Latin America, colonial Africa and Asia especially hard.
+
+Britain suspends gold convertibility in 1932 after withdrawals drain its reserves and gives preferential access to imperial suppliers. Berlin negotiates clearing agreements that let Crown partners pay for German goods with deliveries of food and raw materials. Exporters grow more dependent on a few buyers. In France and Russia the plan keeps wages and public orders moving in core industries. Falling exports still leave both short of foreign currency, fuel and some metals. Ukraine uses its place in Red to negotiate published grain prices and equipment deliveries, and other members agree to settle more trade in coal, grain and machinery.
+
+The downturn changes the politics of the alliances. In Germany, Wilhelm II appoints Heinrich Brüning chancellor in 1932 with Centre Party backing. Wage cuts and unemployment strengthen the SPD's case for public works. The court and army argue that new spending belongs on eastern railways and defense. In France, Jaurès retires in 1933 after years of disputes over how to divide the national investment budget. The congress elects Léon Blum the following year. He keeps the production plan and gives worker and municipal delegates a greater say over which cuts fall on their districts.
+
+## 1933–1935 — The European frontiers harden
+
+**Germany, Poland and the Baltic.** Wilhelm II wants military transit through Poland as a secondary objective. Rights on the Polish stretch of the Warsaw–Brest railway would let German forces reach the Russian federation's Belarusian frontier and force Moscow to keep troops in the west in any war with Red. It would also give Berlin leverage over the Polish government that controls those lines. Brüning offers lower transit charges and an industrial loan in return for inspection rights and a revision of the 1919 troop ban. Senior officers want an ultimatum if the talks fail, and the SPD opposes funding an expedition. After Józef Piłsudski dies in 1935, President Ignacy Mościcki and Poland's civilian and military leaders disagree over how much to concede. Lithuania and Poland still contest Wilno, and Sweden and Denmark press both blocs to keep Baltic commerce open.
+
+**Saxony and Bohemia.** The Austrian–Bohemian freight corridor still supplies Dresden, but tighter German credit and a slump in textile orders bring layoffs. Berlin offers easier access to the German market if Saxony agrees to new customs oversight. Bohemia and Moravia have roughly three million German speakers. When Prague cuts spending in the border districts, German nationalist councils demand a vote on joining Germany. Wilhelm makes a binding plebiscite his main demand in Central Europe. A border change would also give Germany control of industrial districts and rail approaches that now serve Red. German-speaking unions with ties to Saxony push for bilingual district government and industrial relief. Prague offers district language rights and control of part of the tax budget. The negotiations are still open at the end of 1935.
+
+**The former Habsburg lands.** Franz Ferdinand's Austria depends on Trieste and the freight lines into Bohemia and Slovenia. Vienna wants guarantees that keep those routes open during a German–Bohemian crisis. Hungary's Joseph August defends Magyar control of schools and county offices. Slovak councils renew demands for district autonomy, while King Carol II's Romania stays neutral and supports Romanian institutions in Transylvania. Croatia and Slovenia keep their trade arrangements with Budapest and Vienna and bargain over port and rail fees.
+
+**Lviv and Eastern Galicia.** The neutral republic's assembly shares power between Polish and Ruthenian deputies. Moscow wants through freight and offers railway credit. In 1935 Kyiv lays claim to Eastern Galicia, including Polish-majority Lviv, and backs Ukrainian unificationists in the assembly. Warsaw supports the city's Polish institutions and the republic's independence. The claim makes Polish officers more willing to seek a Crown guarantee in the railway talks with Berlin. France keeps its credit offer to Warsaw open and pushes Kyiv toward a settlement on language and trade that preserves Galician self-government.
+
+**Britain and Ireland.** Stanley Baldwin's government keeps the North Sea agreement in force and prepares for a review in 1936. The Admiralty wants a firm German tonnage ceiling while Italy's fleet and the defense of Suez demand attention in the Mediterranean. Dublin under Éamon de Valera seeks fuller control over its constitution, budget and ports, and the Ulster border remains disputed. In India the Congress movement presses for self-government. Provincial elections authorized in 1935 will test how much power London can keep at the center.
+
+## 1931–1935 — Southern Europe and the Mediterranean
+
+**Spain.** Defeat and unrest around the Moroccan enclaves add to the monarchy's debts and its reliance on the army. Primo de Rivera takes power in 1923. When the slump ends his public works and patronage, the monarchy loses urban support, and municipal elections lead to a republic in 1931. Reform stalls as miners and landowners press rival claims on Madrid. In 1935 Barcelona's dock workers strike over cuts to municipal relief. Madrid sends the army to reopen the port, the Catalan government refuses to cooperate, and the cabinet loses its majority over the arrests that follow. A caretaker ministry prepares a March 1936 election. Manuel Azaña seeks a coalition of republicans and socialists. Right-wing parties organize around property and the Church, and independent unions retain strength in the cities. Senior officers press for guarantees over appointments and public order. Paris and Berlin have contacts among Spain's factions. Portugal keeps its British trade ties and watches its border.
+
+**Italy, Ethiopia and the Ottomans.** Victor Emmanuel III appoints the nationalist Luigi Federzoni prime minister in 1933 after a coalition breaks over naval spending. Federzoni keeps a conservative majority by funding the shipyards and promising colonial expansion. In 1935 Ethiopia rejects an Italian demand for garrison rights on the Ethiopian side of the Eritrean frontier and preferential tariffs on trade out of Italian Somaliland. Rome concentrates troops in both colonies. Haile Selassie seeks credit and aircraft from France and uses the railway to Djibouti to keep imports moving. Britain can use its position at Suez to press for arbitration. Sultan Abdülmecid II, who succeeded Mehmed VI in 1926, still deals separately with Berlin after the Libya war. The Ottoman provincial assemblies contest the government's attempt to pledge more oil and Straits revenue for new loans.
+
+**The Balkans and the Middle East.** Bulgaria renews its German credit arrangement and presses for revision of the Macedonian borders. Serbia keeps its commercial ties with France and Russia, and Greece relies on British naval cooperation while contesting Italian rule in the Dodecanese. Bosnia retains its assembly under Ottoman sovereignty. Egypt has its own monarchy and parliament, and Britain retains control of canal defense. The sharif governs the Hejaz under nominal Ottoman sovereignty, while Ibn Saud rules independent Najd. Iran contests the terms of its British oil concession and keeps its neutrality between Russia and British India.
+
+## 1932–1935 — Manchuria splits the Crown in East Asia
+
+Japan has held Liaodong since 1895 and financed railways from its ports into southern Manchuria. The Depression cuts silk exports and increases pressure to secure markets and raw materials. Nanjing imposes new customs inspections on Japanese railway freight in 1932, and Japanese army commanders use the dispute to expand the occupation beyond the concession. They establish Manchukuo in 1933. A truce in 1934 freezes the southern perimeter, China maintains its claim, and Puyi becomes emperor in 1935. Civilian ministers in Tokyo depend on the army to administer the territory, while exporters need credit and access to Chinese markets. Korean resistance continues under Japanese rule.
+
+Chiang Kai-shek's government in Nanjing needs the customs revenue and western loans it inherited. Its break with Communist and labor organizers secured support from merchants and provincial commanders and strengthened a rival movement in the countryside. By late 1935 Communist forces under Mao Zedong and other leaders have regrouped in Shaanxi after losing their southern bases. Nanjing faces demands from northern commanders to resist Japan and pressure from its lenders to keep customs payments flowing. Britain and Germany uphold China's commercial association with the Crown, while Japan points to its separate regional naval pact. The Mongolian republic, established after the Bogd Khan's death in 1924, fears a similar expansion on its frontier. It signs a regional Red defense agreement with Moscow in 1934 covering attacks on Mongolia and receives railway and military credits.
+
+The Nguyễn government in Vietnam protects its customs independence and trades with France. Cambodia's royal government wins an elected advisory council and more control over local taxes while remaining a French protectorate. Siam's 1932 constitutional settlement makes its assembly a new factor in trade and border negotiations. The Philippines inaugurates a self-governing commonwealth under Manuel Quezon in 1935, with Washington retaining defense responsibilities during the transition. Australia governs its own Pacific defense spending and presses London for assurances about Japanese expansion.
+
+## 1932–1935 — Depression politics in Africa and the Americas
+
+Morocco's sultan keeps the monarchy independent by bargaining over debt and trade and limiting Spanish activity to existing privileges around the enclaves. Spain and Rif communities still dispute access beyond Melilla. The Tunisian bey faces competing Italian and French lenders and constitutional demands from the Destour movement. In Algeria, local councils seek equal legal status and resist cuts to public works. Wassoulou remains independent and uses its trade with French ports to negotiate new credit after prices fall. In British West Africa, cocoa growers demand lower transport charges, and Britain restores the Ashanti Confederacy under colonial rule in 1935. The Union of South Africa retains its own decision on overseas deployments. Belgian Congo relies on mining concessions and continues to face disputes over labor conditions.
+
+Franklin D. Roosevelt wins the U.S. election in 1932 and uses federal relief and bank reform to respond to the Depression. Court challenges to industrial regulation and disputes with state governors complicate recovery. Union organizers and employers contest who will set wages and working conditions ahead of the 1936 election. The Atlantic association still covers trade and maritime security near the Americas. Washington controls its own procurement, the canal and its commitments in the Pacific.
+
+In Mexico, Lázaro Cárdenas wins office in 1934 and expands land redistribution. By late 1935 oil unions are pressing wage claims against foreign companies, and the government must weigh enforcement against the loss of export earnings. In Cuba, the collapse of sugar prices helps bring down Machado and leaves a contest among the army, civilian parties and unions. Brazil under Getúlio Vargas uses labor regulation and state purchases to build domestic industry. Argentina's exporters depend more heavily on British preferences, while Buenos Aires mediates the 1935 ceasefire between Bolivia and Paraguay.
+
+## 1935 — The balance of industry and arms
+
+France's advantage in the air comes from three decades of linked investment in engines, airframes, pilot training and repair. The 1935 plan orders all-metal monoplanes and a family of twin-engine aircraft for transport, reconnaissance and bombing. Common parts and instruments let civilian repair shops support squadrons, and regular postal flying provides experience in radio navigation and poor weather. France can field and service a large modern air force. Its factories need imported metals, its squadrons need fuel, and the congress has to choose how much industrial capacity to divert from civilian production.
+
+Germany has the stronger continental heavy industry and the largest ready army on the western and central European frontiers. It fields modern aircraft of its own and puts more of its investment into rail transport, armored vehicles and artillery. Britain has the strongest navy, with demands at home, Suez and in the Pacific. The Russian federation has manpower, coal and grain and is rebuilding industry under Viktor Chernov's coalition. Its regional governments defend their budgets and autonomy, and its long rail network still limits how quickly it can move those resources. The United States has the largest potential industrial contribution to a war and controls when and where it commits it.
+
+## 1 January 1936 — The game begins
+
+The great powers start at peace. Wilhelm's demand for a binding vote in Bohemia's German-speaking districts is the main risk of a European war. The 1919 ban on foreign garrisons and troop transit in Poland remains in force, and Kyiv's claim to Lviv makes Warsaw more receptive to Berlin. Spain is heading toward an election with a divided army and a divided labor movement. Italian troops wait on Ethiopia's borders, and China faces a choice between internal conflict and cooperation against Japan.
+
+| Major power | Alignment and starting decision |
+|---|---|
+| **French Commune** | Leads **Red**. Blum has to divide credit and aircraft production among domestic needs, the Bohemian government and partners seeking help in Poland, Spain and Ethiopia. |
+| **Russian Federation** | **Red** defense member. Chernov's coalition can invest in western railways, strengthen its regional pact with Mongolia or preserve the budgets that hold the federation together. |
+| **German Empire** | Leads **Crown**. Wilhelm II and Brüning face an SPD challenge over spending. Berlin can pursue autonomy talks with Prague or press for a binding plebiscite. Polish military transit is a separate bargaining objective. |
+| **Britain** | **Crown** regional partner for North Sea naval defense. Baldwin must weigh the fleet ceiling against Suez, Ireland and India's move toward provincial elections. |
+| **United States** | **Crown** regional partner for western Atlantic maritime security. Roosevelt faces a domestic election and has a separate decision over commitments in the Pacific. |
+| **Italy** | **Crown** regional partner for its own waters and Mediterranean shipping. Federzoni must decide whether to invade Ethiopia, accept arbitration or reduce the spending that supports the campaign. The dispute with Istanbul over cooperation persists. |
+| **Japan** | **Crown** regional naval partner in East Asia. Tokyo must balance civilian trade and credit against army demands to expand beyond Manchukuo. |
+| **Republic of China** | **Crown** commercial associate. Nanjing can defend its borrowing terms, seek new support, or negotiate a temporary front with its domestic opponents against Japan. |
+| **Ottoman Empire** | **Crown** commercial associate and arms customer. Istanbul needs to satisfy provincial demands over oil and taxes while bargaining for control of the Straits and protection for Ottoman shipping. |
+
+### What bloc membership means in play
+
+The diplomacy screen shows each country's bloc and treaty status. A call to arms comes through a treaty decision. Deploying allied forces through a third country also requires transit rights.
+
+| Treaty status | What players can call on |
+|---|---|
+| **Defense member** | An attack across a recognized frontier opens a defense vote for the attacked country and its treaty partners. Each partner chooses to enter the war, send material aid or stand aside. Standing aside costs trust and can jeopardize joint procurement. |
+| **Regional partner** | A defense vote is available to the signatories for attacks covered by their regional agreement. The interface shows the area and commitment, such as North Sea naval defense or defense of Mongolia against a cross-border attack. |
+| **Commercial associate** | Trade preferences, clearing agreements, loans and contracted equipment. Troop commitments require a new military agreement or a separate intervention vote. |
+
+**Red at the start.** France, the Russian Federation, Bohemia, Saxony and sovereign Ukraine are defense members. Mongolia has a regional pact with Moscow. Kyiv can use its grain, coal and Black Sea ports to bargain for factory and railway investment. Bohemia brings arms works, and Saxony brings machine-tool factories. Each government keeps its own budget and decides on entry into a war.
+
+**Crown at the start.** Germany has land defense agreements with Austria and Hungary. Britain, Italy, Japan and the United States have regional agreements. China, the Ottoman Empire and Bulgaria have commercial ties. If Italy attacks Ethiopia or Japan renews its war with China, the offensive opens a treaty review. Other Crown governments can mediate, volunteer support or suspend the aggressor's treaty privileges.
+
+### The Great Reckoning
+
+The main route to the Great Reckoning runs through Bohemia. Berlin can accept a negotiated settlement on language and district autonomy or issue an ultimatum for a binding vote on transferring territory. If Prague refuses and Germany intervenes, Bohemia can call for Red defense votes. Polish military transit is a secondary route to the war. A German ultimatum there can lead to intervention, while Warsaw can also bargain for a Crown guarantee of its own frontier as leverage in the Lviv dispute. Poland begins neutral and needs a defense guarantee or a separate vote abroad to bring a great power into a war on its side.
+
+The Great Reckoning begins when force in either dispute puts Germany at war directly with France or the Russian Federation. A local war can stay local if Paris and Moscow stop at material support. Britain decides whether to enter under the North Sea agreement if the war reaches its protected waters or shipping. Italian and Japanese offensives can divide the Crown and change which governments are willing to aid Berlin. They remain separate theaters unless players make the decisions that link them to the European war.
+
+### Decisions due in 1936
+
+- **January, the Warsaw rail conference.** Warsaw weighs French credit against German trade concessions and a possible defense guarantee that would strengthen its position in the Lviv dispute. Kyiv can put its territorial claim into mediation. Polish military transit would give Berlin a route toward the Russian frontier and force a new defense debate in Paris and Moscow.
+- **March, the Spanish election.** The vote decides who gets the first chance to form a government. Relief spending, Catalan autonomy, officer appointments and the unions' response determine whether the new cabinet can hold the republic together.
+- **Spring, the Ethiopian talks.** Ethiopia seeks guarantees for its borders. Italy wants concessions before withdrawing its troops. London must decide how it will treat Italian military freight through Suez if negotiations fail.
+- **May, the North Sea fleet review.** Berlin wants more room to replace ships. Britain wants an enforceable ceiling and assurances about Crown involvement in German continental disputes.
+- **Midyear, China's northern policy.** Nanjing has to answer commanders demanding resistance to Japan and negotiate with the Communist bases. Provincial cooperation could produce a common front, while failed talks leave separate commands facing Manchukuo.
+- **Midyear, the Bohemian districts.** Prague's budget and language offer goes to the district councils. Berlin is pressing for a plebiscite, Dresden's unions want a local settlement, and Vienna wants to keep the railways open.
+- **Later in the year, Mexico's oil dispute.** The government has to respond to demands for a binding wage settlement. The companies can accept arbitration or challenge it and put their concessions at risk.
+- **November, the American election.** Voters decide between competing recovery programs. The next administration must decide how much to spend on Atlantic defense, the Pacific fleet and domestic relief.
+
+### Starting ideology slots
+
+Use HOI4's four vanilla ruling groups. The political screen can use local descriptions such as council socialism, federal socialism and imperial monarchism. Bloc membership and eligibility for a call to arms come from the treaties above. For additional starting tags, use the vanilla 1936 ruling group as the default.
+
+| Tag | Ruling slot | Government at the start |
+|---|---|---|
+| `FRA` French Commune | `communism` | Blum's council-socialist federation with public ownership and a national plan. |
+| `SOV` Russian Federation | `communism` | Chernov's federal socialist coalition of agrarians and Social Democrats. |
+| `GER` German Empire | `neutrality` | Wilhelm II's imperial monarchy, with Brüning responsible to the Kaiser and dependent on the Reichstag for funds. |
+| `ITA` Italy | `neutrality` | Victor Emmanuel III's monarchy with Federzoni's nationalist ministry and its conservative parliamentary majority. |
+
+| Ruling slot | Other starting tags | Government basis |
+|---|---|---|
+| `communism` | `CZE` Bohemia, `SAX` Saxony, `UKR` Ukraine, `MON` Mongolia, `PRC` Chinese Communist territories | Socialist republics or organized Communist administrations. |
+| `democratic` | `ENG` Britain, `IRE` Ireland, `SPR` Spain, `BEL` Belgium, `SWI` Switzerland, `DEN` Denmark, `SWE` Sweden, `FIN` Finland, `LIT` Lithuania | Elected governments. |
+| `democratic` | `CRO` Croatia, `SLV` Slovenia, `EGA` Eastern Galicia, `GEO` Georgia, `ARM` Armenia, `AZR` Azerbaijan | Elected assemblies and parliamentary coalitions. |
+| `democratic` | `USA` United States, `COL` Colombia, `PAN` Panama, `PAR` Paraguay, `AST` Australia, `SAF` South Africa, `PHI` Philippines | Elected republican, dominion or commonwealth governments. South Africa's parliamentary franchise is limited by race. |
+| `neutrality` | `AUS` Austria, `HUN` Hungary, `BUL` Bulgaria, `ROM` Romania, `SER` Serbia, `GRE` Greece, `POL` Poland, `POR` Portugal | Palace-led monarchies or conservative governments with restricted parliamentary authority. |
+| `neutrality` | `TUR` Ottoman Empire, `EGY` Egypt, `SAU` Najd, `PER` Iran, `AFG` Afghanistan, `BUK` Bukhara, `KHI` Khiva, `MOR` Morocco, `TUN` Tunisia, `ETH` Ethiopia, `WSL` Wassoulou | Ruling dynasties and traditional monarchies. |
+| `neutrality` | `JAP` Japan, `MAN` Manchukuo, `CHI` Republic of China, `VIN` Vietnam, `CAM` Cambodia, `SIA` Siam, `RAJ` British India | Imperial cabinets, Nationalist tutelage, palace or military-led governments and the British viceroyalty. |
+| `neutrality` | `MEX` Mexico, `CUB` Cuba, `BRA` Brazil, `ARG` Argentina, `BOL` Bolivia | Dominant-party, army-backed or restricted-franchise governments. |
+
+The `fascism` slot is available for routes that put a fascist mass party in power. `EGA` and `WSL` are proposed custom IDs. Crimea, Belarus, the Latvian and Estonian regions, Kazakhstan and Turkestan use `SOV` at the start. Bosnia and the Hejaz use `TUR`, and Korea uses `JAP`.
 
 ## Historical references
 
