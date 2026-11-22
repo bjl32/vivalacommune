@@ -86,17 +86,17 @@
 - [x] `common/countries/{Eastern Galicia,Wassoulou}.txt`：颜色 + `graphical_culture`（必需，注册 tag 时游戏会去找这个文件）
 - [x] `localisation/english|simp_chinese/` 骨架：新 tag 国名，统一 `VLC_` 前缀
 - [x] `docs/api-index.md`：安装目录 `documentation/*.md` 里本项目会用到的条目索引 + 已踩过的坑
-- [x] `tools/smoke.ps1`：清 `error.log` → 起游戏 → 抓 `[ERROR]`；配 `tools/smoke.cmd` / `tools/install-dev.cmd` 包装（`-ExecutionPolicy Bypass`，绕开签名/策略限制）
+- [x] `tools/smoke.ps1`：清日志 → 起游戏并验证进程存活 → 按消息文本分类引擎错误（`error.log` 没有 `[ERROR]` 前缀）+ `tools/smoke-ignore.txt` 逐条豁免；配 `.cmd` 包装（`-ExecutionPolicy Bypass`）
 - [x] `tools/sign-scripts.ps1`：可选的自签名路径（自签代码签名证书 + 当前用户信任 + 签名，`-Untrust` 可撤销）
 - [x] `tools/install-dev.sh` / `tools/smoke.sh`：Linux/macOS 等价的安装与冒烟路径（维护者用 Linux）；`.gitattributes` 把 `.sh` 固定为 LF
 - [x] `docs/open-questions.md`
-- [x] **smoke 实跑通过**（2026-11-21）：`error.log: 44 lines, 0 [ERROR]` → `PASS`
+- [x] **smoke 实跑通过**（2026-11-22 用新判据复验）：`44 lines, 9 matching engine-error patterns, 9 waived` → `PASS`（9 条全部是其他 workshop mod 的 `supported_version` 与 DLC 音效缺失，已逐条记录理由）
 
 **移出 Phase 1（依赖州与历史，归入 Phase 2）**：1936 书签、各国 `history/countries`、国旗与肖像。理由：书签要显示正确的国家就得先有首都与领土，空壳书签只会误导。
 
 **Gate 1**
 - [x] 启动器里能看到并启用 mod，无缺依赖报错（2026-11-21 实跑）
-- [x] `error.log` 无 `[ERROR]`：44 行、0 条
+- [x] `error.log` 无**未豁免**的引擎错误：44 行中 9 条命中、9 条均在 `tools/smoke-ignore.txt` 里带理由豁免
 - [ ] 进 1936 后目标国家在地图上可见 —— **推迟到 Phase 2**：现在没有州归属，`EGA`/`WSL` 只是注册在册、没有领土，看国家界面没有意义；"地图上存在"这条只有在州分配完成后才可验
 - 已知项：`missing localisation` 告警不计入失败（Phase 2 补全国名后自然消失）
 
@@ -123,7 +123,7 @@
 **Gate 2**
 - 开局地图与 `docs/state-map.md` 逐条对照无偏差（截图存 `docs/screenshots/`）
 - 生产/人力/军力排序符合时间线描述
-- 跑满一年无 `[ERROR]`、无国家破产或消失
+- 跑满一年无未豁免的引擎错误、无国家破产或消失
 
 ---
 
@@ -140,7 +140,7 @@
       ⚠️ 抄 `rules/*.txt` 里 `type =` 的实际拼写（是 `call_to_war_rules`、`joining_rules`，**不是** `_documentation.md` 里的单数写法）
 - [ ] `common/on_actions/on_startup` + `common/scripted_effects/vlc_setup_factions.txt`：
       `create_faction_from_template` → `set_faction_leader` → `add_to_faction` 拉入成员
-- [ ] **商业关联不进 faction**：用 `guarantee` + opinion + 独立 decision 链表达（中国、奥斯曼、保加利亚）
+- [ ] **商业关联不进 faction，也不给 `guarantee`**：`guarantee` 在 HOI4 里等于自动参战，与时间线「仅商业往来」冲突。用贸易协定 + opinion + 信贷/军购 decision 表达；军事介入必须走**独立的 intervention decision**（中国、奥斯曼、保加利亚）
 - [ ] FI（阵营倡议）当"信任"货币：旁观者用 `add_faction_influence_score` 扣影响力，比自造 trust 变量更省
 - [ ] 三元条约状态仍需 flag（`vlc_treaty` / `vlc_bloc`）作为**查询层**，但事实来源是 faction 成员关系
 
@@ -229,7 +229,7 @@
 
 | 阶段 | 状态 | 开始 | 完成 | 备注 |
 |---|---|---|---|---|
-| 1 骨架与盘点 | 完成 | 2026-11-21 | 2026-11-21 | smoke PASS（44 行 / 0 error）；地图可见性随 Phase 2 一起验 |
+| 1 骨架与盘点 | 完成 | 2026-11-21 | 2026-11-22 | smoke 判据按 review 重写后复验 PASS；地图可见性随 Phase 2 一起验 |
 | 2 1936 开局世界 | 未开始 | | | 依赖 1 |
 | 3 政治·阵营·条约层 | 未开始 | | | 原生 faction 框架已核实可用 |
 | 4 内容层 | 未开始 | | | 依赖 3 |
@@ -269,7 +269,9 @@ vivalacommune/
 │  ├─ open-questions.md
 │  └─ screenshots/
 ├─ tools/
-│  └─ smoke.ps1                # P1
+│  ├─ install-dev.*  smoke.*      # .ps1 / .cmd(Windows) / .sh(Linux,macOS)
+│  ├─ _lib.*                     # 路径探测（安装目录 ↔ 用户目录配对）
+│  └─ smoke-ignore.txt           # 引擎错误豁免清单（每条带理由）
 ├─ common/
 │  ├─ country_tags/
 │  ├─ countries/

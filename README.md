@@ -42,12 +42,19 @@ tools\install-dev.cmd
 rem then in the launcher: Mods -> enable "Viva la Commune (dev)" -> Play
 ```
 
-Smoke test — the gate for every phase is "no `[ERROR]` lines":
+Smoke test — the gate for every phase is "no unwaived engine errors". Note that HOI4's
+`error.log` has no `[ERROR]` prefix; lines look like
+`[22:29:03][no_game_date]: Could not load sound file '...'`, so the scripts classify by
+message text and take explicit waivers from `tools/smoke-ignore.txt`:
 
 ```bat
-tools\smoke.cmd -Clear -Launch     rem clear the log + start the game with -debug
+rem clear the log, start the game with -debug, and verify the process stays up
+tools\smoke.cmd -Clear -Launch
+
 rem ... get to the main menu, or load 1936, then quit the game
-tools\smoke.cmd                    rem exit 0 = clean, 1 = [ERROR] lines, 2 = no log
+
+rem exit 0 = clean, 1 = unwaived errors, 2 = cannot evaluate (no log / stale / dead launch)
+tools\smoke.cmd
 ```
 
 Unregister the dev install with `tools\install-dev.cmd -Remove`.
@@ -59,17 +66,26 @@ If you prefer calling the `.ps1` files directly, run them as
 The same two scripts exist as POSIX `sh`, so no PowerShell is involved:
 
 ```sh
-bash tools/install-dev.sh     # writes the .mod into the XDG user data folder
+# writes the .mod into the user-data folder that matches the detected install
+bash tools/install-dev.sh
 # launcher -> Mods -> enable "Viva la Commune (dev)" -> Play
 
-bash tools/smoke.sh -c -l     # clear the log + launch `hoi4 -debug`
-bash tools/smoke.sh           # exit 0 = clean, 1 = [ERROR] lines, 2 = no log
+# clear the log, launch `hoi4 -debug`, verify it stayed up
+bash tools/smoke.sh -c -l
+
+# exit 0 = clean, 1 = unwaived errors, 2 = cannot evaluate
+bash tools/smoke.sh
 ```
 
-- The user data folder follows XDG: `$XDG_DATA_HOME/Paradox Interactive/Hearts of Iron IV`,
-  falling back to `~/.local/share/Paradox Interactive/Hearts of Iron IV`. Override with `--user-dir`.
-- The game binary is auto-detected in the usual Steam library locations (including the
-  Flatpak path); override with `-g/--game-dir`.
+- The user-data folder is paired with the detected install: XDG for a normal Steam
+  install, `~/.var/app/com.valvesoftware.Steam/.local/share/...` for the Flatpak build,
+  `~/Documents/Paradox Interactive/...` on macOS. Override with `--user-dir`.
+- The game binary is auto-detected across Steam, Flatpak and the macOS `.app` bundle;
+  override with `-g/--game-dir`.
+- `-l` waits 5 s (`-w N` to change) and fails with exit 2 if the process already died,
+  so a launch that never started cannot be mistaken for a clean run.
+- Waivers live in `tools/smoke-ignore.txt` — one extended regex per line, each with a
+  written reason. Anything not waived fails the gate.
 - `bash tools/install-dev.sh --remove` unregisters the mod.
 - **Paths are case-sensitive on Linux.** A folder or file name that differs from the
   vanilla spelling (`common/Country_tags/` instead of `common/country_tags/`) works on
@@ -102,7 +118,10 @@ common/countries/      colour + graphical culture for those tags
 docs/                  tag-audit.md, api-index.md, open-questions.md
 history/               per-country history, states, OOB (empty until Phase 2)
 localisation/          english + simp_chinese
-tools/                 install-dev.ps1, smoke.ps1
+tools/                 install-dev / smoke, in four flavours:
+                         .ps1  PowerShell      .cmd  wrappers (bypass execution policy)
+                         .sh   POSIX shell     _lib.*  shared path detection
+                       smoke-ignore.txt   waivers for the error-log gate
 descriptor.mod         mod manifest (supported_version 1.20.*)
 ```
 

@@ -1,0 +1,15 @@
+# Lines in HOI4's error.log that this project does not treat as failures.
+#
+# One extended regex per line, matched against the whole log line (grep -E on Linux,
+# .NET regex on Windows). Lines starting with "#" are comments.
+#
+# Rule: every waiver needs a reason, and the reason must not be "the gate was red".
+# If it is our file in the message, fix the error instead of waiving it.
+
+# Other workshop mods in the local playset declare a supported_version this patch
+# rejects. Not ours - drop this waiver once the playset is clean.
+Invalid supported_version in  file: mod/ugc_
+
+# Vanilla/DLC sound definition points at sfx_ui_sd_module_turrent_01 while the
+# asset on disk is ..._turret_01. Present without this mod loaded.
+Could not load sound file

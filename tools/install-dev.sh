@@ -10,17 +10,21 @@
 #   tools/install-dev.sh --user-dir DIR  # non-standard HOI4 user data folder
 #   tools/install-dev.sh --repo DIR      # point at another checkout
 #
-# The HOI4 user data folder is $XDG_DATA_HOME/Paradox Interactive/Hearts of Iron IV,
-# falling back to ~/.local/share/Paradox Interactive/Hearts of Iron IV.
+# The user-data folder is paired with the detected install: Flatpak Steam keeps both
+# inside ~/.var/app/com.valvesoftware.Steam, macOS keeps the data in ~/Documents.
+# Override with --user-dir when the detection guesses wrong.
 
 set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+. "$SCRIPT_DIR/_lib.sh"
 
 REMOVE=0
 REPO=""
 USER_DIR=""
 
 usage() {
-    sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ $# -gt 0 ]; do
@@ -34,16 +38,17 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 [ -n "$REPO" ] || REPO=$(dirname -- "$SCRIPT_DIR")
 
-if [ -z "$USER_DIR" ]; then
-    if [ -n "${XDG_DATA_HOME:-}" ]; then
-        USER_DIR="$XDG_DATA_HOME/Paradox Interactive/Hearts of Iron IV"
-    else
-        USER_DIR="$HOME/.local/share/Paradox Interactive/Hearts of Iron IV"
-    fi
+# The launcher resolves "path" in its own context, so a relative checkout path points
+# at the wrong place (or nowhere). Always store an absolute path.
+if [ ! -d "$REPO" ]; then
+    printf 'error: %s is not a directory\n' "$REPO" >&2
+    exit 1
 fi
+REPO=$(CDPATH= cd -- "$REPO" && pwd -P)
+
+[ -n "$USER_DIR" ] || USER_DIR=$(pdx_resolve_user_dir)
 
 MOD_DIR="$USER_DIR/mod"
 MOD_FILE="$MOD_DIR/vivalacommune.mod"
@@ -59,7 +64,7 @@ if [ "$REMOVE" -eq 1 ]; then
 fi
 
 if [ ! -f "$REPO/descriptor.mod" ]; then
-    printf "error: %s has no descriptor.mod - pass --repo <path>\n" "$REPO" >&2
+    printf 'error: %s has no descriptor.mod - pass --repo <path>\n' "$REPO" >&2
     exit 1
 fi
 
@@ -74,4 +79,4 @@ EOF
 printf 'wrote    %s\n' "$MOD_FILE"
 printf 'path     %s\n\n' "$REPO"
 printf 'Next: start HOI4 -> launcher -> Mods -> enable "Viva la Commune (dev)" -> Play.\n'
-printf 'Then run: bash tools/smoke.sh\n'
+printf 'Then run: bash tools/smoke.sh -c -l\n'

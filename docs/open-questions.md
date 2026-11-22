@@ -14,14 +14,11 @@ decide deliberately.
    call*, not *whether the called joins*. If the engine always drags members in,
    the timeline's three-way response (join / material aid / stand aside) must go
    through `scripted_diplomatic_actions` + events instead.
-3. **Commercial associates and guarantees.** HOI4's `guarantee` means automatic
-   war entry, which is wrong for China / the Ottomans / Bulgaria. Likely they get
-   opinion + decisions only — confirm no mechanic is lost.
-4. **Polish transit rights.** The 1919 settlement bans foreign garrisons and troop
+3. **Polish transit rights.** The 1919 settlement bans foreign garrisons and troop
    transit through Poland. HOI4 has no directional transit: "German troops may use
    the Warsaw–Brest line but may not attack through it" has to be faked with
    military access plus flag-gated scripts.
-5. **FI as a trust currency.** Using Faction Initiative / influence as the "standing"
+4. **FI as a trust currency.** Using Faction Initiative / influence as the "standing"
    that decays when a partner stands aside is cheap and native, but players may read
    it as a generic faction score. Needs distinct UI copy.
 
@@ -31,3 +28,12 @@ decide deliberately.
 - **Map**: no `map/provinces.bmp` edits; borders are state ownership + cores.
 - **Factions**: native faction templates, not `create_faction`.
 - **`on_war_declared`**: does not exist; use `on_declare_war`.
+- **Commercial associates get no `guarantee`.** A guarantee is a standing defensive
+  commitment — it drags the guarantor into any war touching the guaranteed country —
+  which contradicts the timeline's commercial-only status for China, the Ottomans and
+  Bulgaria. Their ties are trade + opinion + credit/arms decisions; military
+  intervention needs its own decision, matching the "What bloc membership means"
+  table in `timeline.md`.
+- **The smoke gate classifies log lines instead of matching a marker.** `error.log` has
+  no `[ERROR]` prefix (lines look like `[22:29:03][no_game_date]: ...`), so the scripts
+  match message text and accept explicit, reasoned waivers from `tools/smoke-ignore.txt`.

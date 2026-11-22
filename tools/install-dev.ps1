@@ -1,17 +1,17 @@
 <#
 .SYNOPSIS
-    Register this working copy as a HOI4 mod (dev install / uninstall).
+    Register this working copy as a HOI4 mod (Windows dev install).
 
 .DESCRIPTION
-    Writes "%USERPROFILE%\Documents\Paradox Interactive\Hearts of Iron IV\mod\vivalacommune.mod"
-    pointing at this repository, so the launcher picks up the mod without copying
-    files around. Re-run it any time the repo moves.
+    Writes "%Documents%\Paradox Interactive\Hearts of Iron IV\mod\vivalacommune.mod"
+    pointing at this repository, so the launcher picks up the mod without copying files
+    around. Re-run it any time the repo moves.
 
 .PARAMETER Remove
     Delete the .mod file instead of writing it.
 
 .PARAMETER UserDir
-    HOI4 user data folder. Defaults to the standard Documents path.
+    HOI4 user data folder. Defaults to the Documents path.
 
 .PARAMETER RepoPath
     Repository root to point at. Defaults to the parent of this script.
@@ -25,11 +25,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Evaluated in the body, not in the param block: $PSScriptRoot is empty while
-# param defaults are evaluated when the script runs under -File.
 if (-not $PSScriptRoot) { $PSScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path }
+. (Join-Path $PSScriptRoot '_lib.ps1')
+
 if (-not $RepoPath) { $RepoPath = Split-Path -Parent $PSScriptRoot }
-if (-not $UserDir)  { $UserDir  = Join-Path $env:USERPROFILE 'Documents\Paradox Interactive\Hearts of Iron IV' }
+if (-not $UserDir)  { $UserDir  = Get-PdxUserDir }
 
 $modDir  = Join-Path $UserDir 'mod'
 $modFile = Join-Path $modDir 'vivalacommune.mod'
@@ -47,6 +47,10 @@ if ($Remove) {
 if (-not (Test-Path -LiteralPath (Join-Path $RepoPath 'descriptor.mod'))) {
     throw "RepoPath '$RepoPath' has no descriptor.mod - point -RepoPath at the repository root."
 }
+
+# The launcher resolves "path" in its own context: a relative path such as "checkout"
+# points at the launcher's working directory, not at the mod. Store an absolute path.
+$RepoPath = (Resolve-Path -LiteralPath $RepoPath).ProviderPath
 
 New-Item -ItemType Directory -Force -Path $modDir | Out-Null
 
