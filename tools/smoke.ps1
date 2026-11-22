@@ -57,6 +57,14 @@ if (-not $UserDir) { $UserDir = Get-PdxUserDir }
 $logDir  = Join-Path $UserDir 'logs'
 $log     = Join-Path $logDir 'error.log'
 $session = Join-Path $logDir '.smoke-session'
+$startMarker = Join-Path $logDir '.smoke-start'
+
+function Start-SmokeSession {
+    New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+    $started = (Get-Date).ToUniversalTime().ToString('o')
+    Set-Content -LiteralPath $session -Value "started=$started"
+    Set-Content -LiteralPath $startMarker -Value $started
+}
 
 # Message text that indicates a real engine problem. Deliberately narrow, but it has to
 # cover the diagnostics this build actually emits: bad descriptors, unknown
@@ -66,27 +74,21 @@ $severity = @(
     '\b(Error|ERROR):',
     'unknown (trigger|effect|command|modifier|token|definition)',
     'could not (find|load|parse|open)',
-    'failed to (load|parse|open)',
+    'failed to (load|parse|open|create id)',
     'invalid (supported_version|scope)',
     'duplicate (id|identifier|definition|token|key|name)'
 ) -join '|'
 
-# "Duplicate of <entity> added to entity system" is deliberately NOT matched: that is a
-# repeated registration, not an id collision. The collision form reads "Duplicate ID: ..."
-
 if ($Clear) {
     New-Item -ItemType Directory -Force -Path $logDir | Out-Null
     [System.IO.File]::WriteAllText($log, '')
-    Remove-Item -LiteralPath $session -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $session, $startMarker -Force -ErrorAction SilentlyContinue
     Write-Host "cleared  $log"
 }
 
 if ($Manual) {
-    New-Item -ItemType Directory -Force -Path $logDir | Out-Null
-    Set-Content -LiteralPath $session -Value @(
-        'manual=1',
-        "started=$((Get-Date).ToUniversalTime().ToString('o'))"
-    )
+    Start-SmokeSession
+    Add-Content -LiteralPath $session -Value 'manual=1'
     Write-Host "recorded a manual session in $session"
     Write-Host ''
     Write-Host 'Start HOI4 through Steam (do not run the binary directly), load the mod,'
@@ -101,12 +103,9 @@ if ($Launch) {
     $exe = Join-Path $GameDir 'hoi4.exe'
     if (-not (Test-Path -LiteralPath $exe)) { throw "hoi4.exe not found under $GameDir" }
 
+    Start-SmokeSession
     Write-Host "launching $exe -debug"
     Write-Host 'the check waits for the game to exit; quit through the main menu when done'
-    Set-Content -LiteralPath $session -Value @(
-        "started=$((Get-Date).ToUniversalTime().ToString('o'))"
-    )
-
     $proc = Start-Process -FilePath $exe -ArgumentList '-debug' -PassThru -Wait
     $code = $proc.ExitCode
     Add-Content -LiteralPath $session -Value @(
@@ -145,8 +144,13 @@ if (-not (Test-Path -LiteralPath $log)) {
     exit 2
 }
 
-# An empty log is never a pass: either the game never wrote it, or the launch died.
 $logItem = Get-Item -LiteralPath $log
+if (-not (Test-Path -LiteralPath $startMarker -PathType Leaf) -or
+    $logItem.LastWriteTimeUtc -le (Get-Item -LiteralPath $startMarker).LastWriteTimeUtc) {
+    Write-Host 'error: error.log was not updated during the recorded session' -ForegroundColor Red
+    exit 2
+}
+
 if ($logItem.Length -eq 0) {
     Write-Host 'error: error.log is empty - the game has not written it' -ForegroundColor Red
     exit 2

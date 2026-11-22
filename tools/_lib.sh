@@ -20,10 +20,9 @@ pdx_default_user_dir() {
     fi
 }
 
-# Flatpak Steam maps HOME into ~/.var/app/com.valvesoftware.Steam, so a HOI4 run
-# from the Flatpak build writes its logs there, not into the host ~/.local/share.
-pdx_flatpak_user_dir() {
-    printf '%s\n' "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Paradox Interactive/Hearts of Iron IV"
+pdx_has_flatpak_steam() {
+    [ -d "$HOME/.var/app/com.valvesoftware.Steam" ] ||
+        flatpak info com.valvesoftware.Steam >/dev/null 2>&1
 }
 
 # Find the HOI4 install folder. Prints the path and returns 0 when found.
@@ -36,7 +35,8 @@ pdx_find_game() {
         "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Hearts of Iron IV" \
         "$HOME/Library/Application Support/Steam/steamapps/common/Hearts of Iron IV"
     do
-        if [ -x "$candidate/hoi4" ] || [ -x "$candidate/hoi4.app/Contents/MacOS/hoi4" ]; then
+        if pdx_binary "$candidate" >/dev/null &&
+            { [ "${1:-auto}" = auto ] || [ "$(pdx_install_kind "$candidate")" = "$1" ]; }; then
             printf '%s\n' "$candidate"
             return 0
         fi
@@ -55,28 +55,27 @@ pdx_binary() {
     fi
 }
 
-# User-data folder that belongs to the given install folder.
-pdx_user_dir_for_game() {
-    case "$1" in
-        *".var/app/com.valvesoftware.Steam"*) pdx_flatpak_user_dir ;;
-        *)                                    pdx_default_user_dir ;;
-    esac
-}
-
-# "flatpak" when the install lives inside the Flatpak sandbox, else "direct".
-# A Flatpak binary must not be launched from the host: it would run outside the
-# sandbox and write its log somewhere other than the folder we are watching.
 pdx_install_kind() {
-    case "$1" in
-        *".var/app/com.valvesoftware.Steam"*) printf 'flatpak\n' ;;
-        *)                                    printf 'direct\n' ;;
+    physical=$(CDPATH= cd -- "$1" 2>/dev/null && pwd -P) || physical=''
+    case "$1/:$physical/" in
+        */.var/app/com.valvesoftware.Steam/*) printf 'flatpak\n' ;;
+        *) printf 'native\n' ;;
     esac
 }
 
-# Best guess at the user-data folder: pair it with a detected install when possible.
-pdx_resolve_user_dir() {
-    if game=$(pdx_find_game); then
-        pdx_user_dir_for_game "$game"
+pdx_default_runtime() {
+    if [ -n "$1" ]; then
+        pdx_install_kind "$1"
+    elif pdx_has_flatpak_steam; then
+        printf 'flatpak\n'
+    else
+        printf 'native\n'
+    fi
+}
+
+pdx_user_dir_for_runtime() {
+    if [ "$1" = flatpak ]; then
+        printf '%s\n' "$HOME/.var/app/com.valvesoftware.Steam/data/Paradox Interactive/Hearts of Iron IV"
     else
         pdx_default_user_dir
     fi

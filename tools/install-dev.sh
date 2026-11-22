@@ -9,6 +9,7 @@
 #   tools/install-dev.sh --remove        # uninstall
 #   tools/install-dev.sh --user-dir DIR  # non-standard HOI4 user data folder
 #   tools/install-dev.sh --repo DIR      # point at another checkout
+#   tools/install-dev.sh --runtime flatpak  # use Flatpak Steam's XDG data folder
 #
 # The user-data folder is paired with the detected install: Flatpak Steam keeps both
 # inside ~/.var/app/com.valvesoftware.Steam, macOS keeps the data in ~/Documents.
@@ -22,9 +23,10 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 REMOVE=0
 REPO=""
 USER_DIR=""
+RUNTIME=auto
 
 usage() {
-    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ $# -gt 0 ]; do
@@ -32,11 +34,17 @@ while [ $# -gt 0 ]; do
         -r|--remove)   REMOVE=1 ;;
         --repo)        shift; REPO="${1:-}" ;;
         --user-dir)    shift; USER_DIR="${1:-}" ;;
+        --runtime)     shift; RUNTIME="${1:-}" ;;
         -h|--help)     usage; exit 0 ;;
         *)             printf 'unknown argument: %s\n\n' "$1" >&2; usage; exit 2 ;;
     esac
     shift
 done
+
+case "$RUNTIME" in
+    auto|native|flatpak) ;;
+    *) printf 'error: --runtime must be native or flatpak\n' >&2; exit 2 ;;
+esac
 
 [ -n "$REPO" ] || REPO=$(dirname -- "$SCRIPT_DIR")
 
@@ -48,7 +56,13 @@ if [ ! -d "$REPO" ]; then
 fi
 REPO=$(CDPATH= cd -- "$REPO" && pwd -P)
 
-[ -n "$USER_DIR" ] || USER_DIR=$(pdx_resolve_user_dir)
+if [ -z "$USER_DIR" ]; then
+    if [ "$RUNTIME" = auto ]; then
+        GAME_DIR=$(pdx_find_game) || GAME_DIR=''
+        RUNTIME=$(pdx_default_runtime "$GAME_DIR")
+    fi
+    USER_DIR=$(pdx_user_dir_for_runtime "$RUNTIME")
+fi
 
 MOD_DIR="$USER_DIR/mod"
 MOD_FILE="$MOD_DIR/vivalacommune.mod"

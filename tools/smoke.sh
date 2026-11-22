@@ -23,6 +23,7 @@
 #   -l, --launch            launch hoi4 -debug and wait for it to exit
 #   -M, --manual            record a manual session (Flatpak: start through Steam)
 #   -g, --game-dir DIR      HOI4 install dir (default: detect Steam / Flatpak / macOS)
+#       --runtime KIND     native or flatpak (default: detect)
 #   -u, --user-dir DIR      HOI4 user data dir (default: paired with the install dir)
 #   -i, --ignore FILE       waiver file (default: tools/smoke-ignore.txt)
 #   -m, --max N             how many error lines to print (default 25)
@@ -39,18 +40,16 @@ MAX=25
 GAME_DIR=""
 USER_DIR=""
 IGNORE=""
+RUNTIME=auto
 
 # Message text that indicates a real engine problem. Deliberately narrow, but it has to
 # cover the diagnostics this build actually emits: bad descriptors, unknown
 # trigger/effect, invalid scope, duplicate ids, unreadable files.
 SEVERITY='\[(ERROR|error)\]|[[:space:]](Error|ERROR):|(^|[[:space:]])Error:'
 SEVERITY="$SEVERITY|unknown (trigger|effect|command|modifier|token|definition)"
-SEVERITY="$SEVERITY|could not (find|load|parse|open)|failed to (load|parse|open)"
+SEVERITY="$SEVERITY|could not (find|load|parse|open)|failed to (load|parse|open|create id)"
 SEVERITY="$SEVERITY|invalid (supported_version|scope)"
 SEVERITY="$SEVERITY|duplicate (id|identifier|definition|token|key|name)"
-
-# "Duplicate of <entity> added to entity system" is deliberately NOT matched: that is a
-# repeated registration, not an id collision. The collision form reads "Duplicate ID: ..."
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -58,10 +57,11 @@ while [ $# -gt 0 ]; do
         -l|--launch)    LAUNCH=1 ;;
         -M|--manual)    MANUAL=1 ;;
         -g|--game-dir)  shift; GAME_DIR="${1:-}" ;;
+        --runtime)      shift; RUNTIME="${1:-}" ;;
         -u|--user-dir)  shift; USER_DIR="${1:-}" ;;
         -i|--ignore)    shift; IGNORE="${1:-}" ;;
         -m|--max)       shift; MAX="${1:-25}" ;;
-        -h|--help)      sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help)      sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *)              printf 'unknown argument: %s\n' "$1" >&2; exit 2 ;;
     esac
     shift
@@ -69,48 +69,57 @@ done
 
 [ -n "$IGNORE" ] || IGNORE="$SCRIPT_DIR/smoke-ignore.txt"
 
+case "$RUNTIME" in
+    auto|native|flatpak) ;;
+    *) printf 'error: --runtime must be native or flatpak\n' >&2; exit 2 ;;
+esac
+
 if [ -z "$GAME_DIR" ]; then
-    if GAME_DIR=$(pdx_find_game); then :; else GAME_DIR=""; fi
+    GAME_DIR=$(pdx_find_game "$RUNTIME") || GAME_DIR=''
+elif [ "$RUNTIME" = auto ] && [ "$(pdx_install_kind "$GAME_DIR")" = native ] && pdx_has_flatpak_steam; then
+    printf 'error: select --runtime native or --runtime flatpak with --game-dir when Flatpak Steam is present\n' >&2
+    exit 2
 fi
 
-if [ -z "$USER_DIR" ]; then
-    if [ -n "$GAME_DIR" ]; then
-        USER_DIR=$(pdx_user_dir_for_game "$GAME_DIR")
-    else
-        USER_DIR=$(pdx_default_user_dir)
-    fi
+if [ "$RUNTIME" = auto ]; then
+    RUNTIME=$(pdx_default_runtime "$GAME_DIR")
 fi
+[ -n "$USER_DIR" ] || USER_DIR=$(pdx_user_dir_for_runtime "$RUNTIME")
 
 LOG_DIR="$USER_DIR/logs"
 LOG="$LOG_DIR/error.log"
 SESSION="$LOG_DIR/.smoke-session"
+START_MARKER="$LOG_DIR/.smoke-start"
+
+start_session() {
+    mkdir -p "$LOG_DIR"
+    printf 'started=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$SESSION"
+    touch "$START_MARKER"
+}
 
 if [ "$CLEAR" -eq 1 ]; then
     mkdir -p "$LOG_DIR"
     : > "$LOG"
-    rm -f "$SESSION"
+    rm -f "$SESSION" "$START_MARKER"
     printf 'cleared  %s\n' "$LOG"
 fi
 
 if [ "$MANUAL" -eq 1 ]; then
-    mkdir -p "$LOG_DIR"
-    printf 'manual=1\nstarted=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$SESSION"
+    start_session
+    printf 'manual=1\n' >> "$SESSION"
     printf 'recorded a manual session in %s\n\n' "$SESSION"
     printf 'Start HOI4 through Steam (do not run the binary directly), load the mod,\n'
-    printf 'quit through the main menu, then run:\n\n  %s\n' "$0"
+    printf 'quit through the main menu, then run the check with the same path and runtime options.\n'
     exit 0
 fi
 
 if [ "$LAUNCH" -eq 1 ]; then
-    if [ -z "$GAME_DIR" ]; then
-        printf 'error: HOI4 install not found - pass --game-dir\n' >&2
+    if [ "$RUNTIME" = flatpak ] || { [ -n "$GAME_DIR" ] && [ "$(pdx_install_kind "$GAME_DIR")" = flatpak ]; }; then
+        printf 'error: use --runtime flatpak -M and start the game through Steam\n' >&2
         exit 2
     fi
-    if [ "$(pdx_install_kind "$GAME_DIR")" = "flatpak" ]; then
-        printf 'error: %s is a Flatpak install.\n' "$GAME_DIR" >&2
-        printf 'Launching its binary from the host runs OUTSIDE the sandbox: it would write\n' >&2
-        printf 'its log to the host folder while the checker reads the Flatpak one.\n\n' >&2
-        printf 'Use: %s -M   then start the game through Steam\n' "$0" >&2
+    if [ -z "$GAME_DIR" ]; then
+        printf 'error: HOI4 install not found - pass --game-dir\n' >&2
         exit 2
     fi
     if ! BIN=$(pdx_binary "$GAME_DIR"); then
@@ -118,11 +127,12 @@ if [ "$LAUNCH" -eq 1 ]; then
         exit 2
     fi
 
+    start_session
     printf 'launching %s -debug\n' "$BIN"
     printf 'the check waits for the game to exit; quit through the main menu when done\n'
     "$BIN" -debug >/dev/null 2>&1 &
     pid=$!
-    printf 'started=%s\npid=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$pid" > "$SESSION"
+    printf 'pid=%s\n' "$pid" >> "$SESSION"
 
     set +e
     wait "$pid"
@@ -156,6 +166,11 @@ fi
 
 if [ ! -f "$LOG" ]; then
     printf 'no log at %s\n' "$LOG" >&2
+    exit 2
+fi
+
+if [ ! -f "$START_MARKER" ] || [ -z "$(find "$LOG" -newer "$START_MARKER" 2>/dev/null)" ]; then
+    printf 'error: error.log was not updated during the recorded session\n' >&2
     exit 2
 fi
 

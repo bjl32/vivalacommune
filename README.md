@@ -52,13 +52,12 @@ rem clear the log, launch with -debug, and block until you quit the game
 tools\smoke.cmd -Clear -Launch
 
 rem exit 0 = clean, 1 = unwaived errors, 2 = cannot evaluate
-rem (no completed session, no log, empty log, or the game did not exit 0)
+rem (no completed session, missing / empty / stale log, or nonzero game exit)
 tools\smoke.cmd
 ```
 
-The launch records the game's exit code in the session marker, and the check refuses to
-grade a session that is missing or did not exit 0 — a process that survives for a few
-seconds and then crashes is not a pass.
+The scripts require `error.log` to have been updated after the session started.
+A scripted launch also needs the game to exit with code `0`.
 
 Unregister the dev install with `tools\install-dev.cmd -Remove`.
 If you prefer calling the `.ps1` files directly, run them as
@@ -80,16 +79,16 @@ bash tools/smoke.sh -c -l
 bash tools/smoke.sh
 ```
 
-- The user-data folder is paired with the detected install: XDG for a normal Steam
-  install, `~/.var/app/com.valvesoftware.Steam/.local/share/...` for the Flatpak build,
-  `~/Documents/Paradox Interactive/...` on macOS. Override with `--user-dir`.
-- The game binary is auto-detected across Steam, Flatpak and the macOS `.app` bundle;
-  override with `-g/--game-dir`.
-- **Flatpak installs are never launched from the host**: the raw binary would run outside
-  the sandbox and write its log somewhere other than the folder we watch. Run
-  `bash tools/smoke.sh -M` to record a manual session, start the game through Steam, quit,
-  then run the check — the verdict says `manual (exit code unavailable)`.
-- The launch records the game's exit code; a session that does not exit 0 is not graded.
+- Linux uses the XDG data directory. Flatpak Steam uses
+  `~/.var/app/com.valvesoftware.Steam/data/Paradox Interactive/Hearts of Iron IV`.
+  macOS uses `~/Documents/Paradox Interactive/...`. Override with `--user-dir`.
+- Both scripts accept `--runtime native` or `--runtime flatpak`. When Flatpak Steam is
+  present, specify the runtime for custom `--game-dir` paths outside its app directory.
+- For Flatpak, install with `bash tools/install-dev.sh --runtime flatpak`. Start the
+  smoke session with `bash tools/smoke.sh --runtime flatpak -M`, then run HOI4 through
+  Steam and quit through the main menu. Check with `bash tools/smoke.sh --runtime flatpak`.
+  This manual workflow checks for fresh log output and relies on you to confirm that the
+  game completed.
 - Waivers live in `tools/smoke-ignore.txt` — one narrow regex per line, each with a
   written reason (currently: other mods' `mod/ugc_*` descriptors, and four named
   base-game menu sounds). Anything not waived fails the gate.
