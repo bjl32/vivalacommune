@@ -15,6 +15,3 @@ shadercache/
 Thumbs.db
 desktop.ini
 *.blend1
-
-# Keep the agent brief local-only
-AGENTS.md
