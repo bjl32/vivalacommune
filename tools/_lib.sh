@@ -63,6 +63,16 @@ pdx_user_dir_for_game() {
     esac
 }
 
+# "flatpak" when the install lives inside the Flatpak sandbox, else "direct".
+# A Flatpak binary must not be launched from the host: it would run outside the
+# sandbox and write its log somewhere other than the folder we are watching.
+pdx_install_kind() {
+    case "$1" in
+        *".var/app/com.valvesoftware.Steam"*) printf 'flatpak\n' ;;
+        *)                                    printf 'direct\n' ;;
+    esac
+}
+
 # Best guess at the user-data folder: pair it with a detected install when possible.
 pdx_resolve_user_dir() {
     if game=$(pdx_find_game); then

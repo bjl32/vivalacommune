@@ -3,22 +3,25 @@
 #
 # HOI4's error.log has no severity prefix - a line looks like
 #   [22:29:03][no_game_date]: Could not load sound file '...'
-# so matching a literal "[ERROR]" catches nothing. This script classifies lines by
-# their message text instead, and lets known-unrelated noise be waived explicitly in
-# tools/smoke-ignore.txt (one extended regex per line, "#" for comments).
+# so a literal "[ERROR]" matches nothing. This script classifies lines by message
+# text, and lets known-unrelated noise be waived one pattern at a time in
+# tools/smoke-ignore.txt (never by message family).
+#
+# A verdict also needs evidence that the run finished: -l waits for the game to exit
+# and records its exit code, and the check refuses to grade a session that is missing
+# or did not exit 0.
 #
 # Workflow:
-#   1. tools/smoke.sh -c -l        # clear the log, launch hoi4 -debug, verify it stayed up
-#   2. (get to the main menu, or load 1936, then quit the game)
-#   3. tools/smoke.sh              # read the verdict
+#   1. tools/smoke.sh -c -l        # clear, launch, block until you quit the game
+#   2. tools/smoke.sh              # verdict
 #
-# Exit codes: 0 = no unwaived errors, 1 = errors found, 2 = cannot evaluate (no log,
-# stale log, launch failed).
+# Exit codes: 0 = no unwaived errors, 1 = errors found, 2 = cannot evaluate
+# (no completed session, no log, stale log, launch failed).
 #
 # Options:
-#   -c, --clear             truncate error.log and write a session marker
-#   -l, --launch            start "hoi4 -debug" and verify it is still running
-#   -w, --wait N            seconds to wait before the liveness check (default 5)
+#   -c, --clear             truncate error.log and forget any recorded session
+#   -l, --launch            launch hoi4 -debug and wait for it to exit
+#   -M, --manual            record a manual session (Flatpak: start through Steam)
 #   -g, --game-dir DIR      HOI4 install dir (default: detect Steam / Flatpak / macOS)
 #   -u, --user-dir DIR      HOI4 user data dir (default: paired with the install dir)
 #   -i, --ignore FILE       waiver file (default: tools/smoke-ignore.txt)
@@ -31,30 +34,34 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 
 CLEAR=0
 LAUNCH=0
+MANUAL=0
 MAX=25
-WAIT=5
 GAME_DIR=""
 USER_DIR=""
 IGNORE=""
 
-# Message text that indicates a real engine problem. Deliberately narrow: it must
-# catch our own mistakes (bad descriptor, unknown trigger/effect, unreadable file)
-# without flagging every benign diagnostic.
+# Message text that indicates a real engine problem. Deliberately narrow, but it has to
+# cover the diagnostics this build actually emits: bad descriptors, unknown
+# trigger/effect, invalid scope, duplicate ids, unreadable files.
 SEVERITY='\[(ERROR|error)\]|[[:space:]](Error|ERROR):|(^|[[:space:]])Error:'
 SEVERITY="$SEVERITY|unknown (trigger|effect|command|modifier|token|definition)"
 SEVERITY="$SEVERITY|could not (find|load|parse|open)|failed to (load|parse|open)"
-SEVERITY="$SEVERITY|invalid supported_version"
+SEVERITY="$SEVERITY|invalid (supported_version|scope)"
+SEVERITY="$SEVERITY|duplicate (id|identifier|definition|token|key|name)"
+
+# "Duplicate of <entity> added to entity system" is deliberately NOT matched: that is a
+# repeated registration, not an id collision. The collision form reads "Duplicate ID: ..."
 
 while [ $# -gt 0 ]; do
     case "$1" in
         -c|--clear)     CLEAR=1 ;;
         -l|--launch)    LAUNCH=1 ;;
-        -w|--wait)      shift; WAIT="${1:-5}" ;;
+        -M|--manual)    MANUAL=1 ;;
         -g|--game-dir)  shift; GAME_DIR="${1:-}" ;;
         -u|--user-dir)  shift; USER_DIR="${1:-}" ;;
         -i|--ignore)    shift; IGNORE="${1:-}" ;;
         -m|--max)       shift; MAX="${1:-25}" ;;
-        -h|--help)      sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help)      sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *)              printf 'unknown argument: %s\n' "$1" >&2; exit 2 ;;
     esac
     shift
@@ -76,13 +83,22 @@ fi
 
 LOG_DIR="$USER_DIR/logs"
 LOG="$LOG_DIR/error.log"
-MARKER="$LOG_DIR/.smoke-session"
+SESSION="$LOG_DIR/.smoke-session"
 
 if [ "$CLEAR" -eq 1 ]; then
     mkdir -p "$LOG_DIR"
     : > "$LOG"
-    date > "$MARKER"
+    rm -f "$SESSION"
     printf 'cleared  %s\n' "$LOG"
+fi
+
+if [ "$MANUAL" -eq 1 ]; then
+    mkdir -p "$LOG_DIR"
+    printf 'manual=1\nstarted=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$SESSION"
+    printf 'recorded a manual session in %s\n\n' "$SESSION"
+    printf 'Start HOI4 through Steam (do not run the binary directly), load the mod,\n'
+    printf 'quit through the main menu, then run:\n\n  %s\n' "$0"
+    exit 0
 fi
 
 if [ "$LAUNCH" -eq 1 ]; then
@@ -90,42 +106,63 @@ if [ "$LAUNCH" -eq 1 ]; then
         printf 'error: HOI4 install not found - pass --game-dir\n' >&2
         exit 2
     fi
+    if [ "$(pdx_install_kind "$GAME_DIR")" = "flatpak" ]; then
+        printf 'error: %s is a Flatpak install.\n' "$GAME_DIR" >&2
+        printf 'Launching its binary from the host runs OUTSIDE the sandbox: it would write\n' >&2
+        printf 'its log to the host folder while the checker reads the Flatpak one.\n\n' >&2
+        printf 'Use: %s -M   then start the game through Steam\n' "$0" >&2
+        exit 2
+    fi
     if ! BIN=$(pdx_binary "$GAME_DIR"); then
         printf 'error: no hoi4 binary under %s\n' "$GAME_DIR" >&2
         exit 2
     fi
+
     printf 'launching %s -debug\n' "$BIN"
+    printf 'the check waits for the game to exit; quit through the main menu when done\n'
     "$BIN" -debug >/dev/null 2>&1 &
     pid=$!
-    sleep "$WAIT"
-    if ! kill -0 "$pid" 2>/dev/null; then
-        printf 'error: the game exited within %ss - launch failed, log not trustworthy\n' "$WAIT" >&2
+    printf 'started=%s\npid=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$pid" > "$SESSION"
+
+    set +e
+    wait "$pid"
+    code=$?
+    set -e
+
+    printf 'exit_code=%s\nfinished=%s\n' "$code" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$SESSION"
+    if [ "$code" -ne 0 ]; then
+        printf 'error: the game exited with code %s - this run cannot be graded\n' "$code" >&2
         exit 2
     fi
-    printf 'running (pid %s) after %ss\n' "$pid" "$WAIT"
+    printf 'session finished with exit code 0\n'
     exit 0
+fi
+
+if [ ! -f "$SESSION" ]; then
+    printf 'no recorded session at %s\n' "$SESSION" >&2
+    printf 'run: %s -c -l\n' "$0" >&2
+    exit 2
+fi
+
+if grep -q '^manual=1$' "$SESSION" 2>/dev/null; then
+    SESSION_KIND="manual (exit code unavailable)"
+elif grep -q '^exit_code=0$' "$SESSION" 2>/dev/null; then
+    SESSION_KIND="launched, exited 0"
+else
+    printf 'error: the recorded session did not finish cleanly: %s\n' \
+        "$(tr '\n' ' ' < "$SESSION")" >&2
+    exit 2
 fi
 
 if [ ! -f "$LOG" ]; then
     printf 'no log at %s\n' "$LOG" >&2
-    printf 'run: tools/smoke.sh -c -l   then come back and run tools/smoke.sh\n' >&2
     exit 2
 fi
 
 # An empty log is never a pass: either the game never wrote it, or the launch died.
 if [ ! -s "$LOG" ]; then
-    printf 'error: error.log is empty - the game has not written it (or a launch died)\n' >&2
-    printf 'run: tools/smoke.sh -c -l\n' >&2
+    printf 'error: error.log is empty - the game has not written it\n' >&2
     exit 2
-fi
-
-# A cleared session must also have a newer file: otherwise a stale log from a previous
-# run would look like a fresh pass.
-if [ -f "$MARKER" ]; then
-    if [ -z "$(find "$LOG" -newer "$MARKER" 2>/dev/null)" ]; then
-        printf 'error: error.log was not rewritten after the last --clear\n' >&2
-        exit 2
-    fi
 fi
 
 TOTAL=$(wc -l < "$LOG" | tr -d ' ')
@@ -152,7 +189,8 @@ done < "$TMP"
 
 FAILS=$(wc -l < "$TMP.keep" | tr -d ' ')
 
-printf '\nerror.log: %s lines, %s matching engine-error patterns, %s waived\n' "$TOTAL" "$MATCHED" "$WAIVED"
+printf '\nsession: %s\n' "$SESSION_KIND"
+printf 'error.log: %s lines, %s matching engine-error patterns, %s waived\n' "$TOTAL" "$MATCHED" "$WAIVED"
 
 if [ "$FAILS" -gt 0 ]; then
     printf '\n'

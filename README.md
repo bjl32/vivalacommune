@@ -48,14 +48,17 @@ Smoke test — the gate for every phase is "no unwaived engine errors". Note tha
 message text and take explicit waivers from `tools/smoke-ignore.txt`:
 
 ```bat
-rem clear the log, start the game with -debug, and verify the process stays up
+rem clear the log, launch with -debug, and block until you quit the game
 tools\smoke.cmd -Clear -Launch
 
-rem ... get to the main menu, or load 1936, then quit the game
-
-rem exit 0 = clean, 1 = unwaived errors, 2 = cannot evaluate (no log / stale / dead launch)
+rem exit 0 = clean, 1 = unwaived errors, 2 = cannot evaluate
+rem (no completed session, no log, empty log, or the game did not exit 0)
 tools\smoke.cmd
 ```
+
+The launch records the game's exit code in the session marker, and the check refuses to
+grade a session that is missing or did not exit 0 — a process that survives for a few
+seconds and then crashes is not a pass.
 
 Unregister the dev install with `tools\install-dev.cmd -Remove`.
 If you prefer calling the `.ps1` files directly, run them as
@@ -70,7 +73,7 @@ The same two scripts exist as POSIX `sh`, so no PowerShell is involved:
 bash tools/install-dev.sh
 # launcher -> Mods -> enable "Viva la Commune (dev)" -> Play
 
-# clear the log, launch `hoi4 -debug`, verify it stayed up
+# clear the log, launch `hoi4 -debug`, block until you quit the game
 bash tools/smoke.sh -c -l
 
 # exit 0 = clean, 1 = unwaived errors, 2 = cannot evaluate
@@ -82,10 +85,14 @@ bash tools/smoke.sh
   `~/Documents/Paradox Interactive/...` on macOS. Override with `--user-dir`.
 - The game binary is auto-detected across Steam, Flatpak and the macOS `.app` bundle;
   override with `-g/--game-dir`.
-- `-l` waits 5 s (`-w N` to change) and fails with exit 2 if the process already died,
-  so a launch that never started cannot be mistaken for a clean run.
-- Waivers live in `tools/smoke-ignore.txt` — one extended regex per line, each with a
-  written reason. Anything not waived fails the gate.
+- **Flatpak installs are never launched from the host**: the raw binary would run outside
+  the sandbox and write its log somewhere other than the folder we watch. Run
+  `bash tools/smoke.sh -M` to record a manual session, start the game through Steam, quit,
+  then run the check — the verdict says `manual (exit code unavailable)`.
+- The launch records the game's exit code; a session that does not exit 0 is not graded.
+- Waivers live in `tools/smoke-ignore.txt` — one narrow regex per line, each with a
+  written reason (currently: other mods' `mod/ugc_*` descriptors, and four named
+  base-game menu sounds). Anything not waived fails the gate.
 - `bash tools/install-dev.sh --remove` unregisters the mod.
 - **Paths are case-sensitive on Linux.** A folder or file name that differs from the
   vanilla spelling (`common/Country_tags/` instead of `common/country_tags/`) works on
