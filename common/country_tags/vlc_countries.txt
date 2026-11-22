@@ -1,0 +1,12 @@
+# Viva la Commune — country tags
+#
+# Only tags that DO NOT exist in vanilla are registered here.
+# Every other tag used by this mod (FRA, GER, SOV, CZE, SAX, UKR, MON, ...) is
+# already defined in common/country_tags/00_countries.txt and must NOT be
+# re-registered: a duplicate registration produces a duplicate country
+# definition and undefined load order.
+#
+# See docs/tag-audit.md for the full audit (64 tags, 2 to create).
+
+EGA = "countries/Eastern Galicia.txt"
+WSL = "countries/Wassoulou.txt"

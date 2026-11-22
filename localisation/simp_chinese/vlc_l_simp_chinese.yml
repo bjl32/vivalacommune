@@ -1,0 +1,16 @@
+﻿l_simp_chinese:
+ # ---- 本模组新建的 tag ----
+ EGA:0 "东加利西亚"
+ EGA_ADJ:0 "加利西亚"
+ EGA_DEF:0 "东加利西亚"
+ WSL:0 "瓦苏鲁"
+ WSL_ADJ:0 "瓦苏鲁"
+ WSL_DEF:0 "瓦苏鲁"
+
+ # ---- 模组元信息 ----
+ VLC_mod_name:0 "公社万岁"
+
+ # ---- 原版 tag 改名 ----
+ # 与 Phase 2 的 history/countries 一起启用
+ #  SOV:0 "俄罗斯联邦"
+ #  CZE:0 "波希米亚"

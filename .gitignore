@@ -1,0 +1,17 @@
+# Local dev / tooling artefacts
+.whale-craft/
+dist/
+*.log
+
+# Game runtime junk that should never be committed
+logs/
+save games/
+crashes/
+dumps/
+exceptions/
+shadercache/
+
+# Paradox / Windows noise
+Thumbs.db
+desktop.ini
+*.blend1
