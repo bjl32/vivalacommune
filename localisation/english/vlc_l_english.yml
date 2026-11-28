@@ -1,4 +1,4 @@
-﻿l_english:
+l_english:
  # ---- New tags created by this mod ----
  EGA:0 "Eastern Galicia"
  EGA_ADJ:0 "Galician"
@@ -11,7 +11,12 @@
  VLC_mod_name:0 "Viva la Commune"
 
  # ---- Renames of vanilla tags ----
- # Enabled together with history/countries in Phase 2; renaming a tag while it
- # still runs on vanilla history would mislabel the vanilla country.
- #  SOV:0 "Russian Federation"
- #  CZE:0 "Bohemia"
+ SOV:0 "Russian Federation"
+ SOV_DEF:0 "Russian Federation"
+ CZE:0 "Bohemia"
+ CZE_DEF:0 "Bohemia"
+ CZE_ADJ:0 "Bohemian"
+ MAN:0 "Manchukuo"
+ MAN_DEF:0 "Manchukuo"
+ TUR:0 "Ottoman Empire"
+ TUR_DEF:0 "Ottoman Empire"

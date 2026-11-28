@@ -136,14 +136,24 @@ State 17 (Alsace Lorraine) already has owner FRA. The 1871 Brussels
 treaty restored the prewar border; this matches the 1936 vanilla state.
 No override needed.
 
-### Saxony — no change (stays GER)
+### Saxony — independent communist state (tag SAX)
 
+| State id | Vanilla name | Vanilla owner | New owner | Cores (new) | Timeline source |
+|---|---|---|---|---|---|
+| 65 | Sachsen | GER | **SAX** | SAX | Saxony is an independent state in this timeline |
 
-State 65 (Sachsen) currently has owner GER with cores GER and SAX.
-In our timeline, Saxony is an independent state (tag SAX). The state file
-stays under GER ownership in vanilla, but we need a new state file for
-SAX to own its own provinces. This is handled in step 3 (country
-histories), not step 2.
+State 65 (Sachsen) currently has `owner = GER` with cores `GER` and `SAX`.
+The override sets `owner = SAX` and `add_core_of = SAX` only. `SAX -
+Saxony.txt` (vanilla) already has `capital = 65`, so it needs no shadow.
+
+### Wassoulou — new tag WSL
+
+| State id | Vanilla name | Vanilla owner | New owner | Cores (new) | Timeline source |
+|---|---|---|---|---|---|
+| 556 | Mali | FRA | **WSL** | WSL | 1900: Wassoulou remains independent, trading through French ports |
+
+State 556 (Mali) currently has `owner = FRA` and `add_core_of = MLI`. The
+override sets `owner = WSL` and `add_core_of = WSL`.
 
 ## No-change states (ownership matches timeline)
 
@@ -192,5 +202,6 @@ histories), not step 2.
 | 68 | Override: owner GER→POL, cores GER/PRE→POL |
 | 85 | Override: owner POL→GER, cores POL→GER |
 | 556 | Override: owner FRA→WSL, cores MLI→WSL |
+| 65 | Override: owner GER→SAX, cores GER/SAX→SAX |
 
-28 states to override.
+30 states to override.

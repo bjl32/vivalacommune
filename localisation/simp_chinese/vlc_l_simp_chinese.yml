@@ -1,4 +1,4 @@
-﻿l_simp_chinese:
+l_simp_chinese:
  # ---- 本模组新建的 tag ----
  EGA:0 "东加利西亚"
  EGA_ADJ:0 "加利西亚"
@@ -11,6 +11,11 @@
  VLC_mod_name:0 "公社万岁"
 
  # ---- 原版 tag 改名 ----
- # 与 Phase 2 的 history/countries 一起启用
- #  SOV:0 "俄罗斯联邦"
- #  CZE:0 "波希米亚"
+ SOV:0 "俄罗斯联邦"
+ SOV_DEF:0 "俄罗斯联邦"
+ CZE:0 "波希米亚"
+ CZE_DEF:0 "波希米亚"
+ MAN:0 "满洲国"
+ MAN_DEF:0 "满洲国"
+ TUR:0 "奥斯曼帝国"
+ TUR_DEF:0 "奥斯曼帝国"
