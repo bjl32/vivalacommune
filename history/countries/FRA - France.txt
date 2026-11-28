@@ -272,7 +272,6 @@ if = {
 	complete_national_focus = FRA_go_with_britain
 	complete_national_focus = FRA_devalue_the_franc
 	complete_national_focus = FRA_invest_in_the_metropole
-	ENG = { add_to_faction = FRA }
 
 
 	if = {

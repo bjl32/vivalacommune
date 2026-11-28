@@ -730,7 +730,6 @@ add_mastery = {
 	}
 	
 	set_stability = 0.8
-	GER = { add_to_faction = ITA }
 }
 
 
