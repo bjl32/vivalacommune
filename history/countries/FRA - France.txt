@@ -231,7 +231,6 @@ if = {
 	limit = {
 		has_dlc = "Gotterdammerung"
 	}
-	give_guarantee = BEL
 }
 1939.1.1 = {
 
@@ -273,8 +272,6 @@ if = {
 	complete_national_focus = FRA_go_with_britain
 	complete_national_focus = FRA_devalue_the_franc
 	complete_national_focus = FRA_invest_in_the_metropole
-
-	give_guarantee = POL
 	ENG = { add_to_faction = FRA }
 
 
@@ -443,10 +440,6 @@ add_ideas = {
 	FRA_political_violence
 	FRA_inefficient_economy_2
 }
-
-give_guarantee = CZE
-give_guarantee = YUG
-give_guarantee = ROM
 
 recruit_character = FRA_philippe_petain
 recruit_character = FRA_maurice_thorez
