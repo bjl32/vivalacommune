@@ -3,13 +3,13 @@ state = {
 	id = 192
 	name = "STATE_192"
 	manpower = 1286238 #1 8th removed due to Balta-Tiraspol
-	
+
 	state_category = city
 
 	history = {
 		owner = UKR
 		victory_points = {
-			11670 10 
+			11670 10
 		}
 		buildings = {
 			infrastructure = 3 #was: 5
@@ -29,8 +29,8 @@ state = {
 	}
 
 	provinces = {
-		  3575 3738 9698 9714 11670 11703 
+		  3575 3738 9698 9714 11670 11703
 	}
 
-	local_supplies = 6.0 
+	local_supplies = 6.0
 }

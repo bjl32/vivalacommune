@@ -6,7 +6,7 @@ state={
 	resources={
 		aluminium=4 # was: 6
 	}
-	
+
 	state_category = rural
 
 	history={
@@ -14,17 +14,19 @@ state={
 			9606 10
 		}
 		owner = HUN
+		add_core_of = HUN
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 2
 			air_base = 3
 		}
-		add_core_of = HUN
+		add_core_of = ROM
+		add_core_of = TRA
 	}
 
 	provinces={
-		646 662 3649 9606 11592 11608 
+		646 662 3649 9606 11592 11608
 	}
 
-	local_supplies=11.0 
+	local_supplies=11.0
 }

@@ -4,10 +4,11 @@ state = {
 	resources = {
 		chromium = 50.000
 		aluminium = 10.000
-	} 
+	}
 
 	history = {
 		owner = SER
+		add_core_of = SER
 		buildings = {
 			infrastructure = 2
 			industrial_complex = 1
@@ -17,15 +18,16 @@ state = {
 		victory_points = {
 			3882 5
 		}
-		add_core_of = SER
+		add_core_of = MAC
+		add_claim_by = BUL
 	}
 
 	provinces = {
-	 	907 974 3833 3865 3882 6886 
+		907 974 3833 3865 3882 6886
 	}
 	manpower = 1030650
 	buildings_max_level_factor = 1.000
 	state_category = rural
 
-	local_supplies = 0.0 
+	local_supplies = 0.0
 }
