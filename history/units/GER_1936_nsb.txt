@@ -1,4 +1,4 @@
-﻿division_template = {
+division_template = {
 	name = "Infanterie-Division"					# Represents Infanterie Welles 1-4
 	division_names_group = GER_Inf_01
 
@@ -174,7 +174,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 76
 		}
-		location = 6389
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -184,7 +184,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 75
 		}
-		location = 6488
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -193,7 +193,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 209
 		}
-		location = 6488
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.1
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
@@ -203,7 +203,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 214
 		}
-		location = 6488
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.1
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
@@ -213,7 +213,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 223
 		}
-		location = 11470
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.1
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
@@ -223,7 +223,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 231
 		}
-		location = 11435
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.1
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
@@ -233,7 +233,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 246
 		}
-		location = 11435
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.1
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
@@ -244,7 +244,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 25
 		}
-		location = 9575
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -253,7 +253,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 33
 		}
-		location = 9575
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -263,7 +263,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 15
 		}
-		location = 11531
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -272,7 +272,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 34
 		}
-		location = 11531
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -281,7 +281,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 52
 		}
-		location = 11531
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -290,13 +290,13 @@ units = {
 				is_name_ordered = yes
 				name_order = 79
 		}
-		location = 563
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
 	division= {	
 		name = "Grenzkommando St. Wendel"
-		location = 563
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -309,7 +309,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 6
 		}
-		location = 3558
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -318,7 +318,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 9
 		}
-		location = 3558
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -327,7 +327,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 36
 		}
-		location = 3558
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -336,7 +336,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 71
 		}
-		location = 3558
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -347,7 +347,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 58
 		}
-		location = 6469
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -356,7 +356,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 87
 		}
-		location = 6469
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -366,7 +366,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 22
 		}
-		location = 11264
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -375,7 +375,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 225
 		}
-		location = 9281
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.1
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
@@ -387,7 +387,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 16
 		}
-		location = 11346
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -396,7 +396,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 69
 		}
-		location = 6622
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -405,7 +405,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 211
 		}
-		location = 9522
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -415,7 +415,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 216
 		}
-		location = 3547
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -423,7 +423,7 @@ units = {
 	# XXX. Armeekorps (CO: Hartmann) #
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 9"
-		location = 241
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -433,7 +433,7 @@ units = {
 	# Grenzschutz-Abschnitts-Kommando Eiffel (CO: ) #
 	division= {	
 		name = "Grenzkommando Aachen"
-		location = 3444
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -442,7 +442,7 @@ units = {
 	}
 	division= {	
 		name = "Grenzkommando Trier"
-		location = 3512
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -456,7 +456,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 78
 		}
-		location = 3530
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -465,7 +465,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 212
 		}
-		location = 6542
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -475,7 +475,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 215
 		}
-		location = 3530
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -483,7 +483,7 @@ units = {
 	# Grenzschutz-Abschnitts-Kommando Oberhein (CO: Wager) #
 	division= {	
 		name = "SS-Standarte 'Der Führer'"
-		location = 11640
+		location = 6521
 		division_template = "SS-Regiment"
 		start_experience_factor = 0.4
 	}
@@ -492,7 +492,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 5
 		}
-		location = 6712
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -501,13 +501,13 @@ units = {
 				is_name_ordered = yes
 				name_order = 35
 		}
-		location = 6712
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
 	division= {	
 		name = "14. Landwehr-Division"
-		location = 11640
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -521,7 +521,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 251
 		}
-		location = 9517
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -533,7 +533,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 253
 		}
-		location = 9517
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -545,7 +545,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 254
 		}
-		location = 9517
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -557,7 +557,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 255
 		}
-		location = 9517
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -569,7 +569,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 256
 		}
-		location = 692
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -581,7 +581,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 260
 		}
-		location = 692
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -593,7 +593,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 262
 		}
-		location = 692
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -605,7 +605,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 263
 		}
-		location = 11544
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -617,7 +617,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 267
 		}
-		location = 11544
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -629,7 +629,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 268
 		}
-		location = 692
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -641,7 +641,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 269
 		}
-		location = 692
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -656,7 +656,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 73
 		}
-		location = 6282
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -665,7 +665,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 206
 		}
-		location = 9277
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -675,7 +675,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 208
 		}
-		location = 9277
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -685,7 +685,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 10
 		}
-		location = 9277
+		location = 6521
 		division_template = "Panzer-Division"
 		start_experience_factor = 0.3
 	}
@@ -695,20 +695,20 @@ units = {
 				is_name_ordered = yes
 				name_order = 217
 		}
-		location = 6332
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
 	}
 	division= {	
 		name = "1. Kavallerie-Brigade"
-		location = 11386
+		location = 6521
 		division_template = "Kavallerie-Brigade"
 		start_experience_factor = 0.2
 	}
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 15"
-		location = 11386
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -717,7 +717,7 @@ units = {
 	}
 	division= {	
 		name = "Grenzkommando Danzig"
-		location = 3380
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -730,7 +730,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 11
 		}
-		location = 9346
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -739,13 +739,13 @@ units = {
 				is_name_ordered = yes
 				name_order = 61
 		}
-		location = 6375
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
 	division= {	
 		name = "Panzer-Division Kempf"
-		location = 6375
+		location = 6521
 		division_template = "Panzer-Division"
 		start_experience_factor = 0.2
 	}
@@ -755,7 +755,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 21
 		}
-		location = 3351
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -764,14 +764,14 @@ units = {
 				is_name_ordered = yes
 				name_order = 228
 		}
-		location = 3351
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.2
 	}
 	# Gruppe Brand (CO: Brand) #
 	division= {	
 		name = "Festung Königsberg"
-		location = 6332
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -780,7 +780,7 @@ units = {
 	}
 	division= {	
 		name = "Festung Lötzen"
-		location = 9327
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -793,7 +793,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 1
 		}
-		location = 9372
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -802,7 +802,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 12
 		}
-		location = 9372
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -813,7 +813,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 23
 		}
-		location = 11316
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -822,7 +822,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 207
 		}
-		location = 9277
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -832,14 +832,14 @@ units = {
 				is_name_ordered = yes
 				name_order = 218
 		}
-		location = 9277
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
 	}
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 1"
-		location = 11343
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -848,7 +848,7 @@ units = {
 	}
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 2"
-		location = 9387
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -857,7 +857,7 @@ units = {
 	}
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 12"
-		location = 6236
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -870,7 +870,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 3
 		}
-		location = 11260
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -879,7 +879,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 32
 		}
-		location = 11260
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -889,7 +889,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 50
 		}
-		location = 9252
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -899,7 +899,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 3
 		}
-		location = 11288
+		location = 6521
 		division_template = "Panzer-Division"
 		start_experience_factor = 0.3
 	}
@@ -908,7 +908,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 2
 		}
-		location = 11288
+		location = 6521
 		division_template = "Infanterie-Division (mot.)"
 		start_experience_factor = 0.3
 	}
@@ -917,7 +917,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 20
 		}
-		location = 11288
+		location = 6521
 		division_template = "Infanterie-Division (mot.)"
 		start_experience_factor = 0.3
 	}
@@ -929,7 +929,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 252
 		}
-		location = 6576
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -941,7 +941,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 257
 		}
-		location = 6576
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -953,7 +953,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 258
 		}
-		location = 6576
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -967,7 +967,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 27
 		}
-		location = 9570
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -976,7 +976,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 68
 		}
-		location = 9570
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -987,7 +987,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 62
 		}
-		location = 11539
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -996,7 +996,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 213
 		}
-		location = 11539
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -1006,7 +1006,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 221
 		}
-		location = 11539
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -1018,13 +1018,13 @@ units = {
 				is_name_ordered = yes
 				name_order = 30
 		}
-		location = 9470
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 13"
-		location = 11478
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -1033,7 +1033,7 @@ units = {
 	}
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 14"
-		location = 444
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -1046,14 +1046,14 @@ units = {
 				is_name_ordered = yes
 				name_order = 24
 		}
-		location = 3510
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
 	# XIII. Armeekorps (CO: Osterkamp) #
 	division= {	
 		name = "SS Leibstandarte 'Adolf Hitler'"
-		location = 3283
+		location = 6521
 		division_template = "SS-Regiment"
 		start_experience_factor = 0.4
 	}
@@ -1062,7 +1062,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 10
 		}
-		location = 3283
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1071,7 +1071,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 17
 		}
-		location = 3283
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1082,7 +1082,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 6
 		}
-		location = 6462
+		location = 6521
 		division_template = "Leichte Division"
 		start_experience_factor = 0.3
 		force_equipment_variants = { light_tank_chassis_1 = { owner = GER version_name = "Panzer 35(t)" } }
@@ -1092,7 +1092,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 8
 		}
-		location = 6462
+		location = 6521
 		division_template = "Leichte Division"
 		start_experience_factor = 0.3
 		force_equipment_variants = { light_tank_chassis_1 = { owner = GER version_name = "Panzer 35(t)" } }
@@ -1103,7 +1103,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 4
 		}
-		location = 9457
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1112,7 +1112,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 46
 		}
-		location = 9457
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1122,7 +1122,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 13
 		}
-		location = 479
+		location = 6521
 		division_template = "Infanterie-Division (mot.)"
 		start_experience_factor = 0.3
 	}
@@ -1131,7 +1131,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 29
 		}
-		location = 479
+		location = 6521
 		division_template = "Infanterie-Division (mot.)"
 		start_experience_factor = 0.3
 	}
@@ -1141,7 +1141,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 4
 		}
-		location = 6576
+		location = 6521
 		division_template = "Panzer-Division"
 		start_experience_factor = 0.3
 	}
@@ -1150,7 +1150,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 18
 		}
-		location = 6576
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1159,7 +1159,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 19
 		}
-		location = 6576
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1169,7 +1169,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 7
 		}
-		location = 3583
+		location = 6521
 		division_template = "Leichte Division"
 		start_experience_factor = 0.3
 		force_equipment_variants = { light_tank_chassis_1 = { owner = GER version_name = "Panzer 35(t)" } }
@@ -1180,7 +1180,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 1
 		}
-		location = 11467
+		location = 6521
 		division_template = "Panzer-Division"
 		start_experience_factor = 0.3
 	}
@@ -1189,7 +1189,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 14
 		}
-		location = 11467
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1198,7 +1198,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 31
 		}
-		location = 11467
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1206,7 +1206,7 @@ units = {
 	### 14. Armee (CO: List) ###
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 30"
-		location = 3581
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -1216,7 +1216,7 @@ units = {
 	# VIII. Armeekorps (CO: Busch) #
 	division= {	
 		name = "SS-Standarte 'Germania'"
-		location = 6590
+		location = 6521
 		division_template = "SS-Regiment"
 		start_experience_factor = 0.4
 	}
@@ -1225,7 +1225,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 5
 		}
-		location = 3484
+		location = 6521
 		division_template = "Panzer-Division"
 		start_experience_factor = 0.3
 	}
@@ -1234,7 +1234,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 8
 		}
-		location = 6590
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1243,7 +1243,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 28
 		}
-		location = 6590
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1252,14 +1252,14 @@ units = {
 				is_name_ordered = yes
 				name_order = 239
 		}
-		location = 3484
+		location = 6521
 		division_template = "Infanterie-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
 	}
 	division= {	
 		name = "Grenzschutz-Abschnitts-Kommando 3"
-		location = 3484
+		location = 6521
 		division_template = "Sicherungs-Division"
 		force_equipment_variants = { infantry_equipment_1 = { owner = "GER" } }
 		start_experience_factor = 0.1
@@ -1272,7 +1272,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 7
 		}
-		location = 6590
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1281,7 +1281,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 44
 		}
-		location = 6590
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1290,7 +1290,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 45
 		}
-		location = 6590
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1300,7 +1300,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 2
 		}
-		location = 581
+		location = 6521
 		division_template = "Panzer-Division"
 		start_experience_factor = 0.3
 	}
@@ -1309,7 +1309,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 9
 		}
-		location = 581
+		location = 6521
 		division_template = "Leichte Division"
 		start_experience_factor = 0.3
 		force_equipment_variants = { light_tank_chassis_1 = { owner = GER version_name = "Panzer 35(t)" } }
@@ -1319,7 +1319,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 3
 		}
-		location = 3550
+		location = 6521
 		division_template = "Gebirgs-Division"
 		start_experience_factor = 0.3
 	}
@@ -1330,7 +1330,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 56
 		}
-		location = 514
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1339,7 +1339,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 57
 		}
-		location = 514
+		location = 6521
 		division_template = "Infanterie-Division"
 		start_experience_factor = 0.3
 	}
@@ -1348,7 +1348,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 1
 		}
-		location = 514
+		location = 6521
 		division_template = "Gebirgs-Division"
 		start_experience_factor = 0.3
 	}
@@ -1357,7 +1357,7 @@ units = {
 				is_name_ordered = yes
 				name_order = 2
 		}
-		location = 514
+		location = 6521
 		division_template = "Gebirgs-Division"
 		start_experience_factor = 0.3
 	}

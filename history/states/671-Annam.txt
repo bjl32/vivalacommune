@@ -2,9 +2,9 @@ state = {
 	id = 671
 	name = "STATE_671"
 	manpower = 8528000 # was 11528000
-
+	
 	state_category = town
-
+	
 	resources = {
 		chromium = 2 # was: 8, then 6
 		tungsten = 20 # was: 38, then 27
@@ -16,17 +16,16 @@ state = {
 
 		owner = VIN
 		add_core_of = VIN
-
 		victory_points = {
-			4075 10 # Hanoi
+			4075 10 # Hanoi 
 		}
 
 		victory_points = {
-			9948 1 # Lang Son
+			9948 1 # Lang Son 
 		}
 
 		victory_points = {
-			12065 1 # Cao Bang
+			12065 1 # Cao Bang 
 		}
 
 		victory_points = {
@@ -52,8 +51,8 @@ state = {
 	}
 
 	provinces = {
-		1073 1157 1185 4075 4119 4529 7015 7093 7518 9948 10075 10103 10129 12008 12048 12065 12075 12319
+		1073 1157 1185 4075 4119 4529 7015 7093 7518 9948 10075 10103 10129 12008 12048 12065 12075 12319 
 	}
 
-	local_supplies = 0.0
+	local_supplies = 0.0 
 }
