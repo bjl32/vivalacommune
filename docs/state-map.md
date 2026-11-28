@@ -138,6 +138,7 @@ No override needed.
 
 ### Saxony — no change (stays GER)
 
+
 State 65 (Sachsen) currently has owner GER with cores GER and SAX.
 In our timeline, Saxony is an independent state (tag SAX). The state file
 stays under GER ownership in vanilla, but we need a new state file for
@@ -190,5 +191,6 @@ histories), not step 2.
 | 67 | Override: owner GER→POL, cores GER/SIL/PRE→POL |
 | 68 | Override: owner GER→POL, cores GER/PRE→POL |
 | 85 | Override: owner POL→GER, cores POL→GER |
+| 556 | Override: owner FRA→WSL, cores MLI→WSL |
 
-27 states to override.
+28 states to override.

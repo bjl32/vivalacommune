@@ -1,0 +1,18 @@
+# Yugoslavia as a state does not exist in this timeline: its former
+# territories were absorbed by SER, CRO, SLV and TUR in 1919 (see
+# docs/state-map.md). The country is kept stateless so that vanilla
+# content referencing YUG still loads.
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	democratic = 30
+	communism = 40
+	fascism = 15
+	neutrality = 15
+}
