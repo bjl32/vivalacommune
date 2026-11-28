@@ -3,7 +3,7 @@
 When looking for `AGENTS.md` instructions, read only `./AGENTS.md` in the current working directory, if it exists. Do not search for, open, or read `AGENTS.md` files in parent or ancestor directories, including in a batch with other commands. If the current working directory has no `AGENTS.md`, proceed without a local instruction file.
 
 # Code standards
-Use **conventional commits** to commit all changes.
+Use **conventional commits** to commit all changes. Commit every set of changes as soon as it is complete (one logical change per commit), e.g. `feat: add state overrides for 1936 world`.
 
 Add no excessive information in your code. If you believe that your code is self-explanatory enough, do not add unnecessary comments on it. For example, this is a bad comment:
 ```rust
