@@ -9,14 +9,3 @@
 
  # ---- Mod metadata ----
  VLC_mod_name:0 "Viva la Commune"
-
- # ---- Renames of vanilla tags ----
- SOV:0 "Russian Federation"
- SOV_DEF:0 "Russian Federation"
- CZE:0 "Bohemia"
- CZE_DEF:0 "Bohemia"
- CZE_ADJ:0 "Bohemian"
- MAN:0 "Manchukuo"
- MAN_DEF:0 "Manchukuo"
- TUR:0 "Ottoman Empire"
- TUR_DEF:0 "Ottoman Empire"
