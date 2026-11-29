@@ -808,6 +808,48 @@ units = {
 		division_template = "Infanterie-Division"
 		start_equipment_factor = 0.85
 	}
+
+	division = {
+		name = "106. Infanterie-Division"
+		location = 6282
+		division_template = "Infanterie-Division"
+		start_equipment_factor = 0.85
+	}
+
+	division = {
+		name = "107. Infanterie-Division"
+		location = 9570
+		division_template = "Infanterie-Division"
+		start_equipment_factor = 0.85
+	}
+
+	division = {
+		name = "108. Infanterie-Division"
+		location = 11467
+		division_template = "Infanterie-Division"
+		start_equipment_factor = 0.85
+	}
+
+	division = {
+		name = "109. Infanterie-Division"
+		location = 6521
+		division_template = "Infanterie-Division"
+		start_equipment_factor = 0.85
+	}
+
+	division = {
+		name = "110. Infanterie-Division"
+		location = 3522
+		division_template = "Infanterie-Division"
+		start_equipment_factor = 0.85
+	}
+
+	division = {
+		name = "111. Infanterie-Division"
+		location = 6469
+		division_template = "Infanterie-Division"
+		start_equipment_factor = 0.85
+	}
 }
 
 

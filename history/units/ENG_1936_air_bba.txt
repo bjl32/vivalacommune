@@ -105,7 +105,7 @@ air_wings = {
 	}
 
 	### RAF Middle East and Africa
-	123 = {
+	446 = {
 		### AHQ Egypt
 		small_plane_airframe_0 = {
 			owner = "ENG"
@@ -122,8 +122,6 @@ air_wings = {
 			amount = 64
 			version_name = "Fairey Gordon"
 		}
-	}
-	116 = {
 		### RAF Palestine & Iraq
 		small_plane_cas_airframe_0 = {
 			owner = "ENG"
@@ -131,6 +129,7 @@ air_wings = {
 			version_name = "Fairey Gordon"
 		}
 	}
+
 	659 = {
 		### RAF Aden
 		small_plane_airframe_0 = {

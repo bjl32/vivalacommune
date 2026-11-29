@@ -92,7 +92,7 @@ air_wings = {
 	}
 
 	### RAF Middle East and Africa
-	123 = {
+	446 = {
 		### AHQ Egypt
 		fighter_equipment_0 = {
 			owner = "ENG"
@@ -106,14 +106,13 @@ air_wings = {
 			owner = "ENG"
 			amount = 64
 		}
-	}
-	116 = {
 		### RAF Palestine & Iraq
 		CAS_equipment_1 = {
 			owner = "ENG"
 			amount = 32
 		}
 	}
+
 	659 = {
 		### RAF Aden
 		fighter_equipment_0 = {
