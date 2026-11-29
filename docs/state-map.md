@@ -6,7 +6,7 @@ State IDs use the HOI4 1.20 map. Each override keeps the installed filename and 
 |---|---|---|
 | German prewar territory and Danzig | `GER` | 85, 86, 98, 762, 807 |
 | Eastern Galicia | `EGA` | 91 |
-| Ukrainian republic west of the Don Host | `UKR` | 93, 192, 193, 196, 197, 198, 199, 200, 201, 202, 203, 221, 225, 226, 227, 834 |
+| Ukrainian republic west of the Don Host | `UKR` | 93, 192, 193, 196, 197, 198, 199, 200, 201, 202, 203, 221, 225, 226, 227, 259, 834 |
 | Russian federation: Belarus and Baltic regions | `SOV` | 12, 13, 94, 95, 96, 190, 191, 808, 809, 810, 811, 812, 813 |
 | Saxony | `SAX` | 65 |
 | Hungarian crown lands | `HUN` | 70, 71, 73, 76, 82, 83, 84, 764 |
