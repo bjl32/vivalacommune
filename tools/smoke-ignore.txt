@@ -20,3 +20,8 @@ Could not load sound file 'sound/menu/sfx_ui_sd_module_turrent_01\.wav'
 Could not load sound file 'sound/menu/sfx_ui_sd_module_sonar_01\.wav'
 Could not load sound file 'sound/menu/sfx_ui_sd_module_misc_01\.wav'
 Could not load sound file 'sound/menu/sfx_ui_sd_module_engine_01\.wav'
+
+# HOI4 1.20.1 calls the vanilla Kemalist officer update from a state scope.
+# Confirmed in the observe run on d9828bf. The mod does not override this effect.
+common/scripted_effects/TUR_scripted_effects\.txt:595: has_idea: Invalid Scope, supported: Country, provided: State[[:space:]]*$
+common/scripted_effects/TUR_scripted_effects\.txt:597: swap_ideas: Invalid Scope, supported: Country, provided: State[[:space:]]*$

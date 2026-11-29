@@ -118,7 +118,7 @@
 - [x] `history/units/` 初始部队与舰队，按 §1935「industry and arms」定相对关系：
       德国=最大常备陆军+重工业；英国=最强海军（北海+苏伊士+太平洋三头）；法国=最大现代空军（全金属单翼机+双发家族）；俄联邦=人力/煤/粮、铁路慢；美国=最大潜力但按兵不动
 - [x] `docs/economy-baseline.md`：四强+美国 的工厂数/资源/人力基线表（后续平衡唯一参照）
-- [ ] 空跑：`observe` 模式 1936-01 → 1937-01，检查经济不崩、AI 不乱宣战
+- [x] 空跑：`observe` 模式 1936-01 → 1937-01，检查经济不崩、AI 不乱宣战
 
 **Gate 2**（[实测记录](docs/phase2-verification.md)）
 - 开局地图与 `docs/state-map.md` 逐条对照无偏差（截图存 `docs/screenshots/`）
