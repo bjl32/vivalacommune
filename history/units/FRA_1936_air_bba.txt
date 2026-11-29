@@ -62,8 +62,8 @@ air_wings = {
 		}
 	}
 	"Béarn" = {
-		cv_small_plane_airframe_1 = { owner = "FRA" amount = 100 version_name = "M.S. 406" }
-		cv_small_plane_airframe_1 = { owner = "FRA" amount = 100 version_name = "M.S. 406" }
+		cv_small_plane_airframe_0 = { owner = "FRA" amount = 10 version_name = "D.371" }
+		cv_small_plane_airframe_0 = { owner = "FRA" amount = 10 version_name = "D.371" }
 		cv_small_plane_naval_bomber_airframe_0 =  { owner = "FRA" amount = 10 version_name = "PL.7"}
 		cv_small_plane_naval_bomber_airframe_0 =  { owner = "FRA" amount = 10 version_name = "PL.7"}
 	}

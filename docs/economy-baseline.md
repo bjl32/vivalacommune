@@ -4,7 +4,7 @@ Static totals for 1 January 1936 using the installed HOI4 1.20 map and the modâ€
 
 | Country | Civilian factories | Military factories | Dockyards | Population (M) | Divisions | Ships | Deployed aircraft |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| FRA | 32 | 16 | 11 | 77.61 | 74 | 135 | 1528 |
+| FRA | 32 | 16 | 11 | 77.61 | 74 | 135 | 1348 |
 | GER | 36 | 37 | 13 | 65.52 | 102 | 38 | 992 |
 | SOV | 41 | 35 | 6 | 136.77 | 97 | 85 | 1078 |
 | ENG | 30 | 14 | 19 | 106.78 | 38 | 239 | 1346 |

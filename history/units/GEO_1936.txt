@@ -1,0 +1,18 @@
+division_template = {
+	name = "Georgian Infantry Brigade"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Georgian Infantry Brigade"
+		location = 1599
+		division_template = "Georgian Infantry Brigade"
+		start_equipment_factor = 0.8
+	}
+}
