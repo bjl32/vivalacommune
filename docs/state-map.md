@@ -4,7 +4,7 @@ This document records the state-level approximation used by the current Phase 2 
 
 | Timeline settlement | Owner | Mod state overrides |
 |---|---|---|
-| Saxony | EGA/SAX | 65 |
+| Saxony | SAX | 65 |
 | Eastern Galicia, including Lviv | EGA | 91 |
 | Ukraine, Kyiv–Odesa–Kharkiv–Donbas | UKR | 192, 193, 221, 227 |
 | Slovakia, Carpathian Ruthenia and Transylvania | HUN | 70, 71, 73, 76, 82, 83, 84 |
