@@ -38,7 +38,9 @@ if = {
 			early_bombs = 1
 			aircraft_construction = 1
 			iw_small_airframe = 1
+			basic_small_airframe = 1
 			iw_medium_airframe = 1
+			basic_medium_airframe = 1
 			iw_large_airframe = 1
 			air_torpedoe_1 = 1
 			bba_early_transport_plane = 1
@@ -47,6 +49,7 @@ if = {
 		set_air_oob = "FRA_1936_air_legacy"
 		set_technology = {
 			early_fighter = 1
+			fighter1 = 1
 			naval_bomber1 = 1
 			cv_early_fighter = 1
 			cv_naval_bomber1 = 1
@@ -66,18 +69,13 @@ if = {
 		}
 	}
 	set_autonomy = {
-		target = SYR
+		target = CAM
 		autonomous_state = autonomy_colony
 		freedom_level = 0.5
 	}
-	set_autonomy = {
-		target = LEB
-		autonomous_state = autonomy_colony
-		freedom_level = 0.5
-	}
+
 	else = {
-		puppet = SYR
-		puppet = LEB
+		puppet = CAM
 	}
 }
 
@@ -405,9 +403,9 @@ add_mastery = {
 			has_dlc = "Gotterdammerung"
 			has_guaranteed = BEL
 		}
-		diplomatic_relation = { 
+		diplomatic_relation = {
 			country = BEL
-			relation = guarantee 
+			relation = guarantee
 			active = no
 		}
 	}
@@ -431,9 +429,6 @@ set_popularities = {
 
 
 add_ideas = {
-	FRA_victors_of_wwi
-	FRA_disjointed_government
-	FRA_protected_by_the_maginot_line
 	limited_conscription
 	FRA_full_employment
 	FRA_political_violence
@@ -1392,6 +1387,40 @@ if = {
 				tank_nsb_armor_upgrade = 3
 			}
 			icon = "GFX_FRA_basic_medium_tank_medium"
+		}
+	}
+}
+
+set_politics = {
+	ruling_party = communism
+}
+
+add_country_leader_role = {
+	character = FRA_leon_blum
+	promote_leader = yes
+	country_leader = { ideology = leninism }
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "M.S. 406" #
+		type = small_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = light_mg_2x
+			fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_1x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = empty
+		}
+	}
+	create_equipment_variant = {
+		name = "M.B. 210" #
+		type = medium_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = empty
+			engine_type_slot = engine_2_2x
+			special_type_slot_1 = lmg_defense_turret
 		}
 	}
 }

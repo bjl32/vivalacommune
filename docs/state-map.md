@@ -1,27 +1,36 @@
 # State ownership map — 1 January 1936
 
-This document records the state-level approximation used by the current Phase 2 branch. State IDs and province lists come from HOI4 1.20. A state absent from history/states uses the installed vanilla owner.
+State IDs use the HOI4 1.20 map. Each override keeps the installed filename and province list.
 
-| Timeline settlement | Owner | Mod state overrides |
+| Settlement | Owner | State IDs |
 |---|---|---|
-| Saxony | SAX | 65 |
-| Eastern Galicia, including Lviv | EGA | 91 |
-| Ukraine, Kyiv–Odesa–Kharkiv–Donbas | UKR | 192, 193, 221, 227 |
-| Slovakia, Carpathian Ruthenia and Transylvania | HUN | 70, 71, 73, 76, 82, 83, 84 |
-| Slovenia | SLV | 102 |
-| Croatia and Dalmatia | CRO | 103, 109, 163 |
-| Bosnia | TUR | 104 |
-| Serbia’s southern and eastern successor territory | SER | 105, 106, 107, 108 |
-| Wassoulou | WSL | 556 |
-| Vietnam | VIN | 286, 671, 1017, 1066 |
+| German prewar territory and Danzig | `GER` | 85, 86, 98, 762, 807 |
+| Eastern Galicia | `EGA` | 91 |
+| Ukrainian republic west of the Don Host | `UKR` | 93, 192, 193, 196, 197, 198, 199, 200, 201, 202, 203, 221, 225, 226, 227, 834 |
+| Russian federation: Belarus and Baltic regions | `SOV` | 12, 13, 94, 95, 96, 190, 191, 808, 809, 810, 811, 812, 813 |
+| Saxony | `SAX` | 65 |
+| Hungarian crown lands | `HUN` | 70, 71, 73, 76, 82, 83, 84, 764 |
+| Slovenia | `SLV` | 102, 853 |
+| Croatia and Dalmatia | `CRO` | 103, 109, 163 |
+| Serbia and the post-Balkan Wars frontier | `SER` | 45, 105, 106, 107, 108, 802, 803, 970 |
+| Ottoman Bosnia, Arab provinces and Hejaz | `TUR` | 104, 291, 454, 455, 553, 554, 675, 676, 677, 679, 680, 799, 804, 856, 1010, 1011 |
+| Georgia | `GEO` | 231, 826 |
+| Armenia | `ARM` | 230 |
+| Azerbaijan | `AZR` | 229 |
+| Bukhara | `BUK` | 830 |
+| Khiva | `KHI` | 831, 832 |
+| Vietnam | `VIN` | 286, 671, 1017, 1066 |
+| Cambodian protectorate | `CAM` | 741, 1067 |
+| Egypt | `EGY` | 447, 452, 453, 456, 457, 552, 907 |
+| Tunisia | `TUN` | 458, 665 |
+| Morocco | `MOR` | 461, 462, 783 |
+| Wassoulou | `WSL` | 556 |
 
-The branch also retains existing overrides for state cores and buildings in these files. Germany keeps states 63, 66, 67 and 68 through vanilla ownership. Danzig remains German in state 85. Spain keeps state 171, which is Galicia in Spain and is unrelated to Eastern Galicia.
+## Starting borders and state-level approximations
 
-## Important approximations
-
-- Lviv is province 11479 in state 91. State 90 remains Polish western Galicia.
-- Kyiv is province 525 in state 202, but state 193 is the Ukrainian capital in the current country history. This is a known inconsistency to resolve before the final map gate.
-- Bohemia retains states 9, 69, 74 and 75. Hungary receives states 70, 71 and 73.
-- Trieste and Istria remain under their vanilla Italian state owners until the Phase 3 free-port mechanic exists.
-- Cambodia remains represented by its vanilla French protectorate setup. Egypt and Suez retain their vanilla British administration.
-- Wilno, Bessarabia, Morocco’s enclaves and the Central Asian republics remain state-level approximations. Their political arrangements need country-history or event work in later phases.
+- Germany retains vanilla German states 63, 66, 67 and 68. Spain keeps state 171. Eastern Galicia uses state 91 with Lviv (province 11479), and the Ukrainian core represents Kyiv’s claim. Kraków (89) stays Polish.
+- Kyiv is in state 202 (province 525). Russia retains Crimea (137) and Taganrog (228). The mixed Białystok state (97) stays Polish. Wilno (784) stays under its vanilla administrative owner as a placeholder for the interim settlement.
+- Bohemia retains 9, 69, 74 and 75. Romania keeps Bessarabia (78 and 766), while France keeps Alsace-Lorraine (17).
+- Slovenia’s capital is Ljubljana (853). State-level ownership leaves Trieste (736) and Istria (852) under vanilla Italian administration pending a free-port mechanic. The Serbian map preserves the branch’s allocation of Montenegro and uses the existing Balkan Wars boundary for Macedonia. Hungary administers West Banat (764) as a whole-state approximation.
+- Cambodia starts as a French subject, using colony autonomy where available. Vietnam uses Huế (1017) as its capital. Britain retains Suez (446) for canal defense. Spain retains state 290 as the whole-state approximation for the Moroccan enclaves.
+- Wassoulou retains state 556 as a provisional whole-state approximation for the upper Niger territory.

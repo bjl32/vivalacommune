@@ -287,7 +287,7 @@ if = {
 		}
 		obsolete = yes
 	}
-	create_equipment_variant = { 
+	create_equipment_variant = {
 		name = "AH-IV"
 		type = light_tank_chassis_0
 		design_team = mio:CZE_ckd_organization
@@ -419,7 +419,7 @@ set_politics = {
 	election_frequency = 60
 	elections_allowed = yes
 }
-set_popularities = { #Based on the 1935 election, % popularities were roughly adjusted to account for subtracting ~15% of votes for the SdP who were 'locked out' of the government by all other parties. 
+set_popularities = { #Based on the 1935 election, % popularities were roughly adjusted to account for subtracting ~15% of votes for the SdP who were 'locked out' of the government by all other parties.
 	democratic = 30
 	neutrality = 15
 	fascism = 10
@@ -452,11 +452,11 @@ recruit_character = CZE_albrecht_franz
 recruit_character =	CZE_karel_englis
 recruit_character = CZE_andrej_hlinka
 
-#Shared characters that are instanced 
+#Shared characters that are instanced
 recruit_character = CZE_edvard_benesh
-recruit_character = CZE_konrad_henlein		
+recruit_character = CZE_konrad_henlein
 recruit_character = CZE_frantisek_moravec
-recruit_character = CZE_emil_kolben 
+recruit_character = CZE_emil_kolben
 recruit_character = CZE_frantisek_machnik
 recruit_character = CZE_zdenek_fierlinger
 recruit_character = CZE_karel_pavala
@@ -474,8 +474,8 @@ if = {
 		 	promote_character = yes
 		}
 	recruit_character = CZE_ludvik_svoboda
-	recruit_character = CZE_gustav_husak		
-	recruit_character = CZE_karel_kuttelwascher	
+	recruit_character = CZE_gustav_husak
+	recruit_character = CZE_karel_kuttelwascher
 }
 
 if = {
@@ -559,7 +559,7 @@ if = { #Makes sure the other options dont take priority due to later position
 	CZE_milan_hodza	= {	#Demo
 		promote_character = yes
 	}
-	CZE_emil_hacha	= { #Non-aligned 
+	CZE_emil_hacha	= { #Non-aligned
 		promote_character = yes
 	}
 	CZE_radola_gajda = { #Fascist
@@ -647,7 +647,7 @@ if = {
 	limit = {
 		has_dlc = "Peace For Our Time"
 	}
-	#BOP 
+	#BOP
 	# set_power_balance = {
 	# 	id = CZE_bop_army_readiness
 	# 	set_default = yes  # whether or not to reset the power balance to the initial value, default = no
@@ -676,10 +676,10 @@ if = {
 	}
 
 	#Skoda Variables
-	set_variable = { skoda_plane_x = 208 } 
+	set_variable = { skoda_plane_x = 208 }
 	set_variable = { skoda_optimization_tier = 2 } #Starting Optimization Tier
 	set_variable = { skoda_max_optimization_tier = 4 } #Starting Optimization Cap
-	set_variable = { skoda_focus_var = 0 } 
+	set_variable = { skoda_focus_var = 0 }
 
 	# CZE_update_skoda_tier = yes #Is triggered by event MUN_czech_skoda_priority.1
 
@@ -687,7 +687,7 @@ if = {
 	set_variable = { CZE_second_sudetenland_fortification_program_days_remove_variable_0 = 125 } #Days
 	set_variable = { CZE_second_sudetenland_fortification_program_days_remove_variable_1 = 175 } #Days
 	set_variable = { CZE_second_sudetenland_fortification_program_days_remove_variable_2 = 325 } #Days
-	
+
 	###Dynamic Modifiers###
 	#State Modifiers for Fortification Program State Modifiers
 	if = {
@@ -732,7 +732,7 @@ if = {
 	}
 
 	##Dynamic Modifiers for Divided Nation start here##
-	#Divided Nation Dynamic Modifier National Spirit and related state modifiers# 
+	#Divided Nation Dynamic Modifier National Spirit and related state modifiers#
 	#DANGER! Number changes here must have changes with how these stats decrease in CZE_a_divided_nation_category decisions, and should be divisible by 10* (* the number of start date states CZE own). Also CZE_a_divided_nation_fake_ns ideas numbers must also be updated to reflect changes.
 	set_variable = { CZE_a_divided_nation_stability_factor = -0.20 } #Should be divisible by 10*
 	set_variable = { CZE_a_divided_nation_drift_defence_factor = -0.30 } #DANGER WILL ROBINSON DANGER!!! This value is a variable that is used for the remove check on when CZE_a_divided_nation_dynamic_modifier is removed in the CZE_a_divided_nation_category. Should be divisible by 10*
@@ -810,7 +810,7 @@ if = {
 
 	every_owned_state = {
 		limit = {
-			state = 73 #Podkarpatska Rus 
+			state = 73 #Podkarpatska Rus
 		}
 		add_dynamic_modifier = {
 			modifier = CZE_ukrainian_state_modifier
@@ -825,8 +825,8 @@ if = {
 	#Skoda Works Dynamic Modifier - Not to be confused with the GUI
 	set_variable = { CZE_skoda_works_dynamic_modifier_industrial_capacity_factory = 0.05 }
 	set_variable = { CZE_skoda_works_dynamic_modifier_production_factory_max_efficiency_factor = 0 }
-	set_variable = { CZE_skoda_works_dynamic_modifier_production_factory_efficiency_gain_factor = 0 } 
-	set_variable = { CZE_skoda_works_dynamic_modifier_production_speed_arms_factory_factor = 0 } 
+	set_variable = { CZE_skoda_works_dynamic_modifier_production_factory_efficiency_gain_factor = 0 }
+	set_variable = { CZE_skoda_works_dynamic_modifier_production_speed_arms_factory_factor = 0 }
 	set_variable = { CZE_skoda_works_dynamic_modifier_production_speed_buildings_factor = 0 }
 	set_variable = { CZE_skoda_works_dynamic_modifier_production_speed_facility_factor = 0 }
 	set_variable = { CZE_skoda_works_dynamic_modifier_industrial_capacity_dockyard = 0 }
@@ -895,8 +895,8 @@ if = {
 	set_variable = { CZE_ceskoslovenske_letectvo_air_cas_efficiency = 0.0 }
 	set_variable = { CZE_ceskoslovenske_letectvo_air_attack_factor = 0.0 }
 	set_variable = { CZE_ceskoslovenske_letectvo_air_night_penalty = 0.0 }
-	
-	#Czech Navy 
+
+	#Czech Navy
 	set_variable = { CZE_ceskoslovenske_alecne_lodstvo_experience_gain_navy_factor= 0.10 }
 	set_variable = { CZE_ceskoslovenske_alecne_lodstvo_navy_capital_ship_attack_factor = 0 }
 	set_variable = { CZE_ceskoslovenske_alecne_lodstvo_navy_screen_attack_factor = 0 }
@@ -937,7 +937,7 @@ ROM = {
 }
 add_opinion_modifier = {
 	target = YUG
-	modifier = CZE_recent_contract_purchases 
+	modifier = CZE_recent_contract_purchases
 }
 YUG = {
 	add_relation_modifier = {
@@ -1250,7 +1250,7 @@ if = {
 #Asia
 add_opinion_modifier = {
 	target = PER
-	modifier = CZE_recent_contract_purchases 
+	modifier = CZE_recent_contract_purchases
 }
 if = {
 	limit = {
@@ -1387,7 +1387,7 @@ if = {
 		complete_national_focus = CZE_force_the_industrialists_hand
 		complete_national_focus = CZE_continue_armed_force_reform
 		complete_national_focus = CZE_form_the_state_defense_guard
-		complete_national_focus = CZE_the_second_fortification_program	
+		complete_national_focus = CZE_the_second_fortification_program
 		complete_national_focus = CZE_vonapo_20
 		complete_national_focus = CZE_placate_benes_faction
 		complete_national_focus = CZE_no_compromise_with_the_sdp
@@ -1445,3 +1445,7 @@ if = {
 
 
 
+
+set_politics = {
+	ruling_party = communism
+}

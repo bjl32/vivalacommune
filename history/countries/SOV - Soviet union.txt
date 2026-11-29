@@ -260,8 +260,8 @@ if = {
 		set_character_flag = SOV_exiled_flag
 		set_character_flag = SOV_exiled_army_leader
 	}
-	
-	
+
+
 }
 
 
@@ -307,7 +307,7 @@ if = {
 		set_character_flag = SOV_aligned_the_exiles_flag
 		set_character_flag = SOV_exiled_flag
 	}
-	 
+
 	SOV_nikolay_ustryalov = {
 		set_character_flag = SOV_aligned_the_exiles_flag
 	}
@@ -359,7 +359,7 @@ SOV_lev_kamenev = {
 SOV_martemyan_ryutin = {
 	set_character_flag = SOV_imprisoned_flag
 }
-	
+
 
 
 ### PROPAGANDA ###
@@ -420,7 +420,6 @@ set_variable = { SOV_paranoia_higher_threshold = 75 } #Higher Threshold -> Below
 set_variable = { SOV_paranoia_modifier_increase = 1 } #Paranoia weekly increase via modifiers (Stalin's Paranoid leader trait) // WARNING: CUSTOM TOOLTIP DOES NOT WORK WITH VARS so needs to be updated
 set_variable = { SOV_paranoia_weekly_modifiers_amount = 1 } #Number of Weekly Paranoia Modifiers currently active (Stalin's trait, Heads of NKVD, etc.). This value will be mulptiplied by SOV_paranoia_modifier_increase in order to apply the final weekly modifier
 SOV_paranoia_modifier_update_gui_tooltip = yes #Used in the Paranoia GUI to show total weekly increase/decrease of Paranoia
-set_country_flag = SOV_paranoia_modifier_active_flag
 set_variable = { SOV_paranoia_great_purge_administration_number_of_targets = 4 } #Max amount of targets to be purged by the appropriate Great Purge (so that it can be changed if necessary)
 set_variable = { SOV_paranoia_great_purge_army_number_of_targets = 4 } #Max amount of targets to be purged by the appropriate Great Purge (so that it can be changed if necessary)
 set_variable = { SOV_paranoia_great_purge_navy_number_of_targets = 4 } #Max amount of targets to be purged by the appropriate Great Purge (so that it can be changed if necessary)
@@ -457,9 +456,8 @@ set_variable = { SOV_paranoia_inspection_re_enable_days = 180 } #Inpsection deci
 set_variable = { SOV_paranoia_inspection_remove_days = 7 } #Inspection decisions time to complete
 set_variable = { SOV_paranoia_inspection_decision_cost = 50 } #Inspection decisions cost
 
-country_event = { id = NSB_soviet_paranoia_system_events.01 days = 90 random_days = 10 } # EVENT ACTIVATING THE PARANOIA SYSTEM
 
-# Civil war preparation 
+# Civil war preparation
 set_variable = { SOV_army_framejob_decision_cost = 25 } #Frame general decisions cost
 set_variable = { SOV_navy_framejob_decision_cost = 25 } #Frame admiral decisions cost
 set_variable = { SOV_army_framejob_decision_re_enable_days = 30 } #Frame general decisions starting days, minus increment
@@ -789,7 +787,7 @@ set_technology = { #WARNING: Do not just remove techs from here -> It can impact
 	infantry_weapons = 1
 	infantry_weapons1 = 1
 	tech_recon = 1
-	tech_support = 1		
+	tech_support = 1
 	tech_engineers = 1
 	tech_military_police = 1
 	tech_mountaineers = 1
@@ -872,12 +870,8 @@ if = {
 
 set_country_flag = SOV_TEST_REMOVE_VANILLA_ADVISORS_flag
 
-add_ideas = {	
-	home_of_revolution
-	trotskyite_plot_nsb
-	SOV_politicized_military
+add_ideas = {
 
-	SOV_genrikh_yagoda #NKVD Chief (political advisor)
 }
 
 add_ideas = SOV_second_five_year_plan_fake_1936_ns
@@ -891,7 +885,7 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 	add_command_power = 100
 	set_stability = 0.75
 	set_war_support = 0.55 #Needs at least 0.5 to make sense with War Economy Law
-	
+
 	#DESIGNERS AND LAWS
 	add_ideas = {
 		stalingrad_tractor_factory
@@ -946,7 +940,7 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 	set_variable = { SOV_paranoia_photo_radek = 9 }
 	set_variable = { SOV_paranoia_photo_bukharin = 10 }
 	set_variable = { SOV_paranoia_photo_tukhachevsky = 12 }
-	
+
 	#Generic
 	set_variable = { SOV_paranoia_portrait_index = 1 }
 	set_temp_variable = { i = 0 }
@@ -963,7 +957,7 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 			value = SOV_generic_portrait_frame
 			index = SOV_paranoia_portrait_index
 		}
-		
+
 		add_to_variable = { SOV_paranoia_portrait_index = 1 }
 		add_to_temp_variable = { i = 1 }
 	}
@@ -1034,7 +1028,7 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 		}
 		add_to_temp_variable = { navy_leader_counter = 1 }
 	}
-	
+
 
 	set_global_flag = SOV_fourth_international_fired #news happened 1938
 
@@ -1043,7 +1037,7 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 	################
 
 	#MR pact stuff
-	add_opinion_modifier = { target = GER modifier = MR_pact }# pact 
+	add_opinion_modifier = { target = GER modifier = MR_pact }# pact
 	set_global_flag = sov_yes_pact
 	add_state_claim = 146 #KARELIA (FIN)
 	#add_state_claim = 147 #SALLA (FIN) # Claim removed from MR pact (AAT)
@@ -1137,7 +1131,7 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 	unlock_national_focus = SOV_the_zinovyevite_terrorist_center #35 -> Mid 1936
 	complete_national_focus = SOV_infrastructure_effort_nsb #35
 	unlock_national_focus = SOV_strengthen_the_mobilization_plan #35
-	unlock_national_focus = SOV_restore_cossack_units #35 -> 1936/1939	
+	unlock_national_focus = SOV_restore_cossack_units #35 -> 1936/1939
 	complete_national_focus = SOV_found_the_pcdi #35 -> Dec 1936
 
 	#1937
@@ -1185,14 +1179,14 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 
 	#THE POLITBURO NS
 	add_to_variable = { SOV_the_politburo_communism_drift = 0.05 }
-	add_to_variable = { SOV_the_politburo_drift_defence_factor = 0.05 } 
+	add_to_variable = { SOV_the_politburo_drift_defence_factor = 0.05 }
 	add_to_variable = { SOV_the_politburo_defensive_war_stability_factor = 0.25 }
 	add_to_variable = { SOV_the_politburo_political_power_factor = 0.05 }
-	add_to_variable = { SOV_the_politburo_drift_defence_factor = 0.05 } 
+	add_to_variable = { SOV_the_politburo_drift_defence_factor = 0.05 }
 	add_to_variable = { SOV_the_politburo_political_power_factor = 0.05 }
 	add_to_variable = { SOV_the_politburo_max_surrender_limit_offset = 0.05 }
 	add_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier }
-	
+
 	if = {
 		limit = { has_dlc = "Man the Guns" }
 			set_naval_oob = "SOV_1939_naval_mtg"
@@ -1211,7 +1205,7 @@ add_ideas = SOV_second_five_year_plan_fake_1936_ns
 
 		#doctrines
 		#Air
-		#formation_flying = 1		
+		#formation_flying = 1
 		#dive_bombing = 1
 		#direct_ground_support = 1
 
@@ -1264,7 +1258,7 @@ add_mastery = {
 }
 
 
-	
+
 	complete_special_project = {
 		project = sp:sp_air_radar
 		scientist = SOV_vladimir_kotelnikov
@@ -1276,7 +1270,7 @@ add_mastery = {
 			NOT = { has_dlc = "No Step Back" }
 		}
 		set_technology = {
-			improved_light_tank = 1 
+			improved_light_tank = 1
 			basic_heavy_tank = 1    # Should be available in 1936 (T-35)
 			basic_medium_tank = 1 # Should be available in 1936 (T-28)
 		}
@@ -1289,7 +1283,7 @@ add_mastery = {
 		set_technology = {
 			improved_light_tank_chassis = 1
 			basic_heavy_tank_chassis = 1
-			basic_medium_tank_chassis = 1 
+			basic_medium_tank_chassis = 1
 		}
 		set_oob = "SOV_1939_nsb"
 	}
@@ -1525,7 +1519,7 @@ if = {
 
 		icon = "GFX_SOV_improved_light_tank_medium"
 		model = "SOV_light_armor_entity"
-	
+
 	}
 
 	create_equipment_variant = {
@@ -1628,7 +1622,7 @@ if = {
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	# Submarines #
-	create_equipment_variant = {			
+	create_equipment_variant = {
 		name = "AG Class"
 		type = ship_hull_submarine_1
 		name_group = SOV_SS_SHCHUKA
@@ -1693,7 +1687,7 @@ if = {
 		}
 	}
 	create_equipment_variant = {
-		name = "Series X Shchuka"				
+		name = "Series X Shchuka"
 		type = ship_hull_submarine_1
 		name_group = SOV_SS_SHCHUKA
 		parent_version = 0
@@ -1745,7 +1739,7 @@ if = {
 		obsolete = yes
 	}
 	create_equipment_variant = {
-		name = "Leningrad & Minsk Class"				
+		name = "Leningrad & Minsk Class"
 		type = ship_hull_light_2
 		name_group = SOV_DD_HISTORICAL
 		parent_version = 0
@@ -1847,7 +1841,7 @@ if = {
 		}
 	# Battleships #
 	create_equipment_variant = {
-		name = "Marat Class"					
+		name = "Marat Class"
 		type = ship_hull_heavy_1
 		name_group = SOV_BB_HISTORICAL
 		parent_version = 0
@@ -1945,7 +1939,7 @@ if = {
 		limit = { has_dlc = "Man the Guns" }
 		# Submarines #
 		create_equipment_variant = {
-			name = "Series XIII Leninets"				
+			name = "Series XIII Leninets"
 			type = ship_hull_submarine_2
 			name_group = SOV_SS_LENINETS
 			parent_version = 0
@@ -1956,7 +1950,7 @@ if = {
 			}
 		}
 		create_equipment_variant = {
-			name = "Series XIV K-Class"				
+			name = "Series XIV K-Class"
 			type = ship_hull_submarine_3
 			name_group = SOV_SS_SHCHUKA
 			parent_version = 0
@@ -1970,7 +1964,7 @@ if = {
 		}
 		# Destroyers #
 		create_equipment_variant = {
-			name = "Gnevnyy Class"				
+			name = "Gnevnyy Class"
 			type = ship_hull_light_2
 			name_group = SOV_DD_HISTORICAL
 			parent_version = 0
@@ -1993,7 +1987,7 @@ if = {
 			obsolete = yes
 		}
 		create_equipment_variant = {
-			name = "Soobrazitelnyi Class"				
+			name = "Soobrazitelnyi Class"
 			type = ship_hull_light_3
 			name_group = SOV_DD_HISTORICAL
 			parent_version = 0
@@ -2009,7 +2003,7 @@ if = {
 			}
 		}
 		create_equipment_variant = {
-			name = "Tashkent Class"				
+			name = "Tashkent Class"
 			type = ship_hull_light_3
 			name_group = SOV_DD_HISTORICAL
 			parent_version = 0
@@ -2056,7 +2050,7 @@ if = {
 				turret_type_slot = tank_heavy_three_man_tank_turret
 				suspension_type_slot = tank_torsion_bar_suspension
 				armor_type_slot = tank_welded_armor
-				engine_type_slot = tank_diesel_engine		
+				engine_type_slot = tank_diesel_engine
 			}
 			upgrades = {
 				tank_nsb_engine_upgrade = 10
@@ -2065,4 +2059,16 @@ if = {
 			icon = "GFX_SOV_improved_heavy_tank_medium"
 		}
 	}
+}
+
+set_politics = {
+	ruling_party = communism
+}
+
+recruit_character = VLC_viktor_chernov
+
+add_country_leader_role = {
+	character = VLC_viktor_chernov
+	promote_leader = yes
+	country_leader = { ideology = marxism }
 }

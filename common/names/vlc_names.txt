@@ -1,0 +1,21 @@
+EGA = {
+	male = {
+		names = { Jan Michał Piotr Stanisław Andrii Ivan Mykhailo Petro }
+		surnames = { Kowalski Mazur Zieliński Hnatiuk Koval Melnyk }
+	}
+	female = {
+		names = { Anna Halyna Iryna Maria Olena Zofia }
+		surnames = { Kowalska Mazur Zielińska Hnatiuk Koval Melnyk }
+	}
+}
+
+WSL = {
+	male = {
+		names = { Amadou Bakary Mamadou Moussa Sékou Souleymane }
+		surnames = { Camara Cissé Diakité Keïta Touré Traoré }
+	}
+	female = {
+		names = { Aïssata Aminata Fanta Fatoumata Mariam Nafi }
+		surnames = { Camara Cissé Diakité Keïta Touré Traoré }
+	}
+}

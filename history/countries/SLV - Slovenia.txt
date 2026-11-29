@@ -1,4 +1,4 @@
-﻿capital = 102
+capital = 853 # Ljubljana
 
 set_research_slots = 3
 
@@ -63,4 +63,8 @@ set_popularities = {
 	democratic = 33
 	neutrality = 33
 	communism = 34
+}
+
+set_politics = {
+	ruling_party = democratic
 }

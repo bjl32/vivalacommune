@@ -19,3 +19,7 @@ set_popularities = {
 	fascism = 15
 	communism = 20
 }
+
+set_politics = {
+	ruling_party = democratic
+}

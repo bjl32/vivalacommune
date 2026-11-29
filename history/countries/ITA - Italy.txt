@@ -1,6 +1,6 @@
 capital = 2 # Rome
 
-ETH_set_up_lon_arms_resolution_effect = yes 
+ETH_set_up_lon_arms_resolution_effect = yes
 
 if = {
 	limit = {
@@ -354,7 +354,7 @@ add_breakthrough_progress = {
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
-	tech_support = 1		
+	tech_support = 1
 	tech_engineers = 1
 	tech_mountaineers = 1
 	tech_trucks = 1
@@ -494,7 +494,7 @@ add_ideas = {
 
 	add_political_power = 1198
 	add_command_power = 100
-	
+
 	#white_peace = ETH
 	if = {
 		limit = {
@@ -530,7 +530,7 @@ add_ideas = {
 	unlock_national_focus = ITA_the_new_emperor_of_ethiopia #35
 	unlock_national_focus = ITA_devaluate_the_lire #35
 	unlock_national_focus = ITA_topple_amhara_rulers #35
-	
+
 	#1937
 	unlock_national_focus = ITA_corpo_di_truppe_volontarie #35
 	complete_national_focus = ITA_army_primacy_bba #35
@@ -567,7 +567,7 @@ add_ideas = {
 
 	# Effects from The New Emperor of Ethiopia
 
-	ITA_vittorio_emanuele_iii = { 
+	ITA_vittorio_emanuele_iii = {
 		add_country_leader_trait = emperor_of_ethiopia
 	}
 
@@ -650,13 +650,13 @@ add_ideas = {
 
 set_grand_doctrine = grand_battleplan
 set_grand_doctrine = new_fleet_in_being
-set_grand_doctrine = new_operational_integrity	
+set_grand_doctrine = new_operational_integrity
 set_sub_doctrine = defensive_postures
 add_mastery = {
     amount = 100
     sub_doctrine = defensive_postures
 }
-	
+
 	complete_special_project = {
 		project = sp:sp_air_radar
 		scientist = ITA_giovanni_giorgi
@@ -670,22 +670,22 @@ add_mastery = {
 			}
 		}
 		set_technology = {
-	
+
 			improved_light_tank = 1
-	
+
 		}
 		set_oob = "ITA_1939"
 	}
 	if = {
 		limit = {
-			
+
 			has_dlc = "No Step Back"
-			
+
 		}
 		set_technology = {
-	
+
 			improved_light_tank_chassis = 1
-	
+
 		}
 		set_oob = "ITA_1939_nsb"
 	}
@@ -724,11 +724,11 @@ add_mastery = {
 		}
 		set_technology = {
 			#improved_airplane_launcher = 1
-			
+
 		}
 		set_naval_oob = "ITA_1939_naval_mtg"
 	}
-	
+
 	set_stability = 0.8
 }
 
@@ -878,18 +878,9 @@ recruit_character = ITA_curio_bernardis
 ########################################
 
 ### IF NOT BBA, trigger the first Missiolini from here
-if = {
-	limit = {
-		NOT = { has_dlc = "By Blood Alone" }
-	}
-	ITA_benito_mussolini = { unit_leader_event = { id = BBA_italo_ethiopian_war_events.01 days = 14 } }  # JAN 36 - Conquer Ethiopia  - APR/JUNE 36 - (120-170 days)
-}
 
-ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.11 days = 185 random_days = 5 } } # JUN 36 - Conquer Ethiopia  - DEC 36 - (170 days)
+
 #ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.21 days = 370 random_days = 5 } } # JAN 37 - Pacify Ethiopia - DEC 39 - (720 days) #MM: This is now triggered after war with MTTH
-ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.31 days = 370 random_days = 5 } } # JAN 37 - Industrialization - DEC 37 - (350 days)
-ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.41 days = 735 random_days = 5 } } # JAN 38 - Increase Army - DEC 38 (350 days)
-ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.00 days = 1105 random_days = 5 } } # JAN 39 - Random mission dispatcher (350 days) - This event auto-triggers itself every 6 months
 # Next Missiolini is random and comes in JUN 39, next one in JUN 40.
 
 
@@ -914,7 +905,7 @@ ITA_francesco_zingales = { set_character_flag = ITA_character_can_be_purged }
 ITA_alessandro_pirzio_biroli = { set_character_flag = ITA_character_can_be_purged }
 ITA_ettore_baldassarre = { set_character_flag = ITA_character_can_be_purged }
 ITA_annibale_bergonzoli = { set_character_flag = ITA_character_can_be_purged }
-ITA_pietro_badoglio = { set_character_flag = ITA_character_can_be_purged } 
+ITA_pietro_badoglio = { set_character_flag = ITA_character_can_be_purged }
 ITA_emilio_de_bono = { set_character_flag = ITA_character_can_be_purged }
 
 
@@ -949,7 +940,7 @@ if = {
 		type = fighter_equipment_0
 		upgrades = {
 			plane_gun_upgrade = 1
-			plane_range_upgrade = 0  
+			plane_range_upgrade = 0
 			plane_engine_upgrade = 2
 			plane_reliability_upgrade = 1
 		}
@@ -1221,7 +1212,7 @@ if = {
 }
 if = {
 	limit = { has_dlc = "Man the Guns"}
-	### Battleship Variants	
+	### Battleship Variants
 	create_equipment_variant = {			# original configuration of class pre-refit (refit in 1937-40)
 		name = "Andrea Doria Class"
 		type = ship_hull_heavy_1
@@ -1261,7 +1252,7 @@ if = {
 			rear_1_custom_slot = ship_heavy_battery_1
 		}
 	}
-	### Heavy Cruiser Variants	
+	### Heavy Cruiser Variants
 	create_equipment_variant = {
 		name = "San Giorgio Class"
 		type = ship_hull_cruiser_coastal_defense_ship
@@ -1338,7 +1329,7 @@ if = {
 			rear_1_custom_slot = ship_anti_air_1
 		}
 	}
-	### Light Cruiser Variants	
+	### Light Cruiser Variants
 	create_equipment_variant = {
 		name = "Taranto Class"
 		type = ship_hull_cruiser_1
@@ -1394,7 +1385,7 @@ if = {
 		}
 	}
 
-	### Light Cruiser Variants	
+	### Light Cruiser Variants
 	create_equipment_variant = {
 		name = "Duca degli Abruzzi Class"
 		type = ship_hull_cruiser_2
@@ -1447,7 +1438,7 @@ if = {
 			rear_1_custom_slot = ship_depth_charge_1
 		}
 		obsolete = yes
-	}	
+	}
 	create_equipment_variant = {
 		name = "Maestrale Class" 			#Represents the following WWI/1920s DDs: Freccia, Foglore, Mastrale, Oriani, Spica (and subclasses)
 		type = ship_hull_light_1
@@ -1500,7 +1491,7 @@ if = {
 				rear_1_custom_slot = ship_heavy_battery_2
 			}
 		}
-	### Submarine Variants	
+	### Submarine Variants
 	create_equipment_variant = {
 		name = "Mameli Class"
 		type = ship_hull_submarine_1
@@ -1512,7 +1503,7 @@ if = {
 			rear_1_custom_slot = empty
 		}
 		obsolete = yes
-	}	
+	}
 	create_equipment_variant = {
 		name = "Bandiera Class"
 		type = ship_hull_submarine_1
@@ -1633,7 +1624,7 @@ if = {
 	}
 	if = {
 		limit = { has_dlc = "Man the Guns" }
-		### Battleship Variants	
+		### Battleship Variants
 		create_equipment_variant = {
 			name = "Caio Duilio Class"			# refit variant (refit in 1937-40)
 			type = ship_hull_heavy_1
@@ -1655,7 +1646,7 @@ if = {
 		obsolete = yes
 		}
 
-		### Light Cruiser Variants	
+		### Light Cruiser Variants
 		create_equipment_variant = {
 			name = "Duca degli Abruzzi Class"
 			type = ship_hull_cruiser_2
@@ -1691,7 +1682,7 @@ if = {
 				rear_1_custom_slot = ship_depth_charge_1
 			}
 		}
-		### Submarine Variants	
+		### Submarine Variants
 		create_equipment_variant = {
 			name = "Marcello Class"
 			type = ship_hull_submarine_2
@@ -1745,4 +1736,8 @@ if = {
 			icon = "GFX_ITA_basic_medium_tank_medium"
 		}
 	}
+}
+
+set_politics = {
+	ruling_party = neutrality
 }

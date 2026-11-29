@@ -1,0 +1,62 @@
+bookmarks = {
+	bookmark = {
+		name = "VLC_1936_NAME"
+		desc = "VLC_1936_DESC"
+		date = 1936.1.1.12
+		picture = "GFX_select_date_1936"
+		default_country = "FRA"
+		default = yes
+
+		"FRA" = {
+			history = "VLC_FRA_1936_DESC"
+			ideology = communism
+			version = base_game
+		}
+
+		"GER" = {
+			history = "VLC_GER_1936_DESC"
+			ideology = neutrality
+			version = base_game
+		}
+
+		"SOV" = {
+			history = "VLC_SOV_1936_DESC"
+			ideology = communism
+			version = base_game
+		}
+
+		"ENG" = {
+			history = "VLC_ENG_1936_DESC"
+			ideology = democratic
+			version = base_game
+		}
+
+		"ITA" = {
+			history = "VLC_ITA_1936_DESC"
+			ideology = neutrality
+			version = base_game
+		}
+
+		"USA" = {
+			history = "VLC_USA_1936_DESC"
+			ideology = democratic
+			version = base_game
+		}
+
+		"JAP" = {
+			history = "VLC_JAP_1936_DESC"
+			ideology = neutrality
+			version = base_game
+		}
+
+		"CHI" = {
+			history = "VLC_CHI_1936_DESC"
+			ideology = neutrality
+			version = base_game
+		}
+
+		"---" = {
+			history = "OTHER_GATHERING_STORM_DESC"
+		}
+	}
+}

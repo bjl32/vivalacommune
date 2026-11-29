@@ -1,0 +1,5 @@
+characters = {
+	VLC_viktor_chernov = {
+		name = VLC_viktor_chernov
+	}
+}
