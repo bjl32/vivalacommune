@@ -30,6 +30,7 @@ pdx_find_game() {
     for candidate in \
         "$HOME/.steam/steam/steamapps/common/Hearts of Iron IV" \
         "$HOME/.steam/root/steamapps/common/Hearts of Iron IV" \
+        "$HOME/Games/steam/steamapps/common/Hearts of Iron IV" \
         "$HOME/.local/share/Steam/steamapps/common/Hearts of Iron IV" \
         "$HOME/.var/app/com.valvesoftware.Steam/data/Steam/steamapps/common/Hearts of Iron IV" \
         "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Hearts of Iron IV" \
