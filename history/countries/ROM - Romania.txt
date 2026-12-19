@@ -88,7 +88,9 @@ if = {
 			}
 		}
 	}
-	give_guarantee = CZE
+	# Phase 3: the CZE guarantee would auto-join Romania into a Bohemia war and
+	# bypass the treaty defence vote; the little-entente link is dropped, the rest kept.
+	# give_guarantee = CZE
 	give_guarantee = GRE
 	give_guarantee = TUR
 	give_guarantee = YUG

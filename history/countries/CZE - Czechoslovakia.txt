@@ -590,7 +590,8 @@ if = {
 		CZE_divided_nation
 	}
 	give_guarantee = YUG
-	give_guarantee = ROM
+	# Phase 3: mirror of the ROM cut — keeps Romania out of the treaty vote path.
+	# give_guarantee = ROM
 }
 
 if = {
