@@ -1,0 +1,184 @@
+# Faction setup. Called from on_startup for each leader; guarded so a save
+# that already has the factions in place is left untouched.
+vlc_setup_factions = {
+	if = {
+		limit = {
+			original_tag = FRA
+			NOT = { is_in_faction = yes }
+		}
+		create_faction_from_template = faction_template_vlc_red
+		add_to_faction = FRA
+		add_to_faction = SOV
+		add_to_faction = CZE
+		add_to_faction = SAX
+		add_to_faction = UKR
+		add_faction_influence_score = 250
+		SOV = {
+			set_country_flag = vlc_red_pact_flag
+			give_military_access = MON
+			add_opinion_modifier = { target = MON modifier = vlc_red_defence_partner }
+		}
+		MON = {
+			set_country_flag = vlc_red_pact_flag
+			set_country_flag = vlc_pact_state_flag
+			give_military_access = SOV
+			add_opinion_modifier = { target = SOV modifier = vlc_red_defence_partner }
+		}
+		SOV = { set_country_flag = vlc_pact_state_flag }
+		SOV = { add_opinion_modifier = { target = CZE modifier = vlc_red_defence_partner } }
+		CZE = { add_opinion_modifier = { target = SOV modifier = vlc_red_defence_partner } }
+	}
+	if = {
+		limit = {
+			original_tag = GER
+			NOT = { is_in_faction = yes }
+		}
+		create_faction_from_template = faction_template_vlc_crown
+		add_to_faction = GER
+		add_to_faction = AUS
+		add_to_faction = HUN
+		add_faction_influence_score = 250
+		ENG = {
+			set_country_flag = vlc_crown_regional_flag
+			add_opinion_modifier = { target = GER modifier = vlc_crown_defence_partner }
+		}
+		USA = {
+			set_country_flag = vlc_crown_regional_flag
+			add_opinion_modifier = { target = GER modifier = vlc_crown_defence_partner }
+		}
+		ITA = {
+			set_country_flag = vlc_crown_regional_flag
+			add_opinion_modifier = { target = GER modifier = vlc_crown_defence_partner }
+		}
+		JAP = {
+			set_country_flag = vlc_crown_regional_flag
+			add_opinion_modifier = { target = GER modifier = vlc_crown_defence_partner }
+		}
+		CHI = {
+			set_country_flag = vlc_crown_commercial_flag
+			add_opinion_modifier = { target = GER modifier = vlc_commercial_associate }
+		}
+		TUR = {
+			set_country_flag = vlc_crown_commercial_flag
+			add_opinion_modifier = { target = GER modifier = vlc_commercial_associate }
+		}
+		BUL = {
+			set_country_flag = vlc_crown_commercial_flag
+			add_opinion_modifier = { target = GER modifier = vlc_commercial_associate }
+		}
+	}
+	if = {
+		limit = { original_tag = EGA }
+		give_military_access = POL
+		POL = { give_military_access = EGA }
+	}
+}
+
+# Global membership array + refresh counter for the International Relations panel.
+vlc_setup_ir_panel = {
+	clear_array = global.vlc_ir_panel_members
+	add_to_array = { global.vlc_ir_panel_members = FRA }
+	add_to_array = { global.vlc_ir_panel_members = SOV }
+	add_to_array = { global.vlc_ir_panel_members = CZE }
+	add_to_array = { global.vlc_ir_panel_members = SAX }
+	add_to_array = { global.vlc_ir_panel_members = UKR }
+	add_to_array = { global.vlc_ir_panel_members = MON }
+	add_to_array = { global.vlc_ir_panel_members = GER }
+	add_to_array = { global.vlc_ir_panel_members = AUS }
+	add_to_array = { global.vlc_ir_panel_members = HUN }
+	add_to_array = { global.vlc_ir_panel_members = ENG }
+	add_to_array = { global.vlc_ir_panel_members = USA }
+	add_to_array = { global.vlc_ir_panel_members = ITA }
+	add_to_array = { global.vlc_ir_panel_members = JAP }
+	add_to_array = { global.vlc_ir_panel_members = CHI }
+	add_to_array = { global.vlc_ir_panel_members = TUR }
+	add_to_array = { global.vlc_ir_panel_members = BUL }
+	add_to_variable = { global.vlc_ir_panel_version = 1 }
+}
+
+# on_war_relation_added: ROOT = attacking side, FROM = defending side.
+# Mark a treaty member that was pulled into a war so it can request defence votes.
+vlc_war_relation_hook = {
+	FROM = {
+		if = {
+			limit = {
+				OR = {
+					vlc_is_red_defense_member = yes
+					vlc_is_crown_defense_member = yes
+					vlc_is_pact_state = yes
+				}
+				has_defensive_war = yes
+				NOT = { has_country_flag = vlc_defence_call_pending }
+			}
+			set_country_flag = vlc_defence_call_pending
+		}
+	}
+}
+
+# on_peaceconference_ended: clear vote state and refresh the global war flags.
+# ROOT = country that just went to peace; clear FROM (the other side) when present.
+vlc_peace_hook = {
+	clr_country_flag = vlc_defence_call_pending
+	clr_country_flag = vlc_defence_vote_cast
+	clr_country_flag = vlc_stood_aside
+	if = {
+		limit = { exists = FROM = yes }
+		FROM = {
+			clr_country_flag = vlc_defence_call_pending
+			clr_country_flag = vlc_defence_vote_cast
+			clr_country_flag = vlc_stood_aside
+		}
+	}
+	if = {
+		limit = {
+			has_global_flag = vlc_red_defense_war
+			vlc_red_all_at_peace = yes
+		}
+		clr_global_flag = vlc_red_defense_war
+	}
+	if = {
+		limit = {
+			has_global_flag = vlc_crown_defense_war
+			vlc_crown_all_at_peace = yes
+		}
+		clr_global_flag = vlc_crown_defense_war
+	}
+}
+
+# International Relations panel button effects. ROOT = player, THIS = entry country.
+vlc_ir_join_red = {
+	add_political_power = -250
+	THIS = {
+		add_faction_influence_score = -100
+		add_to_faction = ROOT
+	}
+	add_to_variable = { global.vlc_ir_panel_version = 1 }
+}
+
+vlc_ir_join_crown = {
+	add_political_power = -250
+	THIS = {
+		add_faction_influence_score = -100
+		add_to_faction = ROOT
+	}
+	add_to_variable = { global.vlc_ir_panel_version = 1 }
+}
+
+vlc_ir_call_to_war = {
+	THIS = {
+		add_to_war = {
+			targeted_alliance = ROOT
+			hostility_reason = asked_to_join
+		}
+	}
+}
+
+vlc_ir_propose_pact = {
+	give_military_access = THIS
+	THIS = {
+		give_military_access = ROOT
+		set_country_flag = vlc_pact_state_flag
+		add_opinion_modifier = { target = ROOT modifier = vlc_regional_partner }
+	}
+	add_to_variable = { global.vlc_ir_panel_version = 1 }
+}

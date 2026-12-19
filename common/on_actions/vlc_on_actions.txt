@@ -1,0 +1,49 @@
+on_startup = {
+	effect = {
+		FRA = { vlc_setup_factions = yes }
+		GER = { vlc_setup_factions = yes }
+		EGA = { vlc_setup_factions = yes }
+		vlc_setup_ir_panel = yes
+		POL = { set_country_flag = vlc_poland_transit_ban }
+		# Re-prompt any defence vote that was pending when the campaign was saved.
+		every_known_country = {
+			limit = {
+				has_country_flag = vlc_defence_call_pending
+				NOT = { has_country_flag = vlc_defence_vote_cast }
+			}
+			country_event = { id = vlc.1 days = 1 }
+		}
+	}
+}
+
+on_declare_war = {
+	# ROOT = declarer, FROM = war target.
+	effect = {
+		FROM = {
+			if = {
+				limit = {
+					OR = {
+						vlc_is_red_defense_member = yes
+						vlc_is_crown_defense_member = yes
+						vlc_is_pact_state = yes
+					}
+					NOT = { has_country_flag = vlc_defence_call_pending }
+				}
+				set_country_flag = vlc_defence_call_pending
+			}
+		}
+	}
+}
+
+on_war_relation_added = {
+	# ROOT = attacking side, FROM = defending side.
+	effect = {
+		vlc_war_relation_hook = yes
+	}
+}
+
+on_peaceconference_ended = {
+	effect = {
+		vlc_peace_hook = yes
+	}
+}
