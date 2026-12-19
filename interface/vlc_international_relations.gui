@@ -1,0 +1,98 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "vlc_international_relations_window"
+		position = { x = 0 y = 0 }
+		size = { width = 560 height = 380 }
+		orientation = UPPER_RIGHT
+		origo = upper_right
+
+		gridBoxType = {
+			name = "vlc_ir_members"
+			position = { x = 10 y = 30 }
+			size = { width = 540 height = 340 }
+			slotsize = { width = 170 height = 80 }
+			max_slots_horizontal = 3
+			max_slots_vertical = 4
+		}
+
+		instantTextboxType = {
+			name = "vlc_ir_title"
+			position = { x = 10 y = 5 }
+			text = VLC_ir_panel_title
+			maxWidth = 540
+			maxHeight = 20
+			format = left
+			font = hoi_18mbs
+		}
+	}
+
+	containerWindowType = {
+		name = "vlc_ir_member_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 170 height = 80 }
+
+		buttonType = {
+			name = "vlc_ir_member_flag"
+			spriteType = "GFX_flag_medium"
+			position = { x = 5 y = 20 }
+			pdx_tooltip = VLC_ir_member_tooltip
+		}
+
+		instantTextboxType = {
+			name = "vlc_ir_member_name"
+			position = { x = 70 y = 10 }
+			text = "[THIS.GetName]"
+			maxWidth = 95
+			maxHeight = 40
+			format = left
+			font = hoi_14mbs
+		}
+
+		instantTextboxType = {
+			name = "vlc_ir_member_ideology"
+			position = { x = 70 y = 45 }
+			text = "[VLC_IR_MEMBER_IDEOLOGY]"
+			maxWidth = 95
+			maxHeight = 16
+			format = left
+			font = hoi_12mbs
+		}
+
+		buttonType = {
+			name = "vlc_ir_join_red_button"
+			spriteType = "GFX_icon_button_32x32"
+			frame = 1
+			scale = 0.6
+			position = { x = 8 y = 58 }
+			pdx_tooltip = VLC_ir_join_button
+		}
+
+		buttonType = {
+			name = "vlc_ir_join_crown_button"
+			spriteType = "GFX_icon_button_32x32"
+			frame = 1
+			scale = 0.6
+			position = { x = 36 y = 58 }
+			pdx_tooltip = VLC_ir_join_button
+		}
+
+		buttonType = {
+			name = "vlc_ir_call_to_war_button"
+			spriteType = "GFX_icon_button_32x32"
+			frame = 2
+			scale = 0.6
+			position = { x = 64 y = 58 }
+			pdx_tooltip = VLC_ir_call_to_war_button
+		}
+
+		buttonType = {
+			name = "vlc_ir_pact_button"
+			spriteType = "GFX_icon_button_32x32"
+			frame = 3
+			scale = 0.6
+			position = { x = 92 y = 58 }
+			pdx_tooltip = VLC_ir_pact_button
+		}
+	}
+}

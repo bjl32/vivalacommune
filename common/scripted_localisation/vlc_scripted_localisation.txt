@@ -1,0 +1,24 @@
+defined_text = {
+	name = VLC_IR_MEMBER_IDEOLOGY
+	text = {
+		trigger = {
+			has_government = communism
+		}
+		localization_key = VLC_ir_communist
+	}
+	text = {
+		trigger = {
+			has_government = fascism
+		}
+		localization_key = VLC_ir_fascist
+	}
+	text = {
+		trigger = {
+			has_government = non_aligned
+		}
+		localization_key = VLC_ir_non_aligned
+	}
+	text = {
+		localization_key = VLC_ir_neutral
+	}
+}

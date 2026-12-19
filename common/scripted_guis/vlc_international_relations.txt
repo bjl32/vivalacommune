@@ -1,0 +1,149 @@
+scripted_gui = {
+
+	vlc_international_relations_ui = {
+		context_type = decision_category
+		window_name = "vlc_international_relations_window"
+
+		# Refresh only when membership changes, mirroring the MTG naval treaty GUI.
+		dirty = global.vlc_ir_panel_version
+
+		visible = {
+			NOT = { is_ai = yes }
+		}
+
+		ai_enabled = {
+			always = no
+		}
+
+		dynamic_lists = {
+			vlc_ir_members = {
+				array = global.vlc_ir_panel_members
+				entry_container = vlc_ir_member_entry
+				change_scope = yes
+			}
+		}
+
+		properties = {
+			vlc_ir_member_flag = {
+				image = [THIS.GetFlag]
+			}
+			vlc_ir_member_name = {
+				text = [THIS.GetName]
+			}
+			vlc_ir_member_ideology = {
+				text = [VLC_IR_MEMBER_IDEOLOGY]
+			}
+		}
+
+		triggers = {
+			vlc_ir_member_entry_visible = {
+				exists = yes
+			}
+			vlc_ir_join_red_button_visible = {
+				exists = yes
+				ROOT = {
+					NOT = { is_in_faction = yes }
+					has_government = communism
+				}
+				THIS = {
+					is_faction_leader = yes
+					vlc_is_red_member = yes
+				}
+			}
+			vlc_ir_join_red_button_click_enabled = {
+				exists = yes
+				ROOT = {
+					NOT = { is_in_faction = yes }
+					has_government = communism
+				}
+				THIS = {
+					is_faction_leader = yes
+					vlc_is_red_member = yes
+				}
+			}
+			vlc_ir_join_crown_button_visible = {
+				exists = yes
+				ROOT = {
+					NOT = { is_in_faction = yes }
+					NOT = { has_government = communism }
+				}
+				THIS = {
+					is_faction_leader = yes
+					vlc_is_crown_member = yes
+				}
+			}
+			vlc_ir_join_crown_button_click_enabled = {
+				exists = yes
+				ROOT = {
+					NOT = { is_in_faction = yes }
+					NOT = { has_government = communism }
+				}
+				THIS = {
+					is_faction_leader = yes
+					vlc_is_crown_member = yes
+				}
+			}
+			vlc_ir_call_to_war_button_visible = {
+				exists = yes
+				ROOT = {
+					is_faction_leader = yes
+					has_war = yes
+				}
+				THIS = {
+					is_in_faction = yes
+					NOT = { has_war = yes }
+					is_in_faction_with = ROOT
+				}
+			}
+			vlc_ir_call_to_war_button_click_enabled = {
+				exists = yes
+				ROOT = {
+					is_faction_leader = yes
+					has_war = yes
+				}
+				THIS = {
+					is_in_faction = yes
+					NOT = { has_war = yes }
+					is_in_faction_with = ROOT
+				}
+			}
+			vlc_ir_pact_button_visible = {
+				exists = yes
+				NOT = {
+					has_military_access_to = ROOT
+				}
+				NOT = { vlc_is_pact_state = yes }
+				ROOT = {
+					NOT = { has_war = yes }
+					NOT = { has_war_with = THIS }
+				}
+			}
+			vlc_ir_pact_button_click_enabled = {
+				exists = yes
+				NOT = {
+					has_military_access_to = ROOT
+				}
+				NOT = { vlc_is_pact_state = yes }
+				ROOT = {
+					NOT = { has_war = yes }
+					NOT = { has_war_with = THIS }
+				}
+			}
+		}
+
+		effects = {
+			vlc_ir_join_red_button = {
+				vlc_ir_join_red = yes
+			}
+			vlc_ir_join_crown_button = {
+				vlc_ir_join_crown = yes
+			}
+			vlc_ir_call_to_war_button = {
+				vlc_ir_call_to_war = yes
+			}
+			vlc_ir_pact_button = {
+				vlc_ir_propose_pact = yes
+			}
+		}
+	}
+}
