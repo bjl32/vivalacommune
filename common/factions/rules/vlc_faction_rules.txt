@@ -1,0 +1,34 @@
+vlc_joining_rule_red = {
+	type = joining_rules
+	ai_will_do = {
+		base = 0
+	}
+	trigger = {
+		OR = {
+			original_tag = FRA
+			original_tag = SOV
+			original_tag = CZE
+			original_tag = SAX
+			original_tag = UKR
+			original_tag = MON
+		}
+	}
+}
+
+vlc_joining_rule_crown = {
+	type = joining_rules
+	ai_will_do = {
+		base = 0
+	}
+	trigger = {
+		OR = {
+			original_tag = GER
+			original_tag = AUS
+			original_tag = HUN
+			original_tag = ENG
+			original_tag = USA
+			original_tag = ITA
+			original_tag = JAP
+		}
+	}
+}

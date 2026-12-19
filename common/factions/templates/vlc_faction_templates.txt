@@ -1,0 +1,39 @@
+faction_template_vlc_red = {
+	name = VLC_red_faction_name
+	manifest = faction_manifest_spread_of_communism
+	goals = {
+		faction_goal_military_infrastructure
+		faction_goal_industrial_expansion
+		faction_goal_the_red_tide
+	}
+	default_rules = {
+		vlc_joining_rule_red
+		war_declaration_rule_independent_countries_only
+		faction_peace_rule_puppeting_focus
+		call_to_war_rule_faction_leader_only
+		dismissal_rule_ideology_not_communism
+	}
+	visible = {
+		always = no
+	}
+}
+
+faction_template_vlc_crown = {
+	name = VLC_crown_faction_name
+	manifest = faction_manifest_european_dominance
+	goals = {
+		faction_goal_military_infrastructure
+		faction_goal_secure_european_continent
+		faction_goal_rule_the_waves
+	}
+	default_rules = {
+		vlc_joining_rule_crown
+		war_declaration_rule_independent_countries_only
+		faction_peace_rule_puppeting_focus
+		call_to_war_rule_faction_leader_only
+		dismissal_rule_ideology_communist
+	}
+	visible = {
+		always = no
+	}
+}

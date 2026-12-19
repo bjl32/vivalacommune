@@ -1,0 +1,27 @@
+opinion_modifiers = {
+
+	vlc_red_defence_partner = {
+		value = 50
+		decay = 1
+	}
+
+	vlc_crown_defence_partner = {
+		value = 50
+		decay = 1
+	}
+
+	vlc_regional_partner = {
+		value = 25
+		decay = 1
+	}
+
+	vlc_commercial_associate = {
+		value = 25
+		decay = 1
+	}
+
+	vlc_stood_aside = {
+		value = -25
+		decay = 1
+	}
+}

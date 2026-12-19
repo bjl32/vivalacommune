@@ -1,0 +1,17 @@
+ideas = {
+
+	country = {
+
+		vlc_material_aid = {
+			allowed = {
+				always = yes
+			}
+
+			picture = GFX_idea_generic_supply_depot
+
+			modifier = {
+				lend_lease_tension = -0.5
+			}
+		}
+	}
+}
