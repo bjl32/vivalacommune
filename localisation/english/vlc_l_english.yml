@@ -9,3 +9,81 @@
 
  # ---- Mod metadata ----
  VLC_mod_name:0 "Viva la Commune"
+
+ # ---- Phase 3: factions ----
+ VLC_red_faction_name:0 "Red Commune"
+ VLC_crown_faction_name:0 "Crown Concord"
+
+ # ---- Phase 3: scripted diplomatic actions ----
+ vlc_call_to_defense_name:0 "Request a defence vote"
+ vlc_call_to_defense_desc:0 "Ask your treaty partners to decide how they answer your defensive war. Costs political power."
+ VLC_call_to_defense_cost:0 "Cost: 50 political power"
+ VLC_call_to_defense_send:0 "Send the defence vote request to your treaty partners."
+ vlc_request_transit_name:0 "Request military transit"
+ vlc_request_transit_desc:0 "Request permission to move troops across this country. Requires acceptance."
+ VLC_request_transit_cost:0 "Cost: 25 political power"
+ VLC_request_transit_send:0 "Request the right of military transit through this country."
+ VLC_request_transit_receive:0 "This country requests the right to move troops through yours."
+ vlc_request_military_freight_name:0 "Request military freight"
+ vlc_request_military_freight_desc:0 "Request permission to ship military equipment through your waters and approaches. Requires acceptance."
+ VLC_request_freight_cost:0 "Cost: 25 political power"
+ VLC_request_freight_send:0 "Request military freight passage."
+ VLC_request_freight_receive:0 "This country requests military freight passage through your controlled approaches."
+ vlc_join_red_name:0 "Request to join the Red Commune"
+ vlc_join_red_desc:0 "Request admission to the Red Commune. Costs political power and faction influence."
+ VLC_join_red_send:0 "Send the request to join the Red Commune."
+ VLC_join_red_receive:0 "This country asks to join the Red Commune."
+ vlc_join_crown_name:0 "Request to join the Crown Concord"
+ vlc_join_crown_desc:0 "Request admission to the Crown Concord. Costs political power and faction influence."
+ VLC_join_crown_send:0 "Send the request to join the Crown Concord."
+ VLC_join_crown_receive:0 "This country asks to join the Crown Concord."
+
+ # ---- Phase 3: defence vote event ----
+ VLC_defence_vote_title:0 "A treaty partner calls for a defence vote"
+ VLC_defence_vote_desc:0 "A country your treaty covers has been attacked. Decide how your government answers the call."
+ VLC_defence_vote_join:0 "Enter the war"
+ VLC_defence_vote_join_tt:0 "Join your partner's war against its aggressor."
+ VLC_defence_vote_aid:0 "Send material aid"
+ VLC_defence_vote_aid_tt:0 "Stay at peace and send equipment to your partner."
+ VLC_defence_vote_stand:0 "Stand aside"
+ VLC_defence_vote_stand_tt:0 "Stay out of the war; this costs faction influence and joint procurement eligibility."
+
+ # ---- Phase 3: diplomacy result events ----
+ VLC_diplomacy_granted_title:0 "Your request was granted"
+ VLC_diplomacy_granted_desc:0 "The country you approached has agreed to your terms."
+ VLC_diplomacy_rejected_title:0 "Your request was rejected"
+ VLC_diplomacy_rejected_desc:0 "The country you approached has declined your terms."
+ VLC_joined_red_title:0 "Admission to the Red Commune"
+ VLC_joined_red_desc:0 "Your request to join the Red Commune has been accepted."
+ VLC_joined_crown_title:0 "Admission to the Crown Concord"
+ VLC_joined_crown_desc:0 "Your request to join the Crown Concord has been accepted."
+
+ # ---- Phase 3: decisions ----
+ vlc_joint_procurement:0 "Joint procurement"
+ vlc_joint_procurement_desc:0 "Coordinate factory output with your treaty partners. Countries that stood aside lose this eligibility."
+ VLC_joint_procurement_tt:0 "Joint procurement is being coordinated with your partners."
+ vlc_poland_transit_treaty:0 "Open the railways to transit"
+ vlc_poland_transit_treaty_desc:0 "Lift the 1919 troop-transit ban and allow foreign armies to cross Polish territory by treaty."
+ VLC_poland_transit_tt:0 "The transit ban has been lifted; foreign troops may now cross Polish territory."
+
+ # ---- Phase 3: ideas ----
+ vlc_material_aid:0 "Material aid"
+ vlc_material_aid_desc:0 "You are exchanging material aid with a treaty partner. Lend-lease tension is reduced."
+
+ # ---- Phase 3: opinion modifiers ----
+ vlc_red_defence_partner:0 "Red defence partner"
+ vlc_crown_defence_partner:0 "Crown defence partner"
+ vlc_regional_partner:0 "Regional defence partner"
+ vlc_commercial_associate:0 "Commercial associate"
+ vlc_stood_aside:0 "Stood aside"
+
+ # ---- Phase 3: International Relations panel ----
+ VLC_ir_panel_title:0 "International relations"
+ VLC_ir_communist:0 "Communist"
+ VLC_ir_fascist:0 "Fascist"
+ VLC_ir_neutral:0 "Neutral"
+ VLC_ir_non_aligned:0 "Non-aligned"
+ VLC_ir_member_tooltip:0 "Inspect this country"
+ VLC_ir_join_button:0 "Join this faction"
+ VLC_ir_call_to_war_button:0 "Call to war"
+ VLC_ir_pact_button:0 "Propose a military pact"

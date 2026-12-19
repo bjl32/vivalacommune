@@ -9,3 +9,81 @@
 
  # ---- 模组元信息 ----
  VLC_mod_name:0 "公社万岁"
+
+ # ---- 第三阶段：阵营 ----
+ VLC_red_faction_name:0 "红色公社"
+ VLC_crown_faction_name:0 "王冠协约"
+
+ # ---- 第三阶段： scripted 外交动作 ----
+ vlc_call_to_defense_name:0 "请求防务表决"
+ vlc_call_to_defense_desc:0 "询问你的条约伙伴如何回应你的防御战争。消耗政治点数。"
+ VLC_call_to_defense_cost:0 "消耗：50 政治点数"
+ VLC_call_to_defense_send:0 "向你的条约伙伴发送防务表决请求。"
+ vlc_request_transit_name:0 "请求军队过境"
+ vlc_request_transit_desc:0 "请求允许部队经由本国通行。需要对方接受。"
+ VLC_request_transit_cost:0 "消耗：25 政治点数"
+ VLC_request_transit_send:0 "请求经由本国进行军事过境的权力。"
+ VLC_request_transit_receive:0 "该国请求部队经由你的领土通行。"
+ vlc_request_military_freight_name:0 "请求军用运输"
+ vlc_request_military_freight_desc:0 "请求允许军用装备经由你控制的水域与航道运输。需要对方接受。"
+ VLC_request_freight_cost:0 "消耗：25 政治点数"
+ VLC_request_freight_send:0 "请求军用运输通行权。"
+ VLC_request_freight_receive:0 "该国请求经由你控制的航道进行军用运输。"
+ vlc_join_red_name:0 "请求加入红色公社"
+ vlc_join_red_desc:0 "请求加入红色公社。消耗政治点数与阵营影响力。"
+ VLC_join_red_send:0 "发送加入红色公社的请求。"
+ VLC_join_red_receive:0 "该国请求加入红色公社。"
+ vlc_join_crown_name:0 "请求加入王冠协约"
+ vlc_join_crown_desc:0 "请求加入王冠协约。消耗政治点数与阵营影响力。"
+ VLC_join_crown_send:0 "发送加入王冠协约的请求。"
+ VLC_join_crown_receive:0 "该国请求加入王冠协约。"
+
+ # ---- 第三阶段：防务表决事件 ----
+ VLC_defence_vote_title:0 "条约伙伴请求防务表决"
+ VLC_defence_vote_desc:0 "一个受你条约覆盖的国家遭到攻击。决定你的政府如何回应。"
+ VLC_defence_vote_join:0 "参战"
+ VLC_defence_vote_join_tt:0 "加入你的伙伴对抗侵略者的战争。"
+ VLC_defence_vote_aid:0 "提供物资援助"
+ VLC_defence_vote_aid_tt:0 "保持和平并向你的伙伴运送装备。"
+ VLC_defence_vote_stand:0 "袖手旁观"
+ VLC_defence_vote_stand_tt:0 "不参战；消耗阵营影响力并失去联合采购资格。"
+
+ # ---- 第三阶段：外交结果事件 ----
+ VLC_diplomacy_granted_title:0 "你的请求获得同意"
+ VLC_diplomacy_granted_desc:0 "你接触的国家同意了你的条件。"
+ VLC_diplomacy_rejected_title:0 "你的请求被拒绝"
+ VLC_diplomacy_rejected_desc:0 "你接触的国家拒绝了你的条件。"
+ VLC_joined_red_title:0 "加入红色公社"
+ VLC_joined_red_desc:0 "你加入红色公社的请求已被接受。"
+ VLC_joined_crown_title:0 "加入王冠协约"
+ VLC_joined_crown_desc:0 "你加入王冠协约的请求已被接受。"
+
+ # ---- 第三阶段：决策 ----
+ vlc_joint_procurement:0 "联合采购"
+ vlc_joint_procurement_desc:0 "与你的条约伙伴协调工厂产出。袖手旁观的国家将失去此项资格。"
+ VLC_joint_procurement_tt:0 "正在与你的伙伴协调联合采购。"
+ vlc_poland_transit_treaty:0 "开放铁路过境"
+ vlc_poland_transit_treaty_desc:0 "废除 1919 年的军队过境禁令，以条约允许外国军队经由波兰领土。"
+ VLC_poland_transit_tt:0 "过境禁令已废除；外国部队现在可以经由波兰领土通行。"
+
+ # ---- 第三阶段：理念 ----
+ vlc_material_aid:0 "物资援助"
+ vlc_material_aid_desc:0 "你正在与条约伙伴交换物资援助。租借紧张度降低。"
+
+ # ---- 第三阶段：好感度修正 ----
+ vlc_red_defence_partner:0 "红色防务伙伴"
+ vlc_crown_defence_partner:0 "王冠防务伙伴"
+ vlc_regional_partner:0 "地区防务伙伴"
+ vlc_commercial_associate:0 "商业伙伴"
+ vlc_stood_aside:0 "袖手旁观"
+
+ # ---- 第三阶段：国际关系面板 ----
+ VLC_ir_panel_title:0 "国际关系"
+ VLC_ir_communist:0 "共产主义"
+ VLC_ir_fascist:0 "法西斯主义"
+ VLC_ir_neutral:0 "中立"
+ VLC_ir_non_aligned:0 "不结盟"
+ VLC_ir_member_tooltip:0 "检查这个国家"
+ VLC_ir_join_button:0 "加入此阵营"
+ VLC_ir_call_to_war_button:0 "号召参战"
+ VLC_ir_pact_button:0 "提议军事条约"
