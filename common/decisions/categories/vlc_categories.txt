@@ -1,0 +1,11 @@
+vlc_international_relations_cat = {
+	priority = 100
+	icon = GFX_decision_category_generic_political_actions
+	visible_when_empty = yes
+
+	allowed = {
+		NOT = { is_ai = yes }
+	}
+
+	scripted_gui = vlc_international_relations_ui
+}

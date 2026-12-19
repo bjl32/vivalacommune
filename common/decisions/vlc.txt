@@ -1,0 +1,65 @@
+vlc_international_relations_cat = {
+
+	vlc_joint_procurement = {
+		icon = GFX_decision_cat_picture_generic_border_conflicts
+
+		available = {
+			NOT = { is_ai = yes }
+			vlc_procurement_eligible = yes
+			NOT = { has_country_flag = vlc_joint_procurement_done }
+		}
+
+		visible = {
+			NOT = { is_ai = yes }
+			vlc_procurement_eligible = yes
+		}
+
+		cost = 75
+		days_remove = 15
+		days_re_enable = 30
+
+		complete_effect = {
+			set_country_flag = vlc_joint_procurement_done
+			custom_effect_tooltip = VLC_joint_procurement_tt
+		}
+
+		remove_effect = {
+			stability_factor = 0.01
+			add_political_power = 25
+			clr_country_flag = vlc_joint_procurement_done
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	vlc_poland_transit_treaty = {
+		icon = GFX_decision_cat_picture_generic_border_conflicts
+
+		available = {
+			original_tag = POL
+			has_country_flag = vlc_poland_transit_ban
+			NOT = { is_ai = yes }
+		}
+
+		visible = {
+			original_tag = POL
+			has_country_flag = vlc_poland_transit_ban
+			NOT = { is_ai = yes }
+		}
+
+		cost = 50
+		days_remove = 20
+		days_re_enable = 60
+
+		complete_effect = {
+			clr_country_flag = vlc_poland_transit_ban
+			custom_effect_tooltip = VLC_poland_transit_tt
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+}
