@@ -1,0 +1,211 @@
+scripted_diplomatic_actions = {
+
+	# The attacked country requests a defence vote from each eligible partner.
+	# ROOT = sender (the attacked country), current scope = receiver (the partner).
+	vlc_call_to_defense = {
+		visible = {
+			ROOT = {
+				has_country_flag = vlc_defence_call_pending
+				has_defensive_war = yes
+			}
+			OR = {
+				is_in_faction_with = ROOT
+				AND = {
+					original_tag = MON
+					ROOT = { original_tag = SOV }
+				}
+			}
+			NOT = { has_country_flag = vlc_defence_vote_cast }
+		}
+		can_be_sent = {
+			ROOT = {
+				has_country_flag = vlc_defence_call_pending
+				has_defensive_war = yes
+			}
+			NOT = { has_country_flag = vlc_defence_vote_cast }
+		}
+		requires_acceptance = no
+		cost = 50
+		cost_string = VLC_call_to_defense_cost
+		icon = 1
+		send_description = VLC_call_to_defense_send
+		on_sent_effect = {
+			ROOT = { save_global_event_target_as = vlc_defence_caller }
+			ROOT = {
+				any_enemy_country = {
+					save_global_event_target_as = vlc_defence_aggressor
+				}
+			}
+			country_event = { id = vlc.1 days = 0 }
+		}
+		ai_desire = {
+			base = 100
+		}
+	}
+
+	# Transit request: the sender needs its troops to pass through the receiver.
+	# Requires acceptance. Poland's transit ban blocks the request until the
+	# transit convention decision removes it.
+	vlc_request_transit = {
+		visible = {
+			NOT = { has_country_flag = vlc_poland_transit_ban }
+			NOT = { has_military_access_to = ROOT }
+			ROOT = { NOT = { has_military_access_to = THIS } }
+		}
+		can_be_sent = {
+			NOT = { has_country_flag = vlc_poland_transit_ban }
+			NOT = { has_military_access_to = ROOT }
+		}
+		requires_acceptance = yes
+		cost = 25
+		cost_string = VLC_request_transit_cost
+		icon = 2
+		send_description = VLC_request_transit_send
+		receive_description = VLC_request_transit_receive
+		complete_effect = {
+			THIS = {
+				give_military_access = ROOT
+				set_country_flag = vlc_transit_granted
+				add_opinion_modifier = { target = ROOT modifier = vlc_regional_partner }
+			}
+			ROOT = { country_event = { id = vlc.2 days = 0 } }
+		}
+		reject_effect = {
+			THIS = {
+				add_opinion_modifier = { target = ROOT modifier = vlc_stood_aside }
+			}
+			ROOT = { country_event = { id = vlc.3 days = 0 } }
+		}
+		ai_desire = {
+			base = 50
+		}
+		ai_acceptance = {
+			condition = {
+				base = 50
+			}
+		}
+	}
+
+	# Military freight request: separate permission from land transit, gated by
+	# its own flag. Geographic limits (Suez, North Sea) are represented by the
+	# regional partner commitments, not by engine-enforced chokepoints.
+	vlc_request_military_freight = {
+		visible = {
+			NOT = { has_country_flag = vlc_military_freight }
+			ROOT = { NOT = { has_military_access_to = THIS } }
+		}
+		can_be_sent = {
+			NOT = { has_country_flag = vlc_military_freight }
+		}
+		requires_acceptance = yes
+		cost = 25
+		cost_string = VLC_request_freight_cost
+		icon = 2
+		send_description = VLC_request_freight_send
+		receive_description = VLC_request_freight_receive
+		complete_effect = {
+			THIS = {
+				set_country_flag = vlc_military_freight
+				add_opinion_modifier = { target = ROOT modifier = vlc_regional_partner }
+			}
+			ROOT = { country_event = { id = vlc.2 days = 0 } }
+		}
+		reject_effect = {
+			ROOT = { country_event = { id = vlc.3 days = 0 } }
+		}
+		ai_desire = {
+			base = 50
+		}
+		ai_acceptance = {
+			condition = {
+				base = 50
+			}
+		}
+	}
+
+	# Request to join the Red Commune. ROOT = sender (the joiner), THIS = receiver.
+	vlc_join_red = {
+		visible = {
+			ROOT = {
+				NOT = { is_in_faction = yes }
+				has_government = communism
+			}
+			THIS = {
+				is_faction_leader = yes
+				vlc_is_red_member = yes
+			}
+		}
+		can_be_sent = {
+			ROOT = {
+				NOT = { is_in_faction = yes }
+				has_government = communism
+			}
+		}
+		requires_acceptance = yes
+		cost = 250
+		icon = 3
+		send_description = VLC_join_red_send
+		receive_description = VLC_join_red_receive
+		complete_effect = {
+			THIS = {
+				add_faction_influence_score = -100
+				add_to_faction = ROOT
+			}
+			ROOT = { country_event = { id = vlc.4 days = 0 } }
+		}
+		reject_effect = {
+			ROOT = { country_event = { id = vlc.3 days = 0 } }
+		}
+		ai_desire = {
+			base = 100
+		}
+		ai_acceptance = {
+			condition = {
+				base = 100
+			}
+		}
+	}
+
+	# Request to join the Crown Concord.
+	vlc_join_crown = {
+		visible = {
+			ROOT = {
+				NOT = { is_in_faction = yes }
+				NOT = { has_government = communism }
+			}
+			THIS = {
+				is_faction_leader = yes
+				vlc_is_crown_member = yes
+			}
+		}
+		can_be_sent = {
+			ROOT = {
+				NOT = { is_in_faction = yes }
+				NOT = { has_government = communism }
+			}
+		}
+		requires_acceptance = yes
+		cost = 250
+		icon = 3
+		send_description = VLC_join_crown_send
+		receive_description = VLC_join_crown_receive
+		complete_effect = {
+			THIS = {
+				add_faction_influence_score = -100
+				add_to_faction = ROOT
+			}
+			ROOT = { country_event = { id = vlc.5 days = 0 } }
+		}
+		reject_effect = {
+			ROOT = { country_event = { id = vlc.3 days = 0 } }
+		}
+		ai_desire = {
+			base = 100
+		}
+		ai_acceptance = {
+			condition = {
+				base = 100
+			}
+		}
+	}
+}
