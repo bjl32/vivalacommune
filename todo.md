@@ -133,37 +133,36 @@
 **做法**：站在 1.19+ 原生 faction 框架上配置，不自造平行系统。
 
 ### 3A 阵营层（原生 faction）
-- [ ] `common/factions/templates/vlc_red.txt`、`vlc_crown.txt`：`manifest` + `icon` + `default_rules`
-      参考 `common/factions/templates/allies.txt`、`axis.txt` 抄结构
-- [ ] `common/factions/goals/`：把「大清算」拆成 Red/Crown 各自的短/中/长期目标（原生 goals 有 progress 与 ratio_progress，可直接做“势力推进度”）
-- [ ] `default_rules` 选择：joining / war_declaration / **call_to_war** / peace_conference
-      ⚠️ 抄 `rules/*.txt` 里 `type =` 的实际拼写（是 `call_to_war_rules`、`joining_rules`，**不是** `_documentation.md` 里的单数写法）
-- [ ] `common/on_actions/on_startup` + `common/scripted_effects/vlc_setup_factions.txt`：
-      `create_faction_from_template` → `set_faction_leader` → `add_to_faction` 拉入成员
-- [ ] **商业关联不进 faction，也不给 `guarantee`**：`guarantee` 在 HOI4 里等于自动参战，与时间线「仅商业往来」冲突。用贸易协定 + opinion + 信贷/军购 decision 表达；军事介入必须走**独立的 intervention decision**（中国、奥斯曼、保加利亚）
-- [ ] FI（阵营倡议）当"信任"货币：旁观者用 `add_faction_influence_score` 扣影响力，比自造 trust 变量更省
-- [ ] 三元条约状态仍需 flag（`vlc_treaty` / `vlc_bloc`）作为**查询层**，但事实来源是 faction 成员关系
+- [x] `common/factions/templates/vlc_faction_templates.txt`：Red/Crown 两模板，`manifest` + `visible = { always = no }`（仅脚本创建）+ `default_rules`；goals 用扁平列表（原生 goals 自带 short/medium/long 分类）
+- [x] 短/中/长期目标：直接选用原生 goals（military_infrastructure=short、industrial_expansion/secure_european_continent=medium、the_red_tide/rule_the_waves=long），未自建 goals 文件
+- [x] `default_rules`：joining / war_declaration / **call_to_war** / peace_conference；`type =` 用复数拼写（`joining_rules` 等，已对 `rules/*.txt` 核实）；自定义 `vlc_joining_rule_red/crown`
+- [x] `common/on_actions/vlc_on_actions.txt` + `common/scripted_effects/vlc_factions.txt`：`on_startup`（`effect = { }` 包裹、`NOT = { is_in_faction = yes }` 守卫）→ `create_faction_from_template` → `add_to_faction`；Red=FRA 领导 SOV/CZE/SAX/UKR，Crown=GER 领导 AUS/HUN
+- [x] **商业关联不进 faction、不给 `guarantee`**：CHI/TUR/BUL 用 `vlc_crown_commercial_flag` + opinion；另按 handoff 删掉 ROM↔CZE 双向 guarantee（会让罗马尼亚自动参战、绕过表决）
+- [x] FI 当"信任"货币：旁观扣 `add_faction_influence_score = -10`，入会扣 -100，开局领导 +250（数值待平衡）
+- [x] 条约状态 flag 查询层：`vlc_red_pact_flag` / `vlc_crown_regional_flag` / `vlc_crown_commercial_flag` / `vlc_pact_state_flag`；事实来源仍是 faction 成员关系
 
 ### 3B 外交动作层（三档回应）
-- [ ] `common/scripted_diplomatic_actions/vlc_actions.txt`：
-      - `vlc_call_to_defense`（防务召唤，`requires_acceptance = yes`）
-      - `vlc_request_transit`（过境请求，成本 PP）
-      - `vlc_request_military_freight`（军运通行，用于苏伊士/北海）
-- [ ] 三档回应 = **接受**（动作 `complete_effect` → 入战/加入阵营）/ **物资援助**（事件选项 → 装备租借 + 扣 FI）/ **旁观**（事件选项 → 扣影响力 + 联合采购受限）
-- [ ] 触发器挂在已核实的 `on_declare_war` / `on_war_relation_added`（**不再假设 `on_war_declared` 存在**）
-- [ ] **过境权**：`give_military_access` + flag 门控；波兰 1919「禁止外国驻军与过境」作为特例单独实现
-- [ ] 区域承诺写成可查询 flag：北海海军防御 / 蒙古跨境防御 / 地中海航运 / 东亚海域
+- [x] `common/scripted_diplomatic_actions/vlc_diplomatic_actions.txt`（ROOT=发送方、当前 scope=接收方，已按模板核实）：
+      - `vlc_call_to_defense`（`requires_acceptance = no`，50 PP → 接收方触发三选项事件）
+      - `vlc_request_transit`（`requires_acceptance = yes`，25 PP → `give_military_access` + flag）
+      - `vlc_request_military_freight`（`requires_acceptance = yes`，25 PP → 独立 freight flag）
+      - `vlc_join_red` / `vlc_join_crown`（250 PP + 领导影响力 -100）
+- [x] 三档回应 = 事件 `vlc.1` 三选项：**参战**（`add_to_war` targeted_alliance=调用方 enemy=侵略者）/ **物资援助**（`send_equipment` 200 步骑 + `vlc_material_aid` + 影响力 -10）/ **旁观**（影响力 -10 + `vlc_stood_aside` → 联合采购决策排除）
+- [x] 触发器挂在已核实的 `on_declare_war`（ROOT=宣战方、FROM=目标）/ `on_war_relation_added`（ROOT=攻方、FROM=守方）；无 `on_peace`，清 flag 合并进 `on_peaceconference_ended`
+- [x] **过境权**：`give_military_access`（主国给通行方）+ `vlc_transit_granted` flag；波兰 1919 禁令 = `vlc_poland_transit_ban`，由「开放铁路过境」决策解除
+- [x] 区域承诺 flag：MON 蒙古 pact（方向性：仅蒙古被攻击时调用莫斯科）；ENG/USA/ITA/JAP 共用 `vlc_crown_regional_flag`（分区域粒度留待 Phase 4）
 
 ### 3C 面板与手册
-- [ ] `scripted_gui`「国际关系」页：阵营、条约状态、可发起的动作
-      参考 `common/scripted_guis/MTG_naval_treaty_scripted_gui.txt`（它同时是「海军限额」的现成范式）
-- [ ] 用 1.19 的 CTA 通知分组，不要自己刷弹窗
-- [ ] `docs/mechanics.md`：向玩家解释三种状态能调什么、不能调什么
+- [x] `scripted_gui`「国际关系」页（`context_type = decision_category`，参照 MTG/ROM 范式）：`global.vlc_ir_panel_members` 动态列表 + `dirty = global.vlc_ir_panel_version`；入会/号召参战/提议条约按钮；修正 draft 的无效 trigger（`has_faction`→`is_in_faction`、`is_in_peace`→`NOT = { has_war = yes }`、`has_military_access_with`→`has_military_access_to`）
+- [x] 通知：SDA 自带通知 + 结果事件（vlc.2/3/4/5）；CTA 分组未单独使用（待运行时核实）
+- [x] `docs/mechanics.md`：玩家向说明（谁能投票、三种回应后果、采购资格、过境/军运请求）
+- [x] 英/简中本地化全部 `VLC_` 键，两文件均带 UTF-8 BOM
 
-**Gate 3**
-- 制造「德国越境进入波希米亚」：布拉格能发起红色防务投票；法国/俄联邦/萨克森/乌克兰各自**参战/物资/旁观**三条路都能走通且后果正确
-- 旁观一次后，该国在联合采购决策里被正确排除
-- 面板显示的阵营与条约状态与 `timeline.md` 306–318 行一致
+**Gate 3**（运行时由维护者执行，见 `docs/phase3-verification.md`）
+- [ ] 制造「德国越境进入波希米亚」：布拉格能发起红色防务投票；法国/俄联邦/萨克森/乌克兰各自**参战/物资/旁观**三条路都能走通且后果正确
+- [ ] 旁观一次后，该国在联合采购决策里被正确排除
+- [ ] 面板显示的阵营与条约状态与 `Viva la Commune.md` 一致
+- [ ] 罗马尼亚不自动参战（ROM↔CZE guarantee 已删）；攻击 MON 触发莫斯科投票；波兰过境封锁/解禁；带未决投票的存读档
 
 ---
 

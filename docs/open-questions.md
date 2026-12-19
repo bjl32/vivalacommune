@@ -13,14 +13,36 @@ decide deliberately.
 2. **Can a faction member refuse a call to war?** Faction rules control *who may
    call*, not *whether the called joins*. If the engine always drags members in,
    the timeline's three-way response (join / material aid / stand aside) must go
-   through `scripted_diplomatic_actions` + events instead.
+   through `scripted_diplomatic_actions` + events instead. — **Resolved in Phase 3:**
+   `call_to_war_rule_faction_leader_only` only restricts who may call; the three-way
+   response is implemented as an SDA (`vlc_call_to_defense`, no acceptance) plus a
+   three-option event. Verify in the gate run that the engine does not also force
+   members in through the ordinary Call to Arms.
 3. **Polish transit rights.** The 1919 settlement bans foreign garrisons and troop
    transit through Poland. HOI4 has no directional transit: "German troops may use
    the Warsaw–Brest line but may not attack through it" has to be faked with
-   military access plus flag-gated scripts.
+   military access plus flag-gated scripts. — **Partly resolved:** the ban is a flag
+   (`vlc_poland_transit_ban`) lifted by the *Open the railways to transit* decision;
+   directional transit remains unenforceable (documented in `docs/mechanics.md`).
 4. **FI as a trust currency.** Using Faction Initiative / influence as the "standing"
    that decays when a partner stands aside is cheap and native, but players may read
-   it as a generic faction score. Needs distinct UI copy.
+   it as a generic faction score. Needs distinct UI copy. — Panel copy added;
+   influence values are first-pass tuning (see `docs/phase3-verification.md`).
+5. **`event_target:` in `add_to_war` / `send_equipment`.** The vote event targets
+   `event_target:vlc_defence_caller` / `vlc_defence_aggressor` (global event targets
+   saved in the SDA). If the engine does not resolve event targets in those effect
+   fields, fall back to a country variable set on the receiver. Verify in the gate run.
+6. **MON pact direction.** The Mongolian pact is implemented as a directional tag
+   pair (only an attack on MON calls Moscow). Confirm this matches the timeline's
+   "covers attacks on Mongolia" and that no other pact pair is needed.
+7. **Inherited GER–SOV non-aggression pact.** The GER history applies an
+   unconditional Molotov–Ribbentrop NAP with SOV at start. It does not affect the
+   gate, but it blocks a GER–SOV direct war until removed; decide in Phase 4
+   (Great Reckoning) whether to drop it.
+8. **ENG→BEL guarantee.** Britain guarantees Belgium, which auto-drag-joins ENG into
+   a land war on the Low Countries, against "its government makes its own decision
+   about war on land". Left in place for Phase 3; the North Sea Fleet Review chain
+   (Phase 4) should address it.
 
 ## Decided
 
@@ -37,3 +59,9 @@ decide deliberately.
 - **The smoke gate classifies log lines instead of matching a marker.** `error.log` has
   no `[ERROR]` prefix (lines look like `[22:29:03][no_game_date]: ...`), so the scripts
   match message text and accept explicit, reasoned waivers from `tools/smoke-ignore.txt`.
+- **ROM↔CZE guarantee removed (Phase 3).** The handoff named the ROM history's CZE
+  guarantee as a bypass that auto-joins a non-treaty power into the Bohemia war.
+  Both directions of the ROM↔CZE link are commented out in the country histories;
+  CZE→YUG, ROM→GRE/TUR/YUG and the ENG→BEL guarantee are untouched.
+- **Version**: the local install is now `Operation Postern v1.20.2.1.0f3f (cd8b)`
+  (rawVersion `1.20.2.1`); `supported_version="1.20.*"` still matches.
