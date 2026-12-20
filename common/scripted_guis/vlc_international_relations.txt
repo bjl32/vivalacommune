@@ -27,12 +27,6 @@ scripted_gui = {
 			vlc_ir_member_flag = {
 				image = [THIS.GetFlag]
 			}
-			vlc_ir_member_name = {
-				text = [THIS.GetName]
-			}
-			vlc_ir_member_ideology = {
-				text = [VLC_IR_MEMBER_IDEOLOGY]
-			}
 		}
 
 		triggers = {
@@ -113,6 +107,10 @@ scripted_gui = {
 					has_military_access_to = ROOT
 				}
 				NOT = { vlc_is_pact_state = yes }
+				THIS = {
+					NOT = { has_country_flag = vlc_poland_transit_ban }
+					NOT = { vlc_is_crown_commercial_associate = yes }
+				}
 				ROOT = {
 					NOT = { has_war = yes }
 					NOT = { has_war_with = THIS }
@@ -124,6 +122,10 @@ scripted_gui = {
 					has_military_access_to = ROOT
 				}
 				NOT = { vlc_is_pact_state = yes }
+				THIS = {
+					NOT = { has_country_flag = vlc_poland_transit_ban }
+					NOT = { vlc_is_crown_commercial_associate = yes }
+				}
 				ROOT = {
 					NOT = { has_war = yes }
 					NOT = { has_war_with = THIS }

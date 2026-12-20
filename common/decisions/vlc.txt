@@ -24,7 +24,7 @@ vlc_international_relations_cat = {
 		}
 
 		remove_effect = {
-			stability_factor = 0.01
+			add_stability = 0.01
 			add_political_power = 25
 			clr_country_flag = vlc_joint_procurement_done
 		}

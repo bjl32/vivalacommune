@@ -110,6 +110,8 @@ vlc_war_relation_hook = {
 				has_defensive_war = yes
 				NOT = { has_country_flag = vlc_defence_call_pending }
 			}
+			# Record the attacker so the member can pass the identity to partners.
+			set_variable = { vlc_defence_aggressor = ROOT }
 			set_country_flag = vlc_defence_call_pending
 		}
 	}
@@ -119,14 +121,20 @@ vlc_war_relation_hook = {
 # ROOT = country that just went to peace; clear FROM (the other side) when present.
 vlc_peace_hook = {
 	clr_country_flag = vlc_defence_call_pending
+	clr_country_flag = vlc_defence_vote_pending
 	clr_country_flag = vlc_defence_vote_cast
 	clr_country_flag = vlc_stood_aside
+	clear_variable = vlc_defence_caller
+	clear_variable = vlc_defence_aggressor
 	if = {
-		limit = { exists = FROM = yes }
+		limit = { exists = FROM }
 		FROM = {
 			clr_country_flag = vlc_defence_call_pending
+			clr_country_flag = vlc_defence_vote_pending
 			clr_country_flag = vlc_defence_vote_cast
 			clr_country_flag = vlc_stood_aside
+			clear_variable = vlc_defence_caller
+			clear_variable = vlc_defence_aggressor
 		}
 	}
 	if = {
@@ -174,6 +182,7 @@ vlc_ir_call_to_war = {
 }
 
 vlc_ir_propose_pact = {
+	add_political_power = -25
 	give_military_access = THIS
 	THIS = {
 		give_military_access = ROOT

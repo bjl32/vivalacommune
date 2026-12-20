@@ -82,7 +82,7 @@
  VLC_ir_communist:0 "Communist"
  VLC_ir_fascist:0 "Fascist"
  VLC_ir_neutral:0 "Neutral"
- VLC_ir_non_aligned:0 "Non-aligned"
+ VLC_ir_democratic:0 "Democratic"
  VLC_ir_member_tooltip:0 "Inspect this country"
  VLC_ir_join_button:0 "Join this faction"
  VLC_ir_call_to_war_button:0 "Call to war"

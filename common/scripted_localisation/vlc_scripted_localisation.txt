@@ -14,11 +14,14 @@ defined_text = {
 	}
 	text = {
 		trigger = {
-			has_government = non_aligned
+			has_government = democratic
 		}
-		localization_key = VLC_ir_non_aligned
+		localization_key = VLC_ir_democratic
 	}
 	text = {
+		trigger = {
+			has_government = neutrality
+		}
 		localization_key = VLC_ir_neutral
 	}
 }

@@ -1,31 +1,37 @@
 add_namespace = vlc
 
-# Defence vote. Fires on the partner that received the call; ROOT = the partner,
-# global event targets hold the calling country and its aggressor.
-vlc.1 = {
+# Defence vote. Fires on the partner that received the call; ROOT = the partner.
+# The caller and its aggressor were stored as country variables on the partner
+# when the call was sent, so the vote survives a save/load re-prompt.
+country_event = {
+	id = vlc.1
 	title = VLC_defence_vote_title
 	desc = VLC_defence_vote_desc
 	fire_only_once = no
 	trigger = {
+		has_country_flag = vlc_defence_vote_pending
 		NOT = { has_country_flag = vlc_defence_vote_cast }
 	}
+
 	option = {
 		name = VLC_defence_vote_join
 		ai_will_do = {
 			base = 30
 			modifier = {
 				add = 50
-				is_in_faction_with = event_target:vlc_defence_caller
+				is_in_faction_with = var:vlc_defence_caller
 			}
 		}
 		add_to_war = {
-			targeted_alliance = event_target:vlc_defence_caller
-			enemy = event_target:vlc_defence_aggressor
+			targeted_alliance = var:vlc_defence_caller
+			enemy = var:vlc_defence_aggressor
 			hostility_reason = asked_to_join
 		}
+		clr_country_flag = vlc_defence_vote_pending
 		set_country_flag = vlc_defence_vote_cast
 		custom_effect_tooltip = VLC_defence_vote_join_tt
 	}
+
 	option = {
 		name = VLC_defence_vote_aid
 		ai_will_do = {
@@ -38,13 +44,15 @@ vlc.1 = {
 		send_equipment = {
 			equipment = infantry_equipment
 			amount = 200
-			target = event_target:vlc_defence_caller
+			target = var:vlc_defence_caller
 		}
 		add_idea = vlc_material_aid
 		add_faction_influence_score = -10
+		clr_country_flag = vlc_defence_vote_pending
 		set_country_flag = vlc_defence_vote_cast
 		custom_effect_tooltip = VLC_defence_vote_aid_tt
 	}
+
 	option = {
 		name = VLC_defence_vote_stand
 		ai_will_do = {
@@ -55,31 +63,36 @@ vlc.1 = {
 			}
 		}
 		add_faction_influence_score = -10
+		clr_country_flag = vlc_defence_vote_pending
 		set_country_flag = vlc_defence_vote_cast
 		set_country_flag = vlc_stood_aside
 		custom_effect_tooltip = VLC_defence_vote_stand_tt
 	}
 }
 
-vlc.2 = {
+country_event = {
+	id = vlc.2
 	title = VLC_diplomacy_granted_title
 	desc = VLC_diplomacy_granted_desc
 	fire_only_once = no
 }
 
-vlc.3 = {
+country_event = {
+	id = vlc.3
 	title = VLC_diplomacy_rejected_title
 	desc = VLC_diplomacy_rejected_desc
 	fire_only_once = no
 }
 
-vlc.4 = {
+country_event = {
+	id = vlc.4
 	title = VLC_joined_red_title
 	desc = VLC_joined_red_desc
 	fire_only_once = no
 }
 
-vlc.5 = {
+country_event = {
+	id = vlc.5
 	title = VLC_joined_crown_title
 	desc = VLC_joined_crown_desc
 	fire_only_once = no

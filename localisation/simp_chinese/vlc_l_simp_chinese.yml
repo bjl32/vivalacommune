@@ -82,7 +82,7 @@
  VLC_ir_communist:0 "共产主义"
  VLC_ir_fascist:0 "法西斯主义"
  VLC_ir_neutral:0 "中立"
- VLC_ir_non_aligned:0 "不结盟"
+ VLC_ir_democratic:0 "民主主义"
  VLC_ir_member_tooltip:0 "检查这个国家"
  VLC_ir_join_button:0 "加入此阵营"
  VLC_ir_call_to_war_button:0 "号召参战"
