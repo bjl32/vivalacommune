@@ -41,9 +41,14 @@ Every script decision was checked against the installed game's
   `requires_acceptance = yes` is used for transit/freight/join requests.
 - **`add_to_war`** (effects_documentation.md:2360): `{ targeted_alliance enemy
   hostility_reason single_target_only }`, COUNTRY scope, no targets. The vote
-  event uses `targeted_alliance = event_target:vlc_defence_caller` and
-  `enemy = event_target:vlc_defence_aggressor`, saved as global event targets in
-  the SDA `on_sent_effect`.
+  event uses `targeted_alliance = var:vlc_defence_caller` and
+  `enemy = var:vlc_defence_aggressor` — country variables stored on the *receiver*
+  in the SDA `on_sent_effect` (the caller is `ROOT`; the aggressor is copied from
+  the caller's `vlc_defence_aggressor` variable, which `on_declare_war` sets at
+  declaration). `var:<name>` is verified to resolve as a country value in
+  `targeted_alliance` / `enemy` / `target` fields (vanilla
+  `BBA_Ethiopia.txt` `target = ETH.ETH_occupier_country`,
+  `target = var:MAN_independence_target`).
 - **`give_military_access`** direction: `A = { give_military_access = B }` makes B
   able to move through A (verified against `history/countries/GER - Germany.txt:487`
   and `ENG - Britain.txt:622`, and `has_military_access_to` usage in
@@ -63,25 +68,78 @@ Every script decision was checked against the installed game's
   the draft's `global = { … }` wrapper was removed.
 - **Scripted GUI** (`common/scripted_guis/_documentation.md`, MTG + ROM examples):
   `context_type = decision_category` (scope = player), `dynamic_lists` with
-  `array` + `entry_container` + `change_scope = yes`, `properties` with
-  `[THIS.GetFlag]` / `[THIS.GetName]`, and `<element>_visible` /
-  `<element>_click_enabled` triggers. The draft's invalid `has_faction`,
-  `has_military_access_with` and `is_in_peace` triggers were replaced with
-  `is_in_faction`, `has_military_access_to` and `NOT = { has_war = yes }`.
+  `array` + `entry_container` + `change_scope = yes`, and `<element>_visible` /
+  `<element>_click_enabled` triggers. `properties` supports `image` (and
+  `frame`/`x`/`y`) only — no vanilla scripted_gui uses `text` there — so the
+  dynamic member name / ideology text lives in the `.gui` file
+  (`text = "[THIS.GetName]"`, `text = "[VLC_IR_MEMBER_IDEOLOGY]"`); the redundant
+  `text` properties were removed from the scripted GUI. The draft's invalid
+  `has_faction`, `has_military_access_with` and `is_in_peace` triggers were
+  replaced with `is_in_faction`, `has_military_access_to` and
+  `NOT = { has_war = yes }`.
 - **Ideas**: national spirits live under `ideas = { country = { … } }`; the
   `picture` field takes a sprite key (`GFX_idea_generic_supply_depot` exists in
   `interface/ideas.gfx`); vanilla uses both prefixed and unprefixed picture keys.
   Unverified `duration` / `remove_on_country_load` fields were dropped.
 - **Opinion modifiers** (`common/opinion_modifiers/00_opinion_modifiers.txt`):
   keys `value`, `min_trust`, `max_trust`, `decay`, timers. Five VLC modifiers added.
-- **Events**: vanilla event files declare `add_namespace = <ns>` then `<ns>.<id>`;
-  the VLC event file was switched to that form.
+- **Events**: vanilla event files (115/115) define events as
+  `country_event = { id = <ns>.<id> … }` under an `add_namespace = <ns>` header —
+  none use a bare `<ns>.<id> = { … }` form. The VLC events were converted to the
+  `country_event = { id = vlc.N }` form.
 - **Inherited-history bypasses**: the ROM history grants CZE a guarantee under
   some DLC configurations (`give_guarantee`), which would auto-drag a non-treaty
   power into the Bohemia war. See the targeted fix note below. The GER history's
   unconditional Molotov–Ribbentrop non-aggression pact with SOV and the
   ENG→BEL guarantee were reviewed and left in place (they do not affect the gate;
   recorded as Phase 4 watch items).
+
+## Static-analysis defect fixes
+
+The following defects were found by static analysis against the installed game and
+fixed in this pass. Each syntax fix was verified against the shipped docs/scripts.
+
+**Syntax / parsing**
+
+1. `common/scripted_triggers/vlc_triggers.txt` — triggers were wrapped in
+   `scripted_trigger = { … }`; vanilla defines them at top level. Wrapper removed.
+2. `common/on_actions/vlc_on_actions.txt` — missing the required `on_actions = { … }`
+   wrapper. Added.
+3. `events/vlc_events.txt` — events were defined as bare `vlc.N = { … }`; vanilla
+   (115/115 files) uses `country_event = { id = vlc.N … }`. All five converted.
+4. `vlc_joining_rule_red` / `vlc_joining_rule_crown` were not registered in any
+   faction rule group ("default rule did not match any rule groups"). Added
+   `common/factions/rules/groups/rule_groups.txt` (vanilla copy plus
+   `rule_group_vlc_joining`) so the templates can default to them.
+5. `common/scripted_effects/vlc_factions.txt` — invalid `exists = FROM = yes`;
+   corrected to `exists = FROM` (the vanilla form).
+6. `common/scripted_diplomatic_actions/vlc_diplomatic_actions.txt` —
+   `any_enemy_country` was used as an effect though it is a trigger scope. The
+   aggressor capture was replaced with a country-variable copy (see behaviour 11).
+7. `common/decisions/vlc.txt` — `stability_factor` is a modifier, not an effect;
+   replaced with `add_stability = 0.01` in `remove_effect`.
+8. `common/scripted_localisation/vlc_scripted_localisation.txt` — invalid government
+   value `non_aligned`; the four governments are democratic / fascism / communism /
+   neutrality. Mapped `democratic` to a new `VLC_ir_democratic` key (en + zh).
+9. `common/scripted_guis/vlc_international_relations.txt` — `text` is not a
+   supported `properties` key (vanilla uses only `image`/`frame`/`x`/`y` there).
+   The `text` properties were removed; the name/ideology text stays in the `.gui`.
+
+**Behaviour**
+
+10. The panel's *propose military pact* granted mutual access directly, bypassing
+    cost and gating. It now costs 25 PP and the button is gated on the target's
+    Polish transit ban and commercial-associate status. True accept/reject stays on
+    the transit/freight SDA path — a scripted-GUI effect cannot send an SDA.
+11. The pending-vote reload path was broken: the pending flag lived on the *caller*
+    and `on_startup` re-fired the vote to that country, with caller/aggressor not
+    persisted. Redesign: `on_declare_war` / `vlc_war_relation_hook` store the
+    aggressor on the attacked member; the SDA `on_sent_effect` stores the caller and
+    aggressor as country variables on each *receiver* and sets
+    `vlc_defence_vote_pending`; `on_startup` re-fires `vlc.1` to receivers that are
+    pending and have not voted; the vote reads `var:vlc_defence_caller` /
+    `var:vlc_defence_aggressor`. The MON pact clause direction was corrected to
+    `AND = { original_tag = SOV  ROOT = { original_tag = MON } }`.
 
 ## Targeted history fix
 
@@ -126,13 +184,16 @@ Observed results: _pending_
 - Regional partners and the MON pact live outside the native faction (membership
   is all-or-nothing); they are flag-based and shown in the panel.
 - The MON pact is directional in the SDA (only an attack on MON calls Moscow),
-  implemented with a tag pair; symmetric pact flags would over-call.
+  implemented with the tag pair `AND = { original_tag = SOV  ROOT = {
+  original_tag = MON } }`; symmetric pact flags would over-call. The earlier clause
+  had the direction reversed; it is corrected (open question 6).
 - The defence vote uses `requires_acceptance = no` + event options because the
   three-way choice cannot be expressed by the binary accept/reject flow; the
   pending-vote reload path re-fires the event from `on_startup`.
-- `add_to_war` / `send_equipment` target `event_target:` global event targets; if
-  the engine does not resolve them in those effect fields, the join/aid options
-  need a country-variable fallback (recorded in open questions).
+- `add_to_war` / `send_equipment` target `var:vlc_defence_caller` /
+  `var:vlc_defence_aggressor`, country variables stored on the receiver; `var:`
+  resolution in those fields is verified against vanilla and the variables persist
+  across save/load (open question 5 resolved).
 - Influence values (leader +250 at start, −10 per aid/stand-aside vote, −100 for
   a join request) and PP costs (50 vote, 25 transit/freight, 250 join) are
   first-pass tuning, not timeline-pinned.

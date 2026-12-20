@@ -28,13 +28,19 @@ decide deliberately.
    that decays when a partner stands aside is cheap and native, but players may read
    it as a generic faction score. Needs distinct UI copy. — Panel copy added;
    influence values are first-pass tuning (see `docs/phase3-verification.md`).
-5. **`event_target:` in `add_to_war` / `send_equipment`.** The vote event targets
-   `event_target:vlc_defence_caller` / `vlc_defence_aggressor` (global event targets
-   saved in the SDA). If the engine does not resolve event targets in those effect
-   fields, fall back to a country variable set on the receiver. Verify in the gate run.
-6. **MON pact direction.** The Mongolian pact is implemented as a directional tag
-   pair (only an attack on MON calls Moscow). Confirm this matches the timeline's
-   "covers attacks on Mongolia" and that no other pact pair is needed.
+5. **`event_target:` in `add_to_war` / `send_equipment`.** — **Resolved:** the vote
+   now reads `var:vlc_defence_caller` / `var:vlc_defence_aggressor`, country
+   variables stored on the *receiver* when the call is sent. `var:<name>` is
+   verified to resolve as a country value in `targeted_alliance` / `enemy` /
+   `target` fields (vanilla `BBA_Ethiopia.txt` `target = ETH.ETH_occupier_country`,
+   `target = var:MAN_independence_target`), and it persists across save/load, so
+   the reload re-prompt works. Global event targets are no longer used for the vote.
+6. **MON pact direction.** — **Resolved:** the SDA clause is now
+   `AND = { original_tag = SOV  ROOT = { original_tag = MON } }` — an attacked MON
+   (sender, holding `vlc_defence_call_pending` via `vlc_is_pact_state`) calls SOV
+   (receiver). The earlier clause had the direction reversed (it allowed SOV→MON).
+   Confirm in the gate run that an attack on MON produces a SOV vote and that no
+   other pact pair is needed.
 7. **Inherited GER–SOV non-aggression pact.** The GER history applies an
    unconditional Molotov–Ribbentrop NAP with SOV at start. It does not affect the
    gate, but it blocks a GER–SOV direct war until removed; decide in Phase 4
