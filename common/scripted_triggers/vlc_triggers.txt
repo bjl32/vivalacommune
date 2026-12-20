@@ -43,6 +43,10 @@ vlc_is_crown_regional_partner = {
 	has_country_flag = vlc_crown_regional_flag
 }
 
+vlc_is_crown_regional_target = {
+	has_country_flag = vlc_crown_regional_flag
+}
+
 vlc_is_crown_commercial_associate = {
 	OR = {
 		original_tag = CHI

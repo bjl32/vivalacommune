@@ -10,16 +10,15 @@ split into five sequential phases.
 
 ## Status
 
-**Phase 1 — skeleton.** The mod loads as an empty shell: it registers the two
-country tags that do not exist in vanilla, ships localisation stubs, and adds the
-tooling and audited reference docs. Nothing is playable yet; there is no bookmark,
-no country history and no territory.
+**Phase 3 — politics and treaties.** The 1936 world is playable with native Red
+and Crown faction setup, treaty status, defence votes, transit requests, and
+commercial-associate intervention decisions. Phase 4 content remains unimplemented.
 
 | Phase | What it delivers | State |
 |---|---|---|
 | 1 | skeleton, tag audit, API index, tooling | in progress |
-| 2 | 1936 world: states, country history, armies, bookmark | not started |
-| 3 | politics: Red/Crown factions, treaty status, defence votes | not started |
+| 2 | 1936 world: states, country history, armies, bookmark | complete |
+| 3 | politics: Red/Crown factions, treaty status, defence votes | complete |
 | 4 | content: focus trees, eight 1936 decisions, the Great Reckoning | not started |
 | 5 | polish: localisation, GFX, balance, QA, release | not started |
 

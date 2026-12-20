@@ -9,7 +9,7 @@ on_actions = {
 			POL = { set_country_flag = vlc_poland_transit_ban }
 			# Re-prompt any defence vote a partner had not answered when the
 			# campaign was saved. The pending flag lives on the recipient.
-			every_known_country = {
+			every_country = {
 				limit = {
 					has_country_flag = vlc_defence_vote_pending
 					NOT = { has_country_flag = vlc_defence_vote_cast }
@@ -31,6 +31,7 @@ on_actions = {
 						OR = {
 							vlc_is_red_defense_member = yes
 							vlc_is_crown_defense_member = yes
+							vlc_is_crown_regional_target = yes
 							vlc_is_pact_state = yes
 						}
 						NOT = { has_country_flag = vlc_defence_call_pending }

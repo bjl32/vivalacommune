@@ -10,6 +10,10 @@ scripted_diplomatic_actions = {
 			}
 			OR = {
 				is_in_faction_with = ROOT
+				AND = {
+					vlc_is_crown_regional_partner = yes
+					ROOT = { vlc_is_crown_regional_target = yes }
+				}
 				# Directional MON-SOV pact: an attack on Mongolia calls Moscow.
 				AND = {
 					original_tag = SOV

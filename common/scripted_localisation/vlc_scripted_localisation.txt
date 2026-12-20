@@ -25,3 +25,30 @@ defined_text = {
 		localization_key = VLC_ir_neutral
 	}
 }
+
+defined_text = {
+	name = VLC_IR_MEMBER_STATUS
+	text = {
+		trigger = { vlc_is_red_defense_member = yes }
+		localization_key = VLC_ir_red_defense
+	}
+	text = {
+		trigger = { vlc_is_crown_defense_member = yes }
+		localization_key = VLC_ir_crown_defense
+	}
+	text = {
+		trigger = { vlc_is_red_regional_partner = yes }
+		localization_key = VLC_ir_red_regional
+	}
+	text = {
+		trigger = { vlc_is_crown_regional_partner = yes }
+		localization_key = VLC_ir_crown_regional
+	}
+	text = {
+		trigger = { vlc_is_crown_commercial_associate = yes }
+		localization_key = VLC_ir_crown_commercial
+	}
+	text = {
+		localization_key = VLC_ir_non_treaty
+	}
+}

@@ -62,4 +62,100 @@ vlc_international_relations_cat = {
 			base = 5
 		}
 	}
+
+	vlc_chi_intervention_vote = {
+		icon = GFX_decision_cat_picture_generic_border_conflicts
+
+		available = {
+			original_tag = CHI
+			has_country_flag = vlc_crown_commercial_flag
+			GER = { has_war = yes }
+			NOT = { has_country_flag = vlc_chi_intervention_committed }
+		}
+
+		visible = {
+			original_tag = CHI
+			has_country_flag = vlc_crown_commercial_flag
+		}
+
+		cost = 50
+		days_remove = 30
+		days_re_enable = 90
+
+		complete_effect = {
+			set_country_flag = vlc_chi_intervention_committed
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 500
+				target = GER
+			}
+			custom_effect_tooltip = VLC_chi_intervention_tt
+		}
+
+		ai_will_do = { base = 5 }
+	}
+
+	vlc_tur_intervention_vote = {
+		icon = GFX_decision_cat_picture_generic_border_conflicts
+
+		available = {
+			original_tag = TUR
+			has_country_flag = vlc_crown_commercial_flag
+			GER = { has_war = yes }
+			NOT = { has_country_flag = vlc_tur_intervention_committed }
+		}
+
+		visible = {
+			original_tag = TUR
+			has_country_flag = vlc_crown_commercial_flag
+		}
+
+		cost = 50
+		days_remove = 30
+		days_re_enable = 90
+
+		complete_effect = {
+			set_country_flag = vlc_tur_intervention_committed
+			send_equipment = {
+				equipment = artillery_equipment
+				amount = 200
+				target = GER
+			}
+			custom_effect_tooltip = VLC_tur_intervention_tt
+		}
+
+		ai_will_do = { base = 5 }
+	}
+
+	vlc_bul_intervention_vote = {
+		icon = GFX_decision_cat_picture_generic_border_conflicts
+
+		available = {
+			original_tag = BUL
+			has_country_flag = vlc_crown_commercial_flag
+			GER = { has_war = yes }
+			NOT = { has_country_flag = vlc_bul_intervention_committed }
+		}
+
+		visible = {
+			original_tag = BUL
+			has_country_flag = vlc_crown_commercial_flag
+		}
+
+		cost = 50
+		days_remove = 30
+		days_re_enable = 90
+
+		complete_effect = {
+			set_country_flag = vlc_bul_intervention_committed
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 300
+				target = GER
+			}
+			custom_effect_tooltip = VLC_bul_intervention_tt
+		}
+
+		ai_will_do = { base = 5 }
+	}
 }

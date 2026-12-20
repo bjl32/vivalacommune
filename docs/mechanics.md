@@ -76,11 +76,20 @@ stood aside in a defence vote loses this eligibility until the war ends.
 ## The International Relations panel
 
 The *International Relations* decision category opens a panel listing every
-treaty country: flag, name and ideology. For the player's country it exposes
-buttons to join the Red Commune or Crown Concord (250 political power, 10 faction
-influence from the leader), call a faction member to war, or propose a military
-pact (mutual access plus a pact flag). The panel refreshes when membership
-changes.
+treaty country with its bloc and treaty status. For the player's country it
+exposes buttons to join the Red Commune or Crown Concord (250 political power,
+10 faction influence from the leader) or call a faction member to war. Transit
+and freight requests use the acceptance-based diplomatic actions in the
+diplomacy screen.
+
+Regional partners receive defence votes when a country covered by their regional
+flag is attacked. The regional flags approximate the North Sea, western
+Atlantic, Mediterranean, and East Asian commitments until Phase 4 adds
+theater-specific rules.
+
+China, the Ottoman Empire, and Bulgaria remain outside the Crown faction. When
+Germany is at war, each has a separate intervention decision that sends material
+support without automatic war entry.
 
 ## Known engine limitations
 

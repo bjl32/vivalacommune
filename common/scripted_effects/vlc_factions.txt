@@ -105,6 +105,7 @@ vlc_war_relation_hook = {
 				OR = {
 					vlc_is_red_defense_member = yes
 					vlc_is_crown_defense_member = yes
+					vlc_is_crown_regional_target = yes
 					vlc_is_pact_state = yes
 				}
 				has_defensive_war = yes
@@ -127,7 +128,7 @@ vlc_peace_hook = {
 	clear_variable = vlc_defence_caller
 	clear_variable = vlc_defence_aggressor
 	if = {
-		limit = { exists = FROM }
+		limit = { FROM = { exists = yes } }
 		FROM = {
 			clr_country_flag = vlc_defence_call_pending
 			clr_country_flag = vlc_defence_vote_pending
@@ -179,15 +180,4 @@ vlc_ir_call_to_war = {
 			hostility_reason = asked_to_join
 		}
 	}
-}
-
-vlc_ir_propose_pact = {
-	add_political_power = -25
-	give_military_access = THIS
-	THIS = {
-		give_military_access = ROOT
-		set_country_flag = vlc_pact_state_flag
-		add_opinion_modifier = { target = ROOT modifier = vlc_regional_partner }
-	}
-	add_to_variable = { global.vlc_ir_panel_version = 1 }
 }

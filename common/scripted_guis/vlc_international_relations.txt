@@ -101,36 +101,6 @@ scripted_gui = {
 					is_in_faction_with = ROOT
 				}
 			}
-			vlc_ir_pact_button_visible = {
-				exists = yes
-				NOT = {
-					has_military_access_to = ROOT
-				}
-				NOT = { vlc_is_pact_state = yes }
-				THIS = {
-					NOT = { has_country_flag = vlc_poland_transit_ban }
-					NOT = { vlc_is_crown_commercial_associate = yes }
-				}
-				ROOT = {
-					NOT = { has_war = yes }
-					NOT = { has_war_with = THIS }
-				}
-			}
-			vlc_ir_pact_button_click_enabled = {
-				exists = yes
-				NOT = {
-					has_military_access_to = ROOT
-				}
-				NOT = { vlc_is_pact_state = yes }
-				THIS = {
-					NOT = { has_country_flag = vlc_poland_transit_ban }
-					NOT = { vlc_is_crown_commercial_associate = yes }
-				}
-				ROOT = {
-					NOT = { has_war = yes }
-					NOT = { has_war_with = THIS }
-				}
-			}
 		}
 
 		effects = {
@@ -142,9 +112,6 @@ scripted_gui = {
 			}
 			vlc_ir_call_to_war_button = {
 				vlc_ir_call_to_war = yes
-			}
-			vlc_ir_pact_button = {
-				vlc_ir_propose_pact = yes
 			}
 		}
 	}

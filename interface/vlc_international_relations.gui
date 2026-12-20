@@ -3,17 +3,17 @@ guiTypes = {
 	containerWindowType = {
 		name = "vlc_international_relations_window"
 		position = { x = 0 y = 0 }
-		size = { width = 560 height = 380 }
+		size = { width = 700 height = 560 }
 		orientation = UPPER_RIGHT
 		origo = upper_right
 
 		gridBoxType = {
 			name = "vlc_ir_members"
 			position = { x = 10 y = 30 }
-			size = { width = 540 height = 340 }
-			slotsize = { width = 170 height = 80 }
-			max_slots_horizontal = 3
-			max_slots_vertical = 4
+			size = { width = 680 height = 520 }
+			slotsize = { width = 170 height = 100 }
+			max_slots_horizontal = 4
+			max_slots_vertical = 5
 		}
 
 		instantTextboxType = {
@@ -30,7 +30,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "vlc_ir_member_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 170 height = 80 }
+			size = { width = 170 height = 100 }
 
 		buttonType = {
 			name = "vlc_ir_member_flag"
@@ -44,27 +44,37 @@ guiTypes = {
 			position = { x = 70 y = 10 }
 			text = "[THIS.GetName]"
 			maxWidth = 95
-			maxHeight = 40
+				maxHeight = 22
 			format = left
 			font = hoi_14mbs
 		}
 
 		instantTextboxType = {
 			name = "vlc_ir_member_ideology"
-			position = { x = 70 y = 45 }
+				position = { x = 70 y = 32 }
 			text = "[VLC_IR_MEMBER_IDEOLOGY]"
 			maxWidth = 95
-			maxHeight = 16
+				maxHeight = 14
 			format = left
 			font = hoi_12mbs
 		}
+
+			instantTextboxType = {
+				name = "vlc_ir_member_status"
+				position = { x = 70 y = 48 }
+				text = "[VLC_IR_MEMBER_STATUS]"
+				maxWidth = 95
+				maxHeight = 20
+				format = left
+				font = hoi_10mbs
+			}
 
 		buttonType = {
 			name = "vlc_ir_join_red_button"
 			spriteType = "GFX_icon_button_32x32"
 			frame = 1
 			scale = 0.6
-			position = { x = 8 y = 58 }
+				position = { x = 8 y = 72 }
 			pdx_tooltip = VLC_ir_join_button
 		}
 
@@ -73,7 +83,7 @@ guiTypes = {
 			spriteType = "GFX_icon_button_32x32"
 			frame = 1
 			scale = 0.6
-			position = { x = 36 y = 58 }
+				position = { x = 36 y = 72 }
 			pdx_tooltip = VLC_ir_join_button
 		}
 
@@ -82,17 +92,9 @@ guiTypes = {
 			spriteType = "GFX_icon_button_32x32"
 			frame = 2
 			scale = 0.6
-			position = { x = 64 y = 58 }
+				position = { x = 64 y = 72 }
 			pdx_tooltip = VLC_ir_call_to_war_button
 		}
 
-		buttonType = {
-			name = "vlc_ir_pact_button"
-			spriteType = "GFX_icon_button_32x32"
-			frame = 3
-			scale = 0.6
-			position = { x = 92 y = 58 }
-			pdx_tooltip = VLC_ir_pact_button
-		}
 	}
 }

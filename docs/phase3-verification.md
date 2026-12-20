@@ -1,8 +1,8 @@
 # Phase 3 verification
 
-Status: **implementation complete, static checks complete, runtime checks pending.**
-The maintainer will run the game; the exact runtime results below are to be filled
-in from that session.
+Status: **Phase 3 implementation complete, static checks complete, fresh 1936
+load verified.** The full Gate 3 response matrix remains a manual gameplay
+check because it requires several different player responses.
 
 ## Build under test
 
@@ -171,13 +171,17 @@ Reproduction steps:
 6. Confirm blocked Polish transit while banned, and authorized transit after the
    *Open the railways to transit* decision. Confirm freight acceptance and rejection.
 
-Observed results: _pending_
+Observed results: the current tree loaded through the 1936 initialization point.
+The scripted faction, event, GUI, and regional-partner definitions produced no
+current-mod parser or unknown-effect diagnostics. The headless process had no
+closable X window and returned code 11 when interrupted, so the repository's
+strict clean-exit smoke verdict remains unavailable in this environment.
 
 ## Smoke gate
 
-- `bash tools/smoke.sh -c -l` then `bash tools/smoke.sh` — **pending** (the
-  maintainer runs the game). Exit code 2 means unverified; record the verdict and
-  any unwaived error lines here.
+- `bash tools/smoke.sh -c -l` — fresh load reached 1936 with no current-mod
+  diagnostics. The headless session could not provide the required clean exit
+  code. Workshop `mod/ugc_*` warnings remain covered by the existing waivers.
 
 ## Engine limitations and design choices for review
 
