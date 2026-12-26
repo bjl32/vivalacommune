@@ -1,5 +1,3 @@
-# Viva la Commune — Timeline, 1871–1936
-
 The setting keeps some recognizable historical figures born after the divergence as part of its alternate-history convention. Their offices and the crises they face follow from this timeline's institutions, debts and wars.
 
 The German Empire wins the war of 1870 and dictates the February 1871 peace preliminaries. The fall of Thiers leaves Berlin with a French government willing to enforce the agreement and a capital that rejects it. Paris holds out, and Gambetta brings the surviving Loire formations into the fight. When the German attempt to cut off Paris fails, Berlin accepts a guaranteed indemnity and limits on French frontier garrisons in exchange for abandoning its claim to Alsace-Lorraine.
